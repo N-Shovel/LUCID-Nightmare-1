@@ -1,0 +1,116 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scenes/props/alarm_clock.gd" id="1_alarm"]
+[ext_resource type="Script" path="res://scripts/systems/interactable.gd" id="2_interact"]
+
+[sub_resource type="BoxShape3D" id="Shape_clock"]
+size = Vector3(1, 1.2, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_body"]
+top_radius = 0.28
+bottom_radius = 0.28
+height = 0.16
+
+[sub_resource type="StandardMaterial3D" id="Mat_gold"]
+albedo_color = Color(1, 0.82, 0.4, 1)
+metallic = 0.6
+roughness = 0.3
+emission_enabled = true
+emission = Color(1, 0.7, 0.3, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="CylinderMesh" id="Mesh_face"]
+top_radius = 0.23
+bottom_radius = 0.23
+height = 0.02
+
+[sub_resource type="StandardMaterial3D" id="Mat_face"]
+albedo_color = Color(0.98, 0.95, 0.85, 1)
+emission_enabled = true
+emission = Color(1, 0.95, 0.8, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="SphereMesh" id="Mesh_bell"]
+radius = 0.11
+height = 0.11
+is_hemisphere = true
+
+[sub_resource type="BoxMesh" id="Mesh_hand"]
+size = Vector3(0.02, 0.15, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="Mat_hand"]
+albedo_color = Color(0.1, 0.08, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_leg"]
+size = Vector3(0.04, 0.12, 0.04)
+
+; PLACEHOLDER Anchor 1: a golden twin-bell alarm clock that floats about 1.2 m up.
+; Layer 4 ("interactable" = 8), so the player can tap E on it.
+[node name="AlarmClock" type="StaticBody3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_alarm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("Shape_clock")
+
+[node name="Model" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+; The cylinders stand upright, so each is turned to face forward (+Z).
+[node name="Body" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("Mesh_body")
+surface_material_override/0 = SubResource("Mat_gold")
+
+[node name="Face" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.08)
+mesh = SubResource("Mesh_face")
+surface_material_override/0 = SubResource("Mat_face")
+
+[node name="HourHand" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.1)
+mesh = SubResource("Mesh_hand")
+surface_material_override/0 = SubResource("Mat_hand")
+
+[node name="MinuteHand" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.07, 0, 0.1)
+mesh = SubResource("Mesh_hand")
+surface_material_override/0 = SubResource("Mat_hand")
+
+[node name="BellLeft" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.87, 0.5, 0, -0.5, 0.87, 0, 0, 0, 1, -0.17, 0.27, 0)
+mesh = SubResource("Mesh_bell")
+surface_material_override/0 = SubResource("Mat_gold")
+
+[node name="BellRight" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.87, -0.5, 0, 0.5, 0.87, 0, 0, 0, 1, 0.17, 0.27, 0)
+mesh = SubResource("Mesh_bell")
+surface_material_override/0 = SubResource("Mat_gold")
+
+[node name="LegLeft" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.94, -0.34, 0, 0.34, 0.94, 0, 0, 0, 1, -0.17, -0.3, 0)
+mesh = SubResource("Mesh_leg")
+surface_material_override/0 = SubResource("Mat_gold")
+
+[node name="LegRight" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.94, 0.34, 0, -0.34, 0.94, 0, 0, 0, 1, 0.17, -0.3, 0)
+mesh = SubResource("Mesh_leg")
+surface_material_override/0 = SubResource("Mat_gold")
+
+[node name="Light" type="OmniLight3D" parent="Model"]
+light_color = Color(1, 0.8, 0.45, 1)
+light_energy = 2.0
+omni_range = 5.0
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("2_interact")
+prompt = "Take the alarm clock"
+
+[node name="Label3D" type="Label3D" parent="." groups=["debug_label"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+billboard = 1
+text = "Anchor 1: The Alarm Clock"
+font_size = 36
+outline_size = 8

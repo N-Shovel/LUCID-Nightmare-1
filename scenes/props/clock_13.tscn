@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/clock_face.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/systems/dream_error.gd" id="2_error"]
+
+; The Ch. 1 dream error: a clock with 13 hours. Inherits clock_face.tscn.
+[node name="Clock13" instance=ExtResource("1_base")]
+hours = 13
+
+[node name="Label3D" parent="."]
+text = "Clock (13 hours)"
+
+[node name="DreamError" type="Node" parent="."]
+script = ExtResource("2_error")

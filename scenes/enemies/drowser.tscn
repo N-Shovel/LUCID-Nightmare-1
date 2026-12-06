@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/drowser.gd" id="1_drowser"]
+[ext_resource type="Script" path="res://scripts/systems/bend_freeze.gd" id="2_freeze"]
+
+[ext_resource type="PackedScene" path="res://assets/town/drowser_quilt.glb" id="quilt"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.5
+height = 1.6
+
+; The stitched quilt and tasselled hood bob together as the Drowser yawns.
+; Faces -Z. Layer 3 ("enemy" = 4), collides with the world (1).
+; Floating motion mode: no gravity or floor logic; it glides at its start height.
+[node name="Drowser" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_drowser")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Shape_body")
+
+[node name="Body" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+
+[node name="Quilt" parent="Body" instance=ExtResource("quilt")]
+
+[node name="Label3D" type="Label3D" parent="." groups=["debug_label"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+billboard = 1
+text = "Drowser"
+font_size = 32
+outline_size = 8
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
+target_desired_distance = 0.8
+radius = 0.5
+
+[node name="Freeze" type="Node" parent="."]
+script = ExtResource("2_freeze")
+lucidity_cost = 15.0
+bend_time = 0.4
+max_range = 8.0
+one_shot = false
+prompt = "Freeze"

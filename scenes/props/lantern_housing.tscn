@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/town/lantern_housing.glb" id="1_frame"]
+[ext_resource type="Shader" path="res://scenes/props/materials/lantern_glass.gdshader" id="2_glass"]
+
+[sub_resource type="ShaderMaterial" id="Mat_glass"]
+shader = ExtResource("2_glass")
+
+; Tapered octagon fitted between the housing's sill and the underside of its cap.
+[sub_resource type="CylinderMesh" id="Mesh_panes"]
+material = SubResource("Mat_glass")
+top_radius = 0.415
+bottom_radius = 0.337
+height = 0.8
+radial_segments = 8
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[node name="LanternHousing" type="Node3D"]
+
+[node name="Frame" parent="." instance=ExtResource("1_frame")]
+
+[node name="Panes" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.03, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_panes")

@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/dusk_lantern.gd" id="1_dusk"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/dream_town/dusk_pedestal.tscn" id="base"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/dream_town/dusk_cage.tscn" id="cage"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/dream_town/ember_heart.tscn" id="heart"]
+[ext_resource type="Shader" path="res://scenes/props/materials/dusk_fracture.gdshader" id="fracture"]
+
+[sub_resource type="CylinderShape3D" id="Shape_base"]
+height = 1.6
+radius = 1.6
+
+[sub_resource type="ShaderMaterial" id="Mat_base_fracture"]
+shader = ExtResource("fracture")
+
+[sub_resource type="ShaderMaterial" id="Mat_heart_fracture"]
+shader = ExtResource("fracture")
+shader_parameter/edge_color = Color(1, 0.46, 0.83, 1)
+shader_parameter/projection = Vector3(4, 0.59, 0.55)
+
+; Dusk Lantern (about 5 m tall) for the middle of the boss arena.
+; Solid base (layer 1). Golden cracks appear on the base as Pulse hits land.
+[node name="DuskLantern" type="StaticBody3D"]
+script = ExtResource("1_dusk")
+base_fracture = SubResource("Mat_base_fracture")
+heart_fracture = SubResource("Mat_heart_fracture")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Shape_base")
+
+[node name="Base" parent="." instance=ExtResource("base")]
+position = Vector3(0, 0.75, 0)
+
+[node name="Cage" parent="." instance=ExtResource("cage")]
+position = Vector3(0, 3.2, 0)
+
+[node name="Globe" parent="." instance=ExtResource("heart")]
+position = Vector3(0, 3.0, 0)
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0)
+light_color = Color(0.9, 0.45, 0.7, 1)
+light_energy = 0.0
+omni_range = 4.0
+
+[node name="Label3D" type="Label3D" parent="." groups=["debug_label"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.6, 0)
+billboard = 1
+text = "Dusk Lantern"
+font_size = 48
+outline_size = 10

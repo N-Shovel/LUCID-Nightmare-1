@@ -1,0 +1,65 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dream_error.gd" id="1_error"]
+[ext_resource type="Script" path="res://scenes/props/upside_down_stairs.gd" id="2_stairs"]
+
+[sub_resource type="BoxMesh" id="Mesh_step"]
+size = Vector3(1.4, 0.3, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_color = Color(0.55, 0.48, 0.52, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_aim"]
+size = Vector3(1.6, 1.8, 2.8)
+
+; PLACEHOLDER dream error: a staircase hanging upside down from the air, stuck to
+; nothing. The origin is at the TOP of the stairs (hang it against a wall at ~5 m).
+; Collision is layer 8 ("aim_only" = 128): the aim ray notices it, nothing collides.
+[node name="UpsideDownStairs" type="StaticBody3D"]
+script = ExtResource("2_stairs")
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 1.1)
+shape = SubResource("Shape_aim")
+
+[node name="Step1" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_step")
+surface_material_override/0 = SubResource("Mat_stone")
+
+[node name="Step2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.5)
+mesh = SubResource("Mesh_step")
+surface_material_override/0 = SubResource("Mat_stone")
+
+[node name="Step3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 1)
+mesh = SubResource("Mesh_step")
+surface_material_override/0 = SubResource("Mat_stone")
+
+[node name="Step4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 1.5)
+mesh = SubResource("Mesh_step")
+surface_material_override/0 = SubResource("Mat_stone")
+
+[node name="Step5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 2)
+mesh = SubResource("Mesh_step")
+surface_material_override/0 = SubResource("Mat_stone")
+
+[node name="Step6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 2.5)
+mesh = SubResource("Mesh_step")
+surface_material_override/0 = SubResource("Mat_stone")
+
+[node name="Label3D" type="Label3D" parent="." groups=["debug_label"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.3, 1.2)
+billboard = 1
+text = "Stairs (hanging upside down)"
+font_size = 32
+outline_size = 8
+
+[node name="DreamError" type="Node" parent="."]
+script = ExtResource("1_error")
+max_range = 25.0

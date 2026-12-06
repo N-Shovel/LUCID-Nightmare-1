@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/dream_town/watching_cat_statue_head.glb" id="1_model"]
+
+; Chapter 1 dream-town look (Tripo model). The watching statue's head (turns on its own, pivot at the neck).
+; Scaled and turned to fill the old part's place. Moved 0.156 m along +X because
+; watching_statue.tscn moves its Head pivot -0.156 m to sit under this head.
+[node name="CatHead" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(0, 0, 1.47239, 0, 1.47239, 0, -1.47239, 0, 0, 0.151, -1.05, 0.005)

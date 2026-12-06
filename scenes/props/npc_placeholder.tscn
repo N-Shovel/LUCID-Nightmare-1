@@ -1,0 +1,152 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/npc_placeholder.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/systems/interactable.gd" id="2_inter"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_npc"]
+radius = 0.4
+height = 1.7
+
+[sub_resource type="CapsuleMesh" id="Mesh_npc"]
+radius = 0.4
+height = 1.7
+
+[sub_resource type="BoxMesh" id="Mesh_nose"]
+size = Vector3(0.12, 0.12, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_nose"]
+albedo_color = Color(0.15, 0.1, 0.2, 1)
+
+; IDLE (2.4 s loop): breathing (the body swells a little taller and wider) and a
+; slow sway from side to side. Rotation is in radians: 0.02 = about 1 degree.
+[sub_resource type="Animation" id="Anim_idle"]
+resource_name = "idle"
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.02), Vector3(0, 0, 0), Vector3(0, 0, -0.02), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.015, 1.03, 1.015), Vector3(1, 1, 1)]
+}
+
+; WALK (0.8 s loop = two steps, timed for 0.5 m/s; the script speeds it up or down
+; to match walk_speed). Each step: feet down at 0 and 0.4 (squashed a little),
+; body up at 0.2 and 0.6. The body leans forward (-x), waddles left and right (z)
+; and twists its hips (y) with each step.
+[sub_resource type="Animation" id="Anim_walk"]
+resource_name = "walk"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.06, 0), Vector3(0, 0, 0), Vector3(0, 0.06, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.05, 0, 0), Vector3(-0.05, 0.03, 0.07), Vector3(-0.05, 0, 0), Vector3(-0.05, -0.03, -0.07), Vector3(-0.05, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Rig:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1.02, 0.97, 1.02), Vector3(1, 1.01, 1), Vector3(1.02, 0.97, 1.02), Vector3(1, 1.01, 1), Vector3(1.02, 0.97, 1.02)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib_npc"]
+_data = {
+&"idle": SubResource("Anim_idle"),
+&"walk": SubResource("Anim_walk")
+}
+
+; PLACEHOLDER character. Faces -Z (the little box "nose" shows which way).
+; Layer 4 ("interactable"): solid, and the aim ray can hit it (to talk).
+; Rig = everything you see; the AnimationPlayer moves only Rig (its origin is at
+; the feet), so the collision capsule and the name tag stay still.
+[node name="NPC" type="AnimatableBody3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_npc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("Shape_npc")
+
+[node name="Rig" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("Mesh_npc")
+
+[node name="Nose" type="MeshInstance3D" parent="Rig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -0.42)
+mesh = SubResource("Mesh_nose")
+surface_material_override/0 = SubResource("Mat_nose")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimLib_npc")
+}
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
+billboard = 1
+text = "NPC"
+font_size = 40
+outline_size = 8
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("2_inter")
+prompt = "Talk"

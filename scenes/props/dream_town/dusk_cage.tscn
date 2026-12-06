@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/dream_town/dusk_lantern_cage.glb" id="1_model"]
+
+; Chapter 1 dream-town look (Tripo model). The Dusk Lantern's cage.
+; Scaled and turned to fill the old part's place.
+[node name="DuskCage" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(0, 0, 3.68475, 0, 3.68475, 0, -3.68475, 0, 0, 0, -1.74737, 0)

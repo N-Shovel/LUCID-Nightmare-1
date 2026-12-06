@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/props/town_house.gd" id="1_house"]
+
+; PLACEHOLDER building (see town_house.gd). Solid world geometry: layer 1.
+; Swap for a real town-kit model later (assets/NEEDED.md).
+[node name="TownHouse" type="StaticBody3D"]
+collision_mask = 0
+script = ExtResource("1_house")

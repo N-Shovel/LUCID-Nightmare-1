@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/dream_town/dusk_lantern_ember_heart.glb" id="1_model"]
+
+; Chapter 1 dream-town look (Tripo model). The Dusk Lantern's heart (its glow material is added by dusk_lantern.gd).
+; Scaled and turned to fill the old part's place.
+[node name="EmberHeart" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(0, 0, 1.4811, 0, 1.4811, 0, -1.4811, 0, 0, 0.005, -0.80148, -0.00074)

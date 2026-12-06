@@ -1,0 +1,9 @@
+# Godot 4 cache and imported-asset data (regenerated automatically)
+.godot/
+
+# Export output
+/build/
+/android/
+
+# Babble voice previews (tools/voice_preview.gd)
+/voice_preview/

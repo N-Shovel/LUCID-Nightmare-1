@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/dream_town/arena_lantern_housing.glb" id="1_model"]
+
+; Chapter 1 dream-town look (Tripo model). The rooftop arena lanterns' housing.
+; Scaled and turned to fill the old part's place.
+[node name="ArenaLantern" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(0, 0, 1.30877, 0, 1.30877, 0, -1.30877, 0, 0, -0.00565, -0.64, -0.005)

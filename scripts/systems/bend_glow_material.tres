@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://scripts/systems/bend_glow.gdshader" id="1_glow"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_glow")
+shader_parameter/glow_color = Color(1, 0.72, 0.3, 1)

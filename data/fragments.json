@@ -1,0 +1,24 @@
+{
+	"_comment": "The Memory Fragments found in Nightmare 1. Text comes from the LUCID Story Bible. 'kind' tells the journal how to present it (note, audio, photo, ...).",
+	"fragments": [
+		{
+			"id": 1,
+			"title": "Sticky Note",
+			"chapter": 1,
+			"area": "1-1",
+			"kind": "note",
+			"text": "Interview: 9:00 AM. Don't be late. Don't mess this up.",
+			"reveals": "The interview and Ren's fear of it."
+		},
+		{
+			"id": 2,
+			"title": "Broken Alarm Clock",
+			"chapter": 1,
+			"area": "1-2",
+			"kind": "audio",
+			"speaker": "REN",
+			"text": "I turned it off again. I'll just wing it tomorrow.",
+			"reveals": "Ren's habit of avoiding mornings."
+		}
+	]
+}
