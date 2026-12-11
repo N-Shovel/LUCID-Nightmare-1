@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="Grad_dot"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_dot"]
+gradient = SubResource("Grad_dot")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+; Fade in, blink twice, fade out.
+[sub_resource type="Gradient" id="Grad_blink"]
+offsets = PackedFloat32Array(0, 0.15, 0.35, 0.5, 0.7, 1)
+colors = PackedColorArray(1, 0.85, 0.4, 0, 1, 0.9, 0.5, 1, 1, 0.8, 0.35, 0.15, 1, 0.9, 0.5, 1, 1, 0.8, 0.35, 0.3, 1, 0.8, 0.35, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_blink"]
+gradient = SubResource("Grad_blink")
+
+[sub_resource type="ParticleProcessMaterial" id="Proc_fireflies"]
+emission_shape = 3
+emission_box_extents = Vector3(1.1, 0.5, 0.7)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.15
+gravity = Vector3(0, 0.03, 0)
+scale_min = 0.6
+scale_max = 1.2
+color_ramp = SubResource("Ramp_blink")
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 3.0
+turbulence_noise_speed_random = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_firefly"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("Tex_dot")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="Quad_firefly"]
+material = SubResource("Mat_firefly")
+size = Vector2(0.1, 0.1)
+
+; Glow for one floating time-puzzle plank: a soft light under the plank's
+; centre and fireflies drifting just above it. A child of the plank, so it hides
+; and rises with it.
+[node name="PlankGlow" type="Node3D"]
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+light_color = Color(1, 0.78, 0.4, 1)
+light_energy = 0.7
+omni_range = 3.5
+
+[node name="Fireflies" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+cast_shadow = 0
+amount = 9
+lifetime = 3.0
+preprocess = 3.0
+visibility_aabb = AABB(-2, -1, -2, 4, 3, 4)
+process_material = SubResource("Proc_fireflies")
+draw_pass_1 = SubResource("Quad_firefly")

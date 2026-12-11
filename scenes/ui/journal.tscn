@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/journal.gd" id="1_journal"]
+
+; Tab = Memory Fragments, L = Dialogue Log, Esc = close (see journal.gd).
+[node name="Journal" type="CanvasLayer"]
+process_mode = 3
+layer = 30
+script = ExtResource("1_journal")
+
+[node name="Root" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = -400.0
+offset_right = 560.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Column" type="VBoxContainer" parent="Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Root/Panel/Margin/Column"]
+layout_mode = 2
+theme_type_variation = &"InkHeader"
+theme_override_font_sizes/font_size = 38
+text = "Journal"
+
+[node name="Tabs" type="TabContainer" parent="Root/Panel/Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
+
+[node name="FragmentsText" type="RichTextLabel" parent="Root/Panel/Margin/Column/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"InkText"
+bbcode_enabled = true
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 26
+theme_override_font_sizes/italics_font_size = 24
+
+[node name="Log" type="VBoxContainer" parent="Root/Panel/Margin/Column/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ObjectiveLabel" type="Label" parent="Root/Panel/Margin/Column/Tabs/Log"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"InkHeader"
+theme_override_font_sizes/font_size = 26
+text = "Current objective: (none)"
+autowrap_mode = 3
+
+[node name="LogText" type="RichTextLabel" parent="Root/Panel/Margin/Column/Tabs/Log"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"InkText"
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+
+[node name="Hint" type="Label" parent="Root/Panel/Margin/Column"]
+layout_mode = 2
+theme_type_variation = &"InkFaint"
+theme_override_font_sizes/font_size = 20
+text = "[Tab] Memory Fragments     [L] Dialogue Log     [Esc] Close     (mouse wheel scrolls)"
+horizontal_alignment = 1

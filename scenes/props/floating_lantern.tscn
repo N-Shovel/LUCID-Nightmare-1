@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/floating_lantern.gd" id="1_float"]
+[ext_resource type="Script" path="res://scripts/systems/light_zone.gd" id="2_zone"]
+[ext_resource type="Script" path="res://scripts/systems/lantern_glow.gd" id="3_glow"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/lantern_housing.tscn" id="housing"]
+[ext_resource type="Material" path="res://scenes/props/materials/soft_dot.tres" id="dot"]
+
+[sub_resource type="SphereMesh" id="Mesh_core"]
+radius = 0.17
+height = 0.46
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="Mat_glow"]
+albedo_color = Color(1, 0.8, 0.45, 1)
+emission_enabled = true
+emission = Color(1, 0.62, 0.3, 1)
+emission_energy_multiplier = 2.0
+
+; The magic updraft holding it up: pale motes spiral up from below into its base.
+[sub_resource type="Gradient" id="Gradient_wind"]
+offsets = PackedFloat32Array(0, 0.25, 0.8, 1)
+colors = PackedColorArray(0.6, 0.85, 1, 0, 0.7, 0.9, 1, 0.7, 1, 0.85, 0.55, 0.5, 1, 0.8, 0.5, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_wind"]
+gradient = SubResource("Gradient_wind")
+
+[sub_resource type="Curve" id="Curve_wind"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.3), -0.7, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="Scale_wind"]
+curve = SubResource("Curve_wind")
+
+[sub_resource type="ParticleProcessMaterial" id="Particles_wind"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.05
+emission_ring_radius = 0.45
+emission_ring_inner_radius = 0.2
+direction = Vector3(0, 1, 0)
+spread = 8.0
+initial_velocity_min = 0.6
+initial_velocity_max = 0.9
+gravity = Vector3(0, 0, 0)
+radial_velocity_min = -0.3
+radial_velocity_max = -0.15
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("Scale_wind")
+color_ramp = SubResource("Ramp_wind")
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 2.5
+turbulence_influence_min = 0.06
+turbulence_influence_max = 0.14
+
+[sub_resource type="QuadMesh" id="Mesh_mote"]
+material = ExtResource("dot")
+size = Vector2(0.07, 0.07)
+
+[sub_resource type="QuadMesh" id="Mesh_cushion"]
+material = ExtResource("dot")
+size = Vector2(1.1, 1.1)
+
+[sub_resource type="Gradient" id="Gradient_cushion"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.6, 0.85, 1, 0, 0.6, 0.85, 1, 0.18, 0.6, 0.85, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_cushion"]
+gradient = SubResource("Gradient_cushion")
+
+[sub_resource type="ParticleProcessMaterial" id="Particles_cushion"]
+emission_shape = 1
+emission_sphere_radius = 0.15
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("Ramp_cushion")
+
+; Origin on the ground (where its LightZone
+; circle is drawn); the script lifts the Lantern node to `height`.
+[node name="FloatingLantern" type="Node3D"]
+script = ExtResource("1_float")
+
+[node name="Lantern" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+
+[node name="Paper" type="MeshInstance3D" parent="Lantern"]
+cast_shadow = 0
+mesh = SubResource("Mesh_core")
+surface_material_override/0 = SubResource("Mat_glow")
+
+[node name="Frame" parent="Lantern" instance=ExtResource("housing")]
+scale = Vector3(0.75, 0.77, 0.75)
+
+[node name="Light" type="OmniLight3D" parent="Lantern"]
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 1.8
+omni_range = 6.0
+
+[node name="Updraft" type="GPUParticles3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.05, 0)
+amount = 45
+lifetime = 0.9
+preprocess = 0.9
+local_coords = true
+visibility_aabb = AABB(-1, -0.5, -1, 2, 2, 2)
+process_material = SubResource("Particles_wind")
+draw_pass_1 = SubResource("Mesh_mote")
+
+[node name="Cushion" type="GPUParticles3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+amount = 5
+lifetime = 1.6
+preprocess = 1.6
+local_coords = true
+visibility_aabb = AABB(-1, -1, -1, 2, 2, 2)
+process_material = SubResource("Particles_cushion")
+draw_pass_1 = SubResource("Mesh_cushion")
+
+[node name="LightZone" type="Node3D" parent="."]
+script = ExtResource("2_zone")
+radius = 4.0
+
+[node name="LanternGlow" type="Node" parent="." node_paths=PackedStringArray("light", "glow_mesh", "zone")]
+script = ExtResource("3_glow")
+light = NodePath("../Lantern/Light")
+glow_mesh = NodePath("../Lantern/Paper")
+zone = NodePath("../LightZone")

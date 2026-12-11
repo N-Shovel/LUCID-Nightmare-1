@@ -1,0 +1,70 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/dialogue_box.gd" id="1_box"]
+
+[sub_resource type="StyleBoxLine" id="StyleBox_rule"]
+color = Color(0.18, 0.11, 0.07, 0.35)
+thickness = 1
+
+[node name="DialogueBox" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_box")
+
+[node name="Panel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = -250.0
+offset_right = 440.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Column" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="SpeakerLabel" type="Label" parent="Panel/Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"InkHeader"
+theme_override_font_sizes/font_size = 24
+text = "SPEAKER"
+
+[node name="Rule" type="HSeparator" parent="Panel/Margin/Column"]
+layout_mode = 2
+theme_override_constants/separation = 2
+theme_override_styles/separator = SubResource("StyleBox_rule")
+
+[node name="TextLabel" type="Label" parent="Panel/Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"InkLabel"
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 30
+text = "Dialogue text."
+autowrap_mode = 3
+
+[node name="ContinueHint" type="Label" parent="Panel/Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"InkHeader"
+theme_override_colors/font_color = Color(0.08, 0.05, 0.03, 1)
+theme_override_font_sizes/font_size = 22
+text = "[E] ▸"
+horizontal_alignment = 2

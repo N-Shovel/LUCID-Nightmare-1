@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/lantern_housing.tscn" id="housing"]
+
+[sub_resource type="CylinderShape3D" id="Shape_pole"]
+height = 3.4
+radius = 0.2
+
+[sub_resource type="CylinderMesh" id="Mesh_pole"]
+top_radius = 0.07
+bottom_radius = 0.12
+height = 3.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_iron"]
+albedo_color = Color(0.18, 0.16, 0.2, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_lantern"]
+radius = 0.155
+height = 0.44
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="Mat_glow"]
+albedo_color = Color(1, 0.8, 0.45, 1)
+emission_enabled = true
+emission = Color(1, 0.7, 0.35, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CylinderMesh" id="Mesh_base"]
+top_radius = 0.3
+bottom_radius = 0.35
+height = 0.2
+
+; Decorative street lamp: looks like a LanternPost but has no LightZone,
+; Interactable or Bend, so it never changes Drowser paths or puzzles.
+[node name="StreetLamp" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("Shape_pole")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("Mesh_base")
+surface_material_override/0 = SubResource("Mat_iron")
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("Mesh_pole")
+surface_material_override/0 = SubResource("Mat_iron")
+
+[node name="Lantern" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_lantern")
+surface_material_override/0 = SubResource("Mat_glow")
+
+[node name="Frame" parent="." instance=ExtResource("housing")]
+position = Vector3(0, 3.2, 0)
+scale = Vector3(0.68, 0.73, 0.68)
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+light_color = Color(1, 0.75, 0.4, 1)
+light_energy = 2.5
+shadow_enabled = true
+omni_range = 9.0
+distance_fade_enabled = true
+distance_fade_begin = 40.0
+distance_fade_length = 10.0
