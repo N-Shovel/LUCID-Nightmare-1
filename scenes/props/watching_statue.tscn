@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/watching_statue.gd" id="1_statue"]
+[ext_resource type="Script" path="res://scripts/systems/dream_error.gd" id="2_error"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/dream_town/cat_body.tscn" id="Body"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/dream_town/cat_head.tscn" id="Skull"]
+
+[sub_resource type="BoxShape3D" id="Shape_aim"]
+size = Vector3(0.9, 1.5, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Etching"]
+albedo_color = Color(0.12, 0.11, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_lid"]
+material = SubResource("Etching")
+size = Vector3(0.115, 0.018, 0.023)
+
+; Bronze cat statue for the top of the arena's parapet. Faces -Z. Collision is
+; layer 8 ("aim_only" = 128): only the aim ray hits it.
+[node name="WatchingStatue" type="StaticBody3D"]
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("1_statue")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("Shape_aim")
+
+[node name="Body" parent="." instance=ExtResource("Body")]
+
+[node name="Head" type="Node3D" parent="."]
+; The pivot sits under the cat's head (the model's head is off-centre on its body).
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.156, 1.05, 0)
+
+[node name="Skull" parent="Head" instance=ExtResource("Skull")]
+
+; Closed eyes: two dark lines, shown once the lens restores the statue.
+[node name="Lids" type="Node3D" parent="Head"]
+visible = false
+
+[node name="LidLeft" type="MeshInstance3D" parent="Head/Lids"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.127, 0.11, -0.28)
+mesh = SubResource("Mesh_lid")
+
+[node name="LidRight" type="MeshInstance3D" parent="Head/Lids"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.023, 0.11, -0.28)
+mesh = SubResource("Mesh_lid")
+
+[node name="Label3D" type="Label3D" parent="." groups=["debug_label"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+billboard = 1
+text = "Cat statue (tracks Ren)"
+font_size = 28
+outline_size = 8
+
+[node name="DreamError" type="Node" parent="."]
+script = ExtResource("2_error")
+lucidity_reward = 30.0

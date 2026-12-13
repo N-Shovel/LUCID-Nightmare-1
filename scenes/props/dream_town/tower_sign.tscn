@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/scramble_sign.gd" id="1_sign"]
+[ext_resource type="Script" path="res://scripts/systems/dream_error.gd" id="2_error"]
+
+[sub_resource type="BoxShape3D" id="Shape_sign"]
+size = Vector3(2.1, 1.1, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.3, 0.19, 0.11, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_brass"]
+albedo_color = Color(0.52, 0.32, 0.13, 1)
+metallic = 0.55
+roughness = 0.34
+
+[sub_resource type="StandardMaterial3D" id="Mat_iron"]
+albedo_color = Color(0.16, 0.13, 0.12, 1)
+metallic = 0.7
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="Mesh_board"]
+size = Vector3(2, 0.6, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_trim_long"]
+size = Vector3(2.08, 0.05, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_trim_short"]
+size = Vector3(0.05, 0.6, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_rod"]
+size = Vector3(1.9, 0.04, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_bracket"]
+size = Vector3(0.06, 0.06, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_chain"]
+size = Vector3(0.025, 0.28, 0.025)
+
+; Clock-tower signpost: a dark wood plaque in a brass frame, hung by two chains
+; from an iron rod. The origin sits on the wall face and the board faces +Z.
+; Same script as scramble_sign.tscn, so it scrambles the same way.
+[node name="TowerSign" type="StaticBody3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_sign")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0.15)
+shape = SubResource("Shape_sign")
+
+[node name="BracketLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 2.55, 0.08)
+mesh = SubResource("Mesh_bracket")
+surface_material_override/0 = SubResource("Mat_iron")
+
+[node name="BracketRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 2.55, 0.08)
+mesh = SubResource("Mesh_bracket")
+surface_material_override/0 = SubResource("Mat_iron")
+
+[node name="Rod" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 0.15)
+mesh = SubResource("Mesh_rod")
+surface_material_override/0 = SubResource("Mat_iron")
+
+[node name="ChainLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 2.4, 0.15)
+mesh = SubResource("Mesh_chain")
+surface_material_override/0 = SubResource("Mat_iron")
+
+[node name="ChainRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 2.4, 0.15)
+mesh = SubResource("Mesh_chain")
+surface_material_override/0 = SubResource("Mat_iron")
+
+[node name="Board" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0.15)
+mesh = SubResource("Mesh_board")
+surface_material_override/0 = SubResource("Mat_wood")
+
+[node name="TrimTop" type="MeshInstance3D" parent="Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("Mesh_trim_long")
+surface_material_override/0 = SubResource("Mat_brass")
+
+[node name="TrimBottom" type="MeshInstance3D" parent="Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+mesh = SubResource("Mesh_trim_long")
+surface_material_override/0 = SubResource("Mat_brass")
+
+[node name="TrimLeft" type="MeshInstance3D" parent="Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.015, 0, 0)
+mesh = SubResource("Mesh_trim_short")
+surface_material_override/0 = SubResource("Mat_brass")
+
+[node name="TrimRight" type="MeshInstance3D" parent="Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.015, 0, 0)
+mesh = SubResource("Mesh_trim_short")
+surface_material_override/0 = SubResource("Mat_brass")
+
+; Gilt lettering, centred on the board just in front of its face (board is 0.06 deep).
+; 11 letters at this size are ~1.5 m wide: inside the 1.9 m between the side trims.
+[node name="Label3D" type="Label3D" parent="Board"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.035)
+pixel_size = 0.004
+modulate = Color(0.85, 0.7, 0.42, 1)
+text = "THIS WAY UP"
+font_size = 56
+outline_size = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0.15)
+aabb = AABB(-1.05, -0.35, -0.05, 2.1, 0.7, 0.1)
+
+[node name="NameLabel" type="Label3D" parent="." groups=["debug_label"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0.15)
+billboard = 1
+text = "Signpost (scrambles when you look away)"
+font_size = 32
+outline_size = 8
+
+[node name="DreamError" type="Node" parent="."]
+script = ExtResource("2_error")

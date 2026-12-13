@@ -1,0 +1,177 @@
+{
+	"_comment": "Chapter 1 dialogue. Each conversation is a list of lines. 'vo': true = voice-over (no speaker on screen). 'note' = stage direction or reviewer note, never shown to the player. Lines marked 'NEW' in their note are not in the Story Bible (tutorial or connective lines written for the first-person version); everything else is quoted from the Bible. The boss fight and closing-cutscene lines (ch1_boss_*, ch1_closing_*, ch1_anchor_*, ch1_somnarch_*) were added in Phase 2b.",
+	"conversations": {
+		"ch1_opening_vo": [
+			{ "speaker": "REN", "text": "Just five more minutes. Then I'll practice the answers again.", "vo": true, "note": "Black screen, a ticking clock slowing down." }
+		],
+		"ch1_opening_mote": [
+			{ "speaker": "MOTE", "text": "Oh good, you're awake. Well, not AWAKE awake. That's the problem.", "note": "A crumpled paper in Ren's pocket has just unfolded into a fox." },
+			{ "speaker": "REN", "text": "...Did my interview notes just talk?" },
+			{ "speaker": "MOTE", "text": "I'm Mote. You're dreaming, and you're stuck. Look at the town clock." }
+		],
+		"ch1_opening_clock": [
+			{ "speaker": "MOTE", "text": "See that? That's wrong. When you notice something wrong, the dream loosens a little. Notice enough, and you can change it.", "note": "Camera has panned up to the 13-hour clock." }
+		],
+		"ch1_lens_gift": [
+			{ "speaker": "MOTE", "text": "Here. I folded you something.", "note": "NEW (Dream Lens, Phase 2a.5): a small paper lens unfolds in front of Ren." },
+			{ "speaker": "MOTE", "text": "A Dream Lens. Hold it up and really look. Wrong things can't hide from it.", "note": "NEW" }
+		],
+		"ch1_find_errors": [
+			{ "speaker": "MOTE", "text": "There are three wrong things in this square. Hold up the lens and keep it on one until you're sure.", "note": "NEW: tutorial line (Bible: 'Mote asks Ren to find THREE dream errors')." }
+		],
+		"ch1_lens_reminder": [
+			{ "speaker": "MOTE", "text": "Hold Right Click to raise the lens. Start with the clock. It's hard to miss.", "note": "NEW: plays if nothing has been noticed after a while." }
+		],
+		"ch1_noticed_clock": [
+			{ "speaker": "MOTE", "text": "Thirteen hours. Who needs thirteen hours?", "note": "NEW" }
+		],
+		"ch1_noticed_fountain": [
+			{ "speaker": "MOTE", "text": "Water falling UP. That's two kinds of wrong.", "note": "NEW" }
+		],
+		"ch1_noticed_sign": [
+			{ "speaker": "MOTE", "text": "The words won't sit still when you're not looking. Rude.", "note": "NEW" }
+		],
+		"ch1_bend_tutorial": [
+			{ "speaker": "MOTE", "text": "Feel that? That's Lucidity. The dream is loose enough to push around now.", "note": "NEW: tutorial (Bible: 'With a full meter, Mote teaches the first BEND')." },
+			{ "speaker": "MOTE", "text": "See those crates by the shed? Look at them and HOLD E. Make them into stairs.", "note": "NEW" }
+		],
+		"ch1_after_bend": [
+			{ "speaker": "MOTE", "text": "See? Dreams bend if you lean on them. Up onto the roof!", "note": "NEW" }
+		],
+		"ch1_rooftop": [
+			{ "speaker": "MOTE", "text": "Everything in this town leads to the clock tower. So that's where we're going.", "note": "NEW" }
+		],
+		"ch1_baker_loop": [
+			{ "speaker": "BAKER", "text": "Almost closing time. Almost closing time." }
+		],
+		"ch1_baker_break": [
+			{ "speaker": "BAKER", "text": "Almost closing ti-", "note": "NEW: she cuts herself off" },
+			{ "speaker": "BAKER", "text": "You're not from here. Nobody's supposed to leave." },
+			{ "speaker": "BAKER", "text": "Almost closing time. Almost closing time.", "note": "Back in her loop." }
+		],
+		"ch1_old_woman_loop": [
+			{ "speaker": "OLD WOMAN", "text": "The morning bus is late again." }
+		],
+		"ch1_child_loop": [
+			{ "speaker": "CHILD", "text": "Can I stay up a little longer?" }
+		],
+
+		"ch1_streets_enter": [
+			{ "speaker": "MOTE", "text": "The Lantern Streets. Stay near the light.", "note": "NEW" }
+		],
+		"ch1_drowser_intro": [
+			{ "speaker": "MOTE", "text": "See that lump in the shadows? That's a Drowser. If one yawns at you, you get sleepy.", "note": "NEW: tutorial (Bible: Drowsers and the Drowsiness bar)." },
+			{ "speaker": "MOTE", "text": "Get too sleepy and you sink deeper into the dream. You don't want that.", "note": "NEW" },
+			{ "speaker": "MOTE", "text": "Left Click to Pulse them away. Or hold E on one to freeze it, if you can spare the Lucidity.", "note": "NEW" }
+		],
+		"ch1_lens_only_hint": [
+			{ "speaker": "MOTE", "text": "Something about that mailbox feels off. Look at it through the lens.", "note": "NEW: mailbox shadow dream error." }
+		],
+		"ch1_noticed_shadow": [
+			{ "speaker": "MOTE", "text": "That shadow's pointing at the lamp. Shadows don't do that.", "note": "NEW" }
+		],
+		"ch1_noticed_stairs": [
+			{ "speaker": "MOTE", "text": "Stairs to nowhere, hanging off a wall. Sure. Why not.", "note": "NEW" }
+		],
+		"ch1_noticed_street_sign": [
+			{ "speaker": "MOTE", "text": "Another sign that can't spell when you look away.", "note": "NEW" }
+		],
+		"ch1_lamplighter_sighting": [
+			{ "speaker": "MOTE", "text": "That's the Lamplighter. He's the reason it's never morning here." },
+			{ "speaker": "REN", "text": "Why would anyone want it to never be morning?" },
+			{ "speaker": "MOTE", "text": "...You tell me.", "note": "(quietly)" }
+		],
+		"ch1_lantern_posts": [
+			{ "speaker": "MOTE", "text": "The lantern posts in that alley are still burning. Drowsers can't stand the light.", "note": "NEW: tutorial for the light puzzle." },
+			{ "speaker": "MOTE", "text": "Hold E on a post to slide it out of its nook. Make yourself a path of light.", "note": "NEW" }
+		],
+		"ch1_graffiti": [
+			{ "speaker": "MOTE", "text": "\"Morning comes at six, if you let it.\" Huh. Somebody wanted us to remember that.", "note": "NEW: points out the time-puzzle hint." }
+		],
+		"ch1_fragment2_voice": [
+			{ "speaker": "REN", "text": "I turned it off again. I'll just wing it tomorrow.", "vo": true, "note": "Plays when Memory Fragment #2 (the broken alarm clock) is picked up." }
+		],
+
+		"ch1_tower_enter": [
+			{ "speaker": "MOTE", "text": "Gears. Big ones. Hop onto a platform and let it carry you up.", "note": "NEW: tutorial for gear platforms." }
+		],
+		"ch1_pendulums": [
+			{ "speaker": "MOTE", "text": "Careful. Those pendulums will knock you right off. Wait for the swing, then go.", "note": "NEW" }
+		],
+		"ch1_gear_backward": [
+			{ "speaker": "MOTE", "text": "That gear's turning the wrong way. It'll carry you DOWN, into the teeth. Hold E on it to reverse it.", "note": "NEW: tutorial (Bible: 'Some spin backward, and Ren must Bend them')." }
+		],
+		"ch1_gear_fixed": [
+			{ "speaker": "MOTE", "text": "Much better. Going up!", "note": "NEW" }
+		],
+		"ch1_noticed_backward_clock": [
+			{ "speaker": "MOTE", "text": "That clock's running backward. Time in here can't decide which way to go.", "note": "NEW" }
+		],
+		"ch1_noticed_tower_sign": [
+			{ "speaker": "MOTE", "text": "Even the signs are confused.", "note": "NEW" }
+		],
+		"ch1_time_puzzle": [
+			{ "speaker": "MOTE", "text": "Three clocks. Three different times.", "note": "NEW: introduces the time puzzle." },
+			{ "speaker": "MOTE", "text": "Remember the writing on the wall back in the streets? \"Morning comes at six, if you let it.\"", "note": "NEW" },
+			{ "speaker": "MOTE", "text": "Hold E on a clock to turn its hands. Let go and they'll click into place.", "note": "NEW" }
+		],
+		"ch1_time_puzzle_solved": [
+			{ "speaker": "MOTE", "text": "Six o'clock. Sunrise. Something's opening up there!", "note": "NEW" }
+		],
+		"ch1_tower_top": [
+			{ "speaker": "MOTE", "text": "The top of the tower. He'll be up there.", "note": "NEW: leads into the boss (Phase 2b)." }
+		],
+
+		"ch1_boss_intro": [
+			{ "speaker": "LAMPLIGHTER", "text": "Little sleeper. Why hurry? Morning only brings the things you're afraid of. I keep the night for you. I keep it SAFE.", "note": "(voice like a creaking door)" },
+			{ "speaker": "REN", "text": "I didn't ask you to." },
+			{ "speaker": "LAMPLIGHTER", "text": "You did. Every night you said \"five more minutes.\"" }
+		],
+		"ch1_boss_phase1": [
+			{ "speaker": "MOTE", "text": "Those four lanterns are protecting him. Hold E on one to put it out. Keep moving!", "note": "NEW: phase 1 tutorial (ambient: the fight is on)." }
+		],
+		"ch1_boss_shielded": [
+			{ "speaker": "MOTE", "text": "It bounces right off him! Put out his lanterns first.", "note": "NEW: first Pulse while he's shielded." }
+		],
+		"ch1_boss_lens_hint": [
+			{ "speaker": "MOTE", "text": "Low on Lucidity? Some things up here are wrong too. Try the lens... when he's not looking.", "note": "NEW: plays in phase 1 if Lucidity is low (the arena's dream errors)." }
+		],
+		"ch1_boss_vulnerable": [
+			{ "speaker": "MOTE", "text": "His light's flickering! Pulse him, now!", "note": "NEW: all four lanterns are out." }
+		],
+		"ch1_boss_phase2": [
+			{ "speaker": "MOTE", "text": "I can't see a thing. Watch his glow. When the floor lights up, get out of the way!", "note": "NEW: phase 2 (the sky is blown out)." }
+		],
+		"ch1_boss_phase2_tip": [
+			{ "speaker": "MOTE", "text": "He's out of breath. That's your chance!", "note": "NEW: first time he pauses after a swing." }
+		],
+		"ch1_boss_phase3": [
+			{ "speaker": "MOTE", "text": "He's lighting that huge lantern! If it catches, it's night forever. Stop him!", "note": "NEW: phase 3 (his head-lantern has cracked)." }
+		],
+		"ch1_boss_phase3_tip": [
+			{ "speaker": "MOTE", "text": "He's guarding it. Knock him away first, then hit the base!", "note": "NEW: first Pulse on the lantern while he guards it." }
+		],
+		"ch1_boss_defeat": [
+			{ "speaker": "LAMPLIGHTER", "text": "You'll regret this. Mornings are cruel.", "note": "His lantern has shattered. He kneels." },
+			{ "speaker": "REN", "text": "Maybe. But at least they're real." }
+		],
+		"ch1_closing_mote": [
+			{ "speaker": "MOTE", "text": "Ren... that's your alarm clock. Go on. Take it.", "note": "NEW: the clock is ringing in the middle of the clock face." }
+		],
+		"ch1_anchor_mote": [
+			{ "speaker": "MOTE", "text": "Uh. Ren? The thing about dreams is that the only way out is DOWN.", "note": "The ground starts to crack." }
+		],
+		"ch1_somnarch_vo": [
+			{ "speaker": "SOMNARCH", "text": "Why are you running? You were sleeping so well.", "vo": true, "note": "(V.O., soft and kind) Ren falls into darkness." }
+		],
+		"ch1_noticed_sun": [
+			{ "speaker": "MOTE", "text": "The sun's hanging on a rope. Like a stage prop. Of course it is.", "note": "NEW: dream error in the boss arena." }
+		],
+		"ch1_noticed_flame": [
+			{ "speaker": "MOTE", "text": "That candle was out, and its wax was still floating.", "note": "NEW: dream error in the boss arena." }
+		],
+		"ch1_noticed_statue": [
+			{ "speaker": "MOTE", "text": "Did that cat just... watch you? Nope. Not anymore.", "note": "NEW: dream error in the boss arena." }
+		]
+	}
+}

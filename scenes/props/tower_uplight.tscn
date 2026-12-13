@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_iron"]
+albedo_color = Color(0.18, 0.16, 0.2, 1)
+metallic = 0.6
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="Mesh_arm"]
+size = Vector3(0.08, 0.08, 0.5)
+
+[sub_resource type="BoxMesh" id="Mesh_housing"]
+size = Vector3(0.36, 0.22, 0.3)
+
+[sub_resource type="BoxMesh" id="Mesh_lens"]
+size = Vector3(0.3, 0.02, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="Mat_lens"]
+albedo_color = Color(1, 0.85, 0.6, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.45, 1)
+emission_energy_multiplier = 4.0
+
+; Small facade lamp on a bracket, perched on the ledge lip below it. Origin =
+; the old mount point; the wall is 0.8 m behind along local -Z and the ledge face
+; about 0.6 m behind. The head is tilted so the glowing lens faces along the beam
+; (down and 20 deg back into the wall), so the light reads as coming out of the
+; lamp. Set spot_range per tier. Mount it upside down to wash the wall above.
+[node name="TowerUplight" type="Node3D"]
+
+[node name="Arm" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -0.55)
+mesh = SubResource("Mesh_arm")
+surface_material_override/0 = SubResource("Mat_iron")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.93969, 0.34202, 0, -0.34202, -0.93969, 0, -0.05, -0.45)
+
+[node name="Housing" type="MeshInstance3D" parent="Head"]
+mesh = SubResource("Mesh_housing")
+surface_material_override/0 = SubResource("Mat_iron")
+
+[node name="Lens" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_lens")
+surface_material_override/0 = SubResource("Mat_lens")
+
+[node name="Light" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.34202, 0.93969, 0, -0.93969, 0.34202, 0, -0.18, -0.5)
+light_color = Color(1, 0.72, 0.45, 1)
+light_energy = 10.0
+spot_range = 10.0
+spot_attenuation = 0.5
+spot_angle = 50.0

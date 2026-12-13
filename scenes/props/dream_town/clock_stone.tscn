@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/dream_town/floating_clock_stepping_stone.glb" id="1_model"]
+[ext_resource type="Script" path="res://scenes/props/spin.gd" id="2_spin"]
+
+[sub_resource type="Gradient" id="Grad_dot"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_dot"]
+gradient = SubResource("Grad_dot")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+; Fade in, hold, fade out.
+[sub_resource type="Gradient" id="Grad_fade"]
+offsets = PackedFloat32Array(0, 0.2, 0.75, 1)
+colors = PackedColorArray(0.8, 0.9, 1, 0, 0.85, 0.95, 1, 1, 0.8, 0.9, 1, 0.8, 0.8, 0.9, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_fade"]
+gradient = SubResource("Grad_fade")
+
+; A ring around the cone's axis (local Z). The Wind node spins, and the
+; particles use local coords, so they swirl around the cone.
+[sub_resource type="ParticleProcessMaterial" id="Proc_wind"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 2.6
+emission_ring_radius = 1.25
+emission_ring_inner_radius = 0.85
+direction = Vector3(0, 0, -1)
+spread = 30.0
+initial_velocity_min = 0.03
+initial_velocity_max = 0.12
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 1.2
+color_ramp = SubResource("Ramp_fade")
+
+[sub_resource type="StandardMaterial3D" id="Mat_wind"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("Tex_dot")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="Quad_wind"]
+material = SubResource("Mat_wind")
+size = Vector2(0.09, 0.09)
+
+; Chapter 1 dream-town look (Tripo model). A clock-face stepping stone: the dial lies in the clock's own XY plane, the cone hangs behind (-Z).
+; Scaled and turned to fill the old part's place.
+[node name="ClockStone" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(3.33333, 0, 0, 0, 0, -3.33333, 0, 3.33333, 0, 0.00167, 0, -3.325)
+
+; Bright wind motes swirling around the cone (model spans z 0 to -3.3, radius ~1.4).
+[node name="Wind" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.6)
+script = ExtResource("2_spin")
+cast_shadow = 0
+amount = 28
+lifetime = 2.2
+preprocess = 2.2
+local_coords = true
+visibility_aabb = AABB(-2, -2, -2, 4, 4, 4)
+process_material = SubResource("Proc_wind")
+draw_pass_1 = SubResource("Quad_wind")

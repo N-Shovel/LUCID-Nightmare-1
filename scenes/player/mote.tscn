@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/player/mote.gd" id="1_mote"]
+[ext_resource type="PackedScene" path="res://assets/characters/mote_fox.glb" id="2_fox"]
+
+; Mote, the origami paper fox (Tripo model, re-rigged in Blender). The model faces
+; +Z, so it is turned around to face -Z; centered on the node so it bobs in place.
+; Scaled 0.54 (0.6 of the old 0.9) so it takes less of the screen.
+; mote.gd makes its paper material see-through so it can fade.
+[node name="Mote" type="Node3D"]
+script = ExtResource("1_mote")
+
+[node name="Fox" parent="." instance=ExtResource("2_fox")]
+transform = Transform3D(-0.54, 0, 0, 0, 0.54, 0, 0, 0, -0.54, 0, -0.27, 0)
