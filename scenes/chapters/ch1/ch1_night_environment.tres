@@ -1,0 +1,33 @@
+[gd_resource type="Environment" format=3 uid="uid://d1tumx2n7aemm"]
+
+[ext_resource type="Texture2D" uid="uid://0re1qbg5vd3t" path="res://assets/town/dusk_clouds.png" id="clouds"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_night"]
+sky_top_color = Color(0.004, 0.005, 0.012, 1)
+sky_horizon_color = Color(0.02, 0.02, 0.04, 1)
+sky_curve = 0.16
+sky_cover = ExtResource("clouds")
+sky_cover_modulate = Color(0.25, 0.27, 0.4, 0.15)
+ground_bottom_color = Color(0.005, 0.004, 0.008, 1)
+ground_horizon_color = Color(0.012, 0.01, 0.018, 1)
+sun_angle_max = 12.0
+sun_curve = 0.08
+
+[sub_resource type="Sky" id="Sky_night"]
+sky_material = SubResource("SkyMat_night")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_night")
+ambient_light_source = 2
+ambient_light_color = Color(0.45, 0.5, 0.75, 1)
+ambient_light_sky_contribution = 0.3
+ambient_light_energy = 0.02
+tonemap_mode = 2
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.01, 0.01, 0.02, 1)
+fog_density = 0.045
+fog_sky_affect = 0.35
+fog_height = 2.0
+fog_height_density = 0.35

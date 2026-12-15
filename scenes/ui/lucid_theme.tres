@@ -1,0 +1,294 @@
+[gd_resource type="Theme" format=3 uid="uid://cqk33s2q32e1t"]
+
+[ext_resource type="FontFile" uid="uid://b3qwa4ltxddwe" path="res://assets/fonts/Roboto-Variable.ttf" id="font_roboto"]
+[ext_resource type="Texture2D" uid="uid://dhkfp2n1rb3b3" path="res://assets/ui/bar_paper.png" id="tex_bar"]
+[ext_resource type="Texture2D" uid="uid://dj4qglrovcj02" path="res://assets/ui/ink_circle.png" id="tex_circle"]
+[ext_resource type="Texture2D" uid="uid://dem0cuwkuiliy" path="res://assets/ui/pen_nib.png" id="tex_nib"]
+[ext_resource type="Texture2D" uid="uid://e0qfwgiu2vmo" path="res://assets/ui/paper_page.png" id="tex_page"]
+[ext_resource type="Texture2D" uid="uid://rtwh18kk0ugg" path="res://assets/ui/ink_scribble.png" id="tex_scribble"]
+[ext_resource type="Texture2D" uid="uid://duhfaalibphap" path="res://assets/ui/paper_strip.png" id="tex_strip"]
+
+[sub_resource type="FontVariation" id="Font_medium"]
+base_font = ExtResource("font_roboto")
+variation_opentype = {
+2003265652: 500
+}
+
+[sub_resource type="StyleBoxTexture" id="Strip_disabled"]
+content_margin_left = 30.0
+content_margin_top = 12.0
+content_margin_right = 30.0
+content_margin_bottom = 12.0
+texture = ExtResource("tex_strip")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(0.6, 0.56, 0.5, 0.55)
+
+[sub_resource type="StyleBoxTexture" id="Focus"]
+texture = ExtResource("tex_circle")
+expand_margin_left = 14.0
+expand_margin_top = 8.0
+expand_margin_right = 14.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="Strip_hover"]
+content_margin_left = 30.0
+content_margin_top = 12.0
+content_margin_right = 30.0
+content_margin_bottom = 12.0
+texture = ExtResource("tex_strip")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+expand_margin_left = 4.0
+expand_margin_right = 4.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(1.05, 1, 0.92, 1)
+
+[sub_resource type="StyleBoxTexture" id="Strip_pressed"]
+content_margin_left = 30.0
+content_margin_top = 13.0
+content_margin_right = 30.0
+content_margin_bottom = 11.0
+texture = ExtResource("tex_strip")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(0.74, 0.66, 0.55, 1)
+
+[sub_resource type="StyleBoxTexture" id="Strip_normal"]
+content_margin_left = 30.0
+content_margin_top = 12.0
+content_margin_right = 30.0
+content_margin_bottom = 12.0
+texture = ExtResource("tex_strip")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(0.9, 0.86, 0.78, 0.96)
+
+[sub_resource type="StyleBoxFlat" id="Check_hover"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.45, 0.25, 0.1, 0.1)
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="Separator_ink"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.18, 0.11, 0.07, 0.4)
+
+[sub_resource type="StyleBoxTexture" id="Slider_fill"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+texture = ExtResource("tex_scribble")
+expand_margin_top = 14.0
+expand_margin_bottom = 14.0
+axis_stretch_horizontal = 1
+modulate_color = Color(0.2, 0.12, 0.08, 0.95)
+
+[sub_resource type="StyleBoxTexture" id="Slider_fill_hover"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+texture = ExtResource("tex_scribble")
+expand_margin_top = 14.0
+expand_margin_bottom = 14.0
+axis_stretch_horizontal = 1
+modulate_color = Color(0.45, 0.13, 0.07, 1)
+
+[sub_resource type="StyleBoxFlat" id="Slider_track"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.3, 0.2, 0.12, 0.25)
+border_width_bottom = 1
+border_color = Color(0.18, 0.11, 0.07, 0.6)
+
+[sub_resource type="FontVariation" id="Font_bold"]
+base_font = ExtResource("font_roboto")
+variation_opentype = {
+2003265652: 700
+}
+
+[sub_resource type="StyleBoxTexture" id="Note"]
+content_margin_left = 26.0
+content_margin_top = 18.0
+content_margin_right = 26.0
+content_margin_bottom = 18.0
+texture = ExtResource("tex_strip")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(0.92, 0.88, 0.8, 0.94)
+
+[sub_resource type="StyleBoxTexture" id="Page"]
+content_margin_left = 66.0
+content_margin_top = 34.0
+content_margin_right = 40.0
+content_margin_bottom = 34.0
+texture = ExtResource("tex_page")
+texture_margin_left = 56.0
+texture_margin_top = 56.0
+texture_margin_right = 56.0
+texture_margin_bottom = 56.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="Bar_bg"]
+content_margin_left = 6.0
+content_margin_top = 5.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("tex_bar")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+axis_stretch_horizontal = 2
+modulate_color = Color(0.9, 0.85, 0.76, 0.92)
+
+[sub_resource type="StyleBoxEmpty" id="Tab_panel"]
+content_margin_top = 10.0
+
+[sub_resource type="StyleBoxFlat" id="Tab_unselected"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+draw_center = false
+border_width_bottom = 1
+border_color = Color(0.18, 0.11, 0.07, 0.25)
+
+[sub_resource type="StyleBoxFlat" id="Tab_selected"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+draw_center = false
+border_width_bottom = 2
+border_color = Color(0.55, 0.16, 0.1, 0.9)
+
+[sub_resource type="FontVariation" id="Font_black"]
+base_font = ExtResource("font_roboto")
+variation_opentype = {
+2003265652: 900
+}
+
+[sub_resource type="StyleBoxFlat" id="Scroll_grabber"]
+bg_color = Color(0.3, 0.18, 0.1, 0.55)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxEmpty" id="Scroll_track"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+
+[sub_resource type="StyleBoxFlat" id="Writing_line"]
+draw_center = false
+border_width_bottom = 1
+border_color = Color(0.94, 0.9, 0.82, 0.3)
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="Writing_fill"]
+texture = ExtResource("tex_scribble")
+axis_stretch_horizontal = 1
+modulate_color = Color(0.94, 0.88, 0.76, 0.9)
+
+[resource]
+default_font = ExtResource("font_roboto")
+default_font_size = 24
+Button/colors/font_color = Color(0.2, 0.12, 0.08, 1)
+Button/colors/font_disabled_color = Color(0.2, 0.12, 0.08, 0.4)
+Button/colors/font_focus_color = Color(0.2, 0.12, 0.08, 1)
+Button/colors/font_hover_color = Color(0.5, 0.13, 0.07, 1)
+Button/colors/font_hover_pressed_color = Color(0.14, 0.08, 0.05, 1)
+Button/colors/font_pressed_color = Color(0.14, 0.08, 0.05, 1)
+Button/fonts/font = SubResource("Font_medium")
+Button/styles/disabled = SubResource("Strip_disabled")
+Button/styles/focus = SubResource("Focus")
+Button/styles/hover = SubResource("Strip_hover")
+Button/styles/hover_pressed = SubResource("Strip_pressed")
+Button/styles/normal = SubResource("Strip_normal")
+Button/styles/pressed = SubResource("Strip_pressed")
+CheckButton/colors/font_color = Color(0.2, 0.12, 0.08, 1)
+CheckButton/colors/font_focus_color = Color(0.2, 0.12, 0.08, 1)
+CheckButton/colors/font_hover_color = Color(0.5, 0.13, 0.07, 1)
+CheckButton/colors/font_hover_pressed_color = Color(0.5, 0.13, 0.07, 1)
+CheckButton/colors/font_pressed_color = Color(0.2, 0.12, 0.08, 1)
+CheckButton/styles/focus = SubResource("Focus")
+CheckButton/styles/hover = SubResource("Check_hover")
+CheckButton/styles/hover_pressed = SubResource("Check_hover")
+CheckButton/styles/normal = SubResource("Empty")
+CheckButton/styles/pressed = SubResource("Empty")
+HSeparator/styles/separator = SubResource("Separator_ink")
+HSlider/icons/grabber = ExtResource("tex_nib")
+HSlider/icons/grabber_highlight = ExtResource("tex_nib")
+HSlider/styles/focus = SubResource("Focus")
+HSlider/styles/grabber_area = SubResource("Slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("Slider_fill_hover")
+HSlider/styles/slider = SubResource("Slider_track")
+InkFaint/base_type = &"Label"
+InkFaint/colors/font_color = Color(0.18, 0.11, 0.07, 0.55)
+InkFaint/colors/font_shadow_color = Color(0, 0, 0, 0)
+InkHeader/base_type = &"Label"
+InkHeader/colors/font_color = Color(0.55, 0.16, 0.1, 1)
+InkHeader/colors/font_shadow_color = Color(0, 0, 0, 0)
+InkHeader/fonts/font = SubResource("Font_bold")
+InkLabel/base_type = &"Label"
+InkLabel/colors/font_color = Color(0.18, 0.11, 0.07, 1)
+InkLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+InkText/base_type = &"RichTextLabel"
+InkText/colors/default_color = Color(0.18, 0.11, 0.07, 1)
+InkText/fonts/bold_font = SubResource("Font_bold")
+Label/colors/font_color = Color(0.94, 0.9, 0.82, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.6)
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 2
+Label/constants/shadow_outline_size = 4
+NotePanel/base_type = &"PanelContainer"
+NotePanel/styles/panel = SubResource("Note")
+Panel/styles/panel = SubResource("Page")
+PanelContainer/styles/panel = SubResource("Page")
+ProgressBar/styles/background = SubResource("Bar_bg")
+TabContainer/colors/font_hovered_color = Color(0.35, 0.12, 0.08, 1)
+TabContainer/colors/font_selected_color = Color(0.55, 0.16, 0.1, 1)
+TabContainer/colors/font_unselected_color = Color(0.18, 0.11, 0.07, 0.6)
+TabContainer/fonts/font = SubResource("Font_medium")
+TabContainer/styles/panel = SubResource("Tab_panel")
+TabContainer/styles/tab_hovered = SubResource("Tab_unselected")
+TabContainer/styles/tab_selected = SubResource("Tab_selected")
+TabContainer/styles/tab_unselected = SubResource("Tab_unselected")
+TitleLabel/base_type = &"Label"
+TitleLabel/fonts/font = SubResource("Font_black")
+TooltipLabel/colors/font_color = Color(0.18, 0.11, 0.07, 1)
+TooltipPanel/styles/panel = SubResource("Strip_normal")
+VScrollBar/styles/grabber = SubResource("Scroll_grabber")
+VScrollBar/styles/grabber_highlight = SubResource("Scroll_grabber")
+VScrollBar/styles/grabber_pressed = SubResource("Scroll_grabber")
+VScrollBar/styles/scroll = SubResource("Scroll_track")
+WritingBar/base_type = &"ProgressBar"
+WritingBar/styles/background = SubResource("Writing_line")
+WritingBar/styles/fill = SubResource("Writing_fill")
