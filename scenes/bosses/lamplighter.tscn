@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://fnttay1fds2y"]
+
+[ext_resource type="Script" uid="uid://buter4s16mfbq" path="res://scenes/bosses/lamplighter.gd" id="1_lamp"]
+[ext_resource type="Script" uid="uid://dyiew5al4dek1" path="res://scripts/systems/bend_freeze.gd" id="2_freeze"]
+[ext_resource type="PackedScene" uid="uid://d365i4jxy36a1" path="res://assets/characters/lamplighter.glb" id="body"]
+[ext_resource type="Texture2D" uid="uid://q1d64xwlyr58" path="res://assets/town/glass_cracks.png" id="cracks"]
+[ext_resource type="Shader" path="res://scenes/bosses/lamplighter_shield.gdshader" id="shield_shader"]
+
+[sub_resource type="SphereMesh" id="Mesh_glow"]
+radius = 0.11
+height = 0.22
+
+[sub_resource type="StandardMaterial3D" id="Mat_flame"]
+albedo_color = Color(1, 0.75, 0.35, 1)
+emission_enabled = true
+emission = Color(1, 0.6, 0.2, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_cracks"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("cracks")
+
+[sub_resource type="QuadMesh" id="Mesh_cracks"]
+material = SubResource("Mat_cracks")
+size = Vector2(0.24, 0.26)
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.6
+height = 3.5
+
+[sub_resource type="SphereMesh" id="Mesh_shield"]
+radius = 2.0
+height = 4.0
+radial_segments = 48
+rings = 24
+
+[sub_resource type="ShaderMaterial" id="Mat_shield"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("shield_shader")
+
+[sub_resource type="StandardMaterial3D" id="Mat_arc"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.45, 0.1, 0.4)
+
+[sub_resource type="BoxMesh" id="Mesh_arc_placeholder"]
+material = SubResource("Mat_arc")
+size = Vector3(0.01, 0.01, 0.01)
+
+[node name="Lamplighter" type="Node3D" unique_id=1450673182]
+script = ExtResource("1_lamp")
+
+[node name="Body" parent="." unique_id=740200899 instance=ExtResource("body")]
+transform = Transform3D(-3.4, 0, 0, 0, 3.4, 0, 0, 0, -3.4, 0, 0, 0)
+
+[node name="ArmLeft" type="Node3D" parent="." unique_id=986215427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 2.3, 0)
+
+[node name="ArmRight" type="Node3D" parent="." unique_id=372285720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 2.3, 0)
+
+[node name="Head" type="Node3D" parent="." unique_id=1719039711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 0)
+
+[node name="Glow" type="MeshInstance3D" parent="Head" unique_id=224546307]
+cast_shadow = 0
+mesh = SubResource("Mesh_glow")
+surface_material_override/0 = SubResource("Mat_flame")
+
+[node name="Cracks" type="Node3D" parent="Head" unique_id=176434301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+visible = false
+
+[node name="Front" type="MeshInstance3D" parent="Head/Cracks" unique_id=1572501861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.19)
+cast_shadow = 0
+mesh = SubResource("Mesh_cracks")
+
+[node name="Back" type="MeshInstance3D" parent="Head/Cracks" unique_id=1025535546]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0.19)
+cast_shadow = 0
+mesh = SubResource("Mesh_cracks")
+
+[node name="Light" type="OmniLight3D" parent="Head" unique_id=2008221170]
+light_color = Color(1, 0.65, 0.3, 1)
+light_energy = 3.0
+omni_range = 9.0
+
+[node name="Hitbox" type="StaticBody3D" parent="." unique_id=1416376821]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=1758508301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+shape = SubResource("Shape_body")
+
+[node name="Freeze" type="Node" parent="." unique_id=494749602]
+script = ExtResource("2_freeze")
+lucidity_cost = 15.0
+bend_time = 0.5
+max_range = 8.0
+one_shot = false
+prompt = "Freeze him"
+enabled = false
+
+[node name="Shield" type="MeshInstance3D" parent="." unique_id=787402525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("Mesh_shield")
+surface_material_override/0 = SubResource("Mat_shield")
+
+[node name="SwingArc" type="MeshInstance3D" parent="." unique_id=745529399]
+visible = false
+cast_shadow = 0
+mesh = SubResource("Mesh_arc_placeholder")
+surface_material_override/0 = SubResource("Mat_arc")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1354718987 groups=["debug_label"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+text = "The Lamplighter"
+font_size = 48
+outline_size = 10
