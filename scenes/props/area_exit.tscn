@@ -1,0 +1,202 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/area_exit.gd" id="1_exit"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/portal_hum.wav" id="hum"]
+
+[ext_resource type="Material" path="res://scenes/props/materials/soft_dot.tres" id="dot"]
+
+; The veil: a dark dream-haze, deep violet in the middle, glowing amber toward the rim.
+[sub_resource type="Gradient" id="Gradient_veil"]
+offsets = PackedFloat32Array(0, 0.55, 0.85, 1)
+colors = PackedColorArray(0.03, 0.02, 0.09, 0.92, 0.14, 0.07, 0.24, 0.85, 0.45, 0.22, 0.4, 0.7, 1, 0.7, 0.4, 0.9)
+
+[sub_resource type="GradientTexture2D" id="Texture_veil"]
+gradient = SubResource("Gradient_veil")
+width = 128
+height = 128
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Veil"]
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+albedo_texture = SubResource("Texture_veil")
+
+[sub_resource type="QuadMesh" id="Aperture"]
+size = Vector2(3.03, 3.28)
+material = SubResource("Veil")
+
+[sub_resource type="QuadMesh" id="Mesh_mote"]
+material = ExtResource("dot")
+size = Vector2(0.09, 0.09)
+
+[sub_resource type="QuadMesh" id="Mesh_glow"]
+material = ExtResource("dot")
+size = Vector2(1.6, 1.6)
+
+; Motes all over the veil drift in toward the middle and vanish: the dream pulling you in.
+[sub_resource type="Gradient" id="Gradient_mote"]
+offsets = PackedFloat32Array(0, 0.2, 0.75, 1)
+colors = PackedColorArray(1, 0.75, 0.45, 0, 1, 0.75, 0.45, 1, 0.65, 0.45, 1, 0.8, 0.5, 0.35, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_mote"]
+gradient = SubResource("Gradient_mote")
+
+[sub_resource type="Curve" id="Curve_shrink"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.2), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="Scale_shrink"]
+curve = SubResource("Curve_shrink")
+
+[sub_resource type="ParticleProcessMaterial" id="Particles_swirl"]
+emission_shape = 3
+emission_box_extents = Vector3(1.45, 1.55, 0.02)
+gravity = Vector3(0, 0, 0)
+radial_velocity_min = -1.1
+radial_velocity_max = -0.6
+scale_min = 0.6
+scale_max = 1.4
+scale_curve = SubResource("Scale_shrink")
+color_ramp = SubResource("Ramp_mote")
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 3.0
+turbulence_noise_speed = Vector3(0.2, 0.3, 0)
+turbulence_influence_min = 0.08
+turbulence_influence_max = 0.18
+
+; A slow-breathing glow at the heart of the portal.
+[sub_resource type="Gradient" id="Gradient_core"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.55, 0.35, 1, 0, 0.6, 0.4, 1, 0.35, 0.9, 0.55, 0.9, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_core"]
+gradient = SubResource("Gradient_core")
+
+[sub_resource type="ParticleProcessMaterial" id="Particles_core"]
+emission_shape = 1
+emission_sphere_radius = 0.25
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.3
+color_ramp = SubResource("Ramp_core")
+
+; Embers rising off the bottom of the frame.
+[sub_resource type="Gradient" id="Gradient_ember"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(1, 0.8, 0.5, 0, 1, 0.75, 0.4, 1, 1, 0.5, 0.3, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_ember"]
+gradient = SubResource("Gradient_ember")
+
+[sub_resource type="ParticleProcessMaterial" id="Particles_ember"]
+emission_shape = 3
+emission_box_extents = Vector3(1.5, 0.05, 0.15)
+direction = Vector3(0, 1, 0)
+spread = 15.0
+initial_velocity_min = 0.4
+initial_velocity_max = 0.9
+gravity = Vector3(0, 0.3, 0)
+scale_min = 0.4
+scale_max = 0.9
+color_ramp = SubResource("Ramp_ember")
+turbulence_enabled = true
+turbulence_noise_strength = 0.5
+turbulence_influence_min = 0.05
+turbulence_influence_max = 0.1
+
+[sub_resource type="BoxShape3D" id="Shape_exit"]
+size = Vector3(3, 3, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_post"]
+size = Vector3(0.3, 3.4, 0.3)
+
+[sub_resource type="BoxMesh" id="Mesh_beam"]
+size = Vector3(3.6, 0.3, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_glow"]
+albedo_color = Color(1, 0.85, 0.55, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.4, 1)
+emission_energy_multiplier = 1.5
+
+; Dream portal. Trigger layer 7 (64), watches the player (2).
+; Walk through it along -Z or +Z.
+[node name="AreaExit" type="Area3D"]
+collision_layer = 64
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_exit")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("Shape_exit")
+
+[node name="PostLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 1.7, 0)
+mesh = SubResource("Mesh_post")
+surface_material_override/0 = SubResource("Mat_glow")
+
+[node name="PostRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.7, 0)
+mesh = SubResource("Mesh_post")
+surface_material_override/0 = SubResource("Mat_glow")
+
+[node name="Beam" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
+mesh = SubResource("Mesh_beam")
+surface_material_override/0 = SubResource("Mat_glow")
+
+[node name="Veil" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.64, 0)
+cast_shadow = 0
+mesh = SubResource("Aperture")
+
+[node name="Hum" type="AudioStreamPlayer3D" parent="Veil"]
+stream = ExtResource("hum")
+bus = &"SFX"
+autoplay = true
+unit_size = 2.8
+max_distance = 9.0
+volume_db = -10.0
+max_db = -8.0
+
+[node name="Swirl" type="GPUParticles3D" parent="Veil"]
+amount = 160
+lifetime = 1.8
+preprocess = 1.8
+visibility_aabb = AABB(-2, -2, -1, 4, 4, 2)
+process_material = SubResource("Particles_swirl")
+draw_pass_1 = SubResource("Mesh_mote")
+
+[node name="Core" type="GPUParticles3D" parent="Veil"]
+amount = 6
+lifetime = 2.5
+preprocess = 2.5
+visibility_aabb = AABB(-2, -2, -1, 4, 4, 2)
+process_material = SubResource("Particles_core")
+draw_pass_1 = SubResource("Mesh_glow")
+
+[node name="Embers" type="GPUParticles3D" parent="Veil"]
+position = Vector3(0, -1.6, 0)
+amount = 30
+lifetime = 2.2
+preprocess = 2.2
+visibility_aabb = AABB(-2, -1, -1, 4, 5, 2)
+process_material = SubResource("Particles_ember")
+draw_pass_1 = SubResource("Mesh_mote")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+light_color = Color(1, 0.8, 0.5, 1)
+omni_range = 5.0
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+billboard = 1
+text = "To next area"
+font_size = 48
+outline_size = 10

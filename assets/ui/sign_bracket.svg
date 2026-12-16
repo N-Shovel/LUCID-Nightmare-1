@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="150" viewBox="0 0 760 150">
+  <title>Drifting Town sign bracket</title>
+  <defs>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#ffe1a0"/>
+      <stop offset=".23" stop-color="#c18b52"/>
+      <stop offset=".51" stop-color="#f0c682"/>
+      <stop offset=".82" stop-color="#ad7349"/>
+      <stop offset="1" stop-color="#795037"/>
+    </linearGradient>
+    <g id="hook">
+      <g fill="none" stroke="#120e1b" stroke-width="10">
+        <rect x="-8" y="25" width="16" height="28" rx="8"/>
+      </g>
+      <g fill="none" stroke="url(#brass)" stroke-width="4">
+        <rect x="-8" y="25" width="16" height="28" rx="8"/>
+      </g>
+      <rect x="-11" y="16" width="22" height="26" rx="4" fill="url(#brass)" stroke="#190f1c" stroke-width="3"/>
+      <path d="M-6 18v21M6 18v21" stroke="#674030" stroke-width="2"/>
+    </g>
+  </defs>
+  <!-- Wrought iron arm, brace and spear finial -->
+  <path d="M-8 131Q45 123 101 30M-8 97C69 82 27 23 12 63" fill="none" stroke="#100c1b" stroke-width="16"/>
+  <path d="M-8 126Q43 117 98 28M-8 92C64 78 27 26 12 59" fill="none" stroke="#845741" stroke-width="3"/>
+  <path d="M0 20H686V38H0" fill="#17101d" stroke="#0e0b19" stroke-width="4"/>
+  <path d="M0 21H684M0 33H684" stroke="#80523c" stroke-width="3"/>
+  <path d="M0 21H684" stroke="#eac283" stroke-width="2"/>
+  <path d="M678 29L702 14L748 29L702 44Z" fill="url(#brass)" stroke="#160e1b" stroke-width="4"/>
+  <path d="M690 29L703 24L729 29L703 34Z" fill="#2a1722"/>
+  <rect x="669" y="13" width="14" height="32" rx="4" fill="url(#brass)" stroke="#1b1220" stroke-width="3"/>
+  <use href="#hook" x="200"/>
+  <use href="#hook" x="570"/>
+
+</svg>

@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scenes/player/footsteps.gd" id="steps"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/jump.wav" id="jump"]
+[ext_resource type="Script" path="res://scenes/player/aim_ray.gd" id="2_aim"]
+[ext_resource type="Script" path="res://scripts/systems/lucidity.gd" id="3_lucidity"]
+[ext_resource type="Script" path="res://scripts/systems/drowsiness.gd" id="4_drowsiness"]
+[ext_resource type="Script" path="res://scripts/systems/air.gd" id="5_air"]
+[ext_resource type="Script" path="res://scripts/systems/pulse.gd" id="6_pulse"]
+[ext_resource type="PackedScene" path="res://scenes/player/hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://scenes/player/mote.tscn" id="8_mote"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="9_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/journal.tscn" id="10_journal"]
+[ext_resource type="Script" path="res://scripts/systems/dream_lens.gd" id="11_lens"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/lens_resonance.wav" id="lens_hum"]
+[ext_resource type="Script" path="res://scripts/systems/dawnbreak.gd" id="12_dawnbreak"]
+[ext_resource type="Script" path="res://scripts/systems/echo_call.gd" id="13_echo_call"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.35
+height = 1.8
+
+; Blob shadow: a soft dark circle projected straight down under the player,
+; so you can judge where you'll land in first-person platforming.
+[sub_resource type="Gradient" id="Gradient_shadow"]
+colors = PackedColorArray(0, 0, 0, 0.6, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_shadow"]
+gradient = SubResource("Gradient_shadow")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+; Layers: player is on layer 2 ("player") and collides with 1 ("world") + 4 ("interactable") = mask 9.
+; The aim ray sees world(1) + enemy(4) + interactable(8) + aim_only(128) = mask 141.
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 9
+script = ExtResource("1_player")
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="."]
+bus = &"Footsteps"
+script = ExtResource("steps")
+
+[node name="FloorProbe" type="RayCast3D" parent="."]
+enabled = false
+position = Vector3(0, 0.3, 0)
+target_position = Vector3(0, -0.65, 0)
+collision_mask = 9
+
+[node name="Jump" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("jump")
+volume_db = -5.0
+bus = &"Footsteps"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_body")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
+fov = 75.0
+near = 0.05
+
+[node name="AimRay" type="RayCast3D" parent="Head/Camera3D" node_paths=PackedStringArray("player", "lucidity")]
+target_position = Vector3(0, 0, -60)
+collision_mask = 141
+script = ExtResource("2_aim")
+player = NodePath("../../..")
+lucidity = NodePath("../../../Lucidity")
+
+[node name="Mote" parent="Head/Camera3D" node_paths=PackedStringArray("aim", "lens") instance=ExtResource("8_mote")]
+transform = Transform3D(-0.02703, 0, 0.12716, 0, 0.13, 0, -0.12716, 0, -0.02703, 0.23, -0.13, -0.32)
+aim = NodePath("../AimRay")
+lens = NodePath("../../../DreamLens")
+
+[node name="BlobShadow" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+size = Vector3(0.8, 2.4, 0.8)
+texture_albedo = SubResource("Texture_shadow")
+upper_fade = 0.2
+lower_fade = 0.2
+
+[node name="Lucidity" type="Node" parent="."]
+script = ExtResource("3_lucidity")
+
+[node name="Drowsiness" type="Node" parent="."]
+script = ExtResource("4_drowsiness")
+
+[node name="Air" type="Node" parent="." node_paths=PackedStringArray("drowsiness")]
+script = ExtResource("5_air")
+start_value = 100.0
+drowsiness = NodePath("../Drowsiness")
+
+[node name="Pulse" type="Node" parent="." node_paths=PackedStringArray("camera")]
+script = ExtResource("6_pulse")
+camera = NodePath("../Head/Camera3D")
+
+[node name="DreamLens" type="Node" parent="." node_paths=PackedStringArray("player", "camera")]
+script = ExtResource("11_lens")
+player = NodePath("..")
+camera = NodePath("../Head/Camera3D")
+
+[node name="Resonance" type="AudioStreamPlayer" parent="DreamLens"]
+stream = ExtResource("lens_hum")
+bus = &"SFX"
+
+[node name="Dawnbreak" type="Node" parent="." node_paths=PackedStringArray("player", "camera", "lucidity")]
+script = ExtResource("12_dawnbreak")
+player = NodePath("..")
+camera = NodePath("../Head/Camera3D")
+lucidity = NodePath("../Lucidity")
+
+[node name="EchoCall" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("13_echo_call")
+player = NodePath("..")
+
+[node name="HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("7_hud")]
+player = NodePath("..")
+
+[node name="PauseMenu" parent="." instance=ExtResource("9_pause")]
+
+[node name="Journal" parent="." instance=ExtResource("10_journal")]

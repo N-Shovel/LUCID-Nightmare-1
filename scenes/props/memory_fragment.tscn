@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/memory_fragment.gd" id="1_frag"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/memory_glow.wav" id="shimmer"]
+[ext_resource type="Script" path="res://scripts/systems/interactable.gd" id="2_inter"]
+[ext_resource type="PackedScene" path="res://assets/town/memory_glass.glb" id="3_glass"]
+[ext_resource type="Material" path="res://scenes/props/materials/soft_dot.tres" id="dot"]
+
+; A soft halo behind the shard.
+[sub_resource type="Gradient" id="Gradient_aura"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.7, 0.85, 1, 0, 0.75, 0.85, 1, 0.3, 0.9, 0.75, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_aura"]
+gradient = SubResource("Gradient_aura")
+
+[sub_resource type="ParticleProcessMaterial" id="Particles_aura"]
+emission_shape = 1
+emission_sphere_radius = 0.05
+gravity = Vector3(0, 0, 0)
+scale_min = 0.8
+scale_max = 1.2
+color_ramp = SubResource("Ramp_aura")
+
+[sub_resource type="QuadMesh" id="Mesh_aura"]
+material = ExtResource("dot")
+size = Vector2(0.9, 0.9)
+
+; Sparkles spiralling up around it, like bits of the memory coming loose.
+[sub_resource type="Gradient" id="Gradient_spark"]
+offsets = PackedFloat32Array(0, 0.2, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.85, 0.95, 1, 1, 0.75, 0.7, 1, 0.7, 0.7, 0.6, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_spark"]
+gradient = SubResource("Gradient_spark")
+
+[sub_resource type="ParticleProcessMaterial" id="Particles_spark"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.3
+emission_ring_radius = 0.35
+emission_ring_inner_radius = 0.25
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 0.15
+initial_velocity_max = 0.35
+gravity = Vector3(0, 0.05, 0)
+tangential_accel_min = 0.6
+tangential_accel_max = 1.0
+scale_min = 0.5
+scale_max = 1.2
+color_ramp = SubResource("Ramp_spark")
+
+[sub_resource type="QuadMesh" id="Mesh_spark"]
+material = ExtResource("dot")
+size = Vector2(0.06, 0.06)
+
+[sub_resource type="BoxShape3D" id="Shape_frag"]
+size = Vector3(0.6, 1.4, 0.6)
+
+[sub_resource type="CylinderMesh" id="Mesh_stand"]
+top_radius = 0.05
+bottom_radius = 0.2
+height = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_stand"]
+albedo_color = Color(0.25, 0.2, 0.3, 1)
+
+; Layer 4 ("interactable" = 8): solid, and the aim ray can hit it.
+[node name="MemoryFragment" type="StaticBody3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_frag")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("Shape_frag")
+
+[node name="Stand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("Mesh_stand")
+surface_material_override/0 = SubResource("Mat_stand")
+
+[node name="Shard" parent="." instance=ExtResource("3_glass")]
+position = Vector3(0, 1.12, 0)
+rotation = Vector3(-0.1, 0.22, -0.06)
+
+[node name="Aura" type="GPUParticles3D" parent="."]
+position = Vector3(0, 1.12, 0)
+amount = 4
+lifetime = 2.0
+preprocess = 2.0
+visibility_aabb = AABB(-1, -1, -1, 2, 2, 2)
+process_material = SubResource("Particles_aura")
+draw_pass_1 = SubResource("Mesh_aura")
+
+[node name="Sparkles" type="GPUParticles3D" parent="."]
+position = Vector3(0, 0.95, 0)
+amount = 36
+lifetime = 1.8
+preprocess = 1.8
+visibility_aabb = AABB(-1, -0.5, -1, 2, 2, 2)
+process_material = SubResource("Particles_spark")
+draw_pass_1 = SubResource("Mesh_spark")
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.12, 0)
+light_energy = 0.55
+omni_range = 2.0
+
+[node name="Label3D" type="Label3D" parent="." groups=["debug_label"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+billboard = 1
+text = "Memory Fragment"
+font_size = 32
+outline_size = 6
+
+[node name="Interactable" type="Node" parent="."]
+script = ExtResource("2_inter")
+prompt = "Pick up"
+
+[node name="Shimmer" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.12, 0)
+stream = ExtResource("shimmer")
+bus = &"SFX"
+unit_size = 2.5
+max_distance = 8.0
+volume_db = -11.0
+max_db = -9.0

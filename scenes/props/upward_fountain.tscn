@@ -1,0 +1,357 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/dream_error.gd" id="1_error"]
+[ext_resource type="Script" path="res://scenes/props/upward_fountain.gd" id="2_fountain"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fountain.wav" id="splash"]
+
+[ext_resource type="PackedScene" path="res://assets/town/fountain_basin.glb" id="basin"]
+[ext_resource type="Material" path="res://scenes/props/materials/soft_dot.tres" id="dot"]
+[ext_resource type="Shader" path="res://scenes/props/materials/fountain_water.gdshader" id="water_shader"]
+[ext_resource type="Shader" path="res://scenes/props/materials/fountain_floor.gdshader" id="floor_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_tiles_04/floor_tiles_04_diff.jpg" id="tiles_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_tiles_04/floor_tiles_04_nor_gl.jpg" id="tiles_nor"]
+
+[sub_resource type="CylinderShape3D" id="Shape_basin"]
+height = 0.6
+radius = 1.5
+
+[sub_resource type="CylinderShape3D" id="Shape_column"]
+height = 3.5
+radius = 0.5
+
+[sub_resource type="QuadMesh" id="Mesh_drop"]
+material = ExtResource("dot")
+size = Vector2(0.16, 0.16)
+
+[sub_resource type="QuadMesh" id="Mesh_glint"]
+material = ExtResource("dot")
+size = Vector2(0.07, 0.07)
+
+[sub_resource type="QuadMesh" id="Mesh_mist"]
+material = ExtResource("dot")
+size = Vector2(0.9, 0.9)
+
+; Water colour over a droplet's life: bright as it leaves, deep blue, then gone.
+[sub_resource type="Gradient" id="Gradient_water"]
+offsets = PackedFloat32Array(0, 0.15, 0.7, 1)
+colors = PackedColorArray(0.75, 0.95, 1, 0, 0.55, 0.85, 1, 0.9, 0.25, 0.55, 1, 0.6, 0.2, 0.4, 0.9, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_water"]
+gradient = SubResource("Gradient_water")
+
+[sub_resource type="Curve" id="Curve_swell"]
+_data = [Vector2(0, 0.4), 0.0, 2.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.5), -0.6, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="Scale_swell"]
+curve = SubResource("Curve_swell")
+
+; Droplets fall UP: gravity points upward. That's the dream error.
+[sub_resource type="ParticleProcessMaterial" id="Particles_water"]
+emission_shape = 1
+emission_sphere_radius = 0.14
+direction = Vector3(0, 1, 0)
+spread = 6.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.2
+gravity = Vector3(0, 3.5, 0)
+scale_min = 0.6
+scale_max = 1.3
+scale_curve = SubResource("Scale_swell")
+color_ramp = SubResource("Ramp_water")
+turbulence_enabled = true
+turbulence_noise_strength = 0.35
+turbulence_noise_scale = 4.0
+turbulence_influence_min = 0.05
+turbulence_influence_max = 0.12
+
+; Faint mist hanging over the pool.
+[sub_resource type="Gradient" id="Gradient_mist"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(0.5, 0.75, 1, 0, 0.5, 0.75, 1, 0.12, 0.5, 0.75, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_mist"]
+gradient = SubResource("Gradient_mist")
+
+[sub_resource type="ParticleProcessMaterial" id="Particles_mist"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.05
+emission_ring_radius = 0.6
+emission_ring_inner_radius = 0.1
+direction = Vector3(0, 1, 0)
+spread = 30.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.3
+gravity = Vector3(0, 0.05, 0)
+scale_min = 0.7
+scale_max = 1.4
+scale_curve = SubResource("Scale_swell")
+color_ramp = SubResource("Ramp_mist")
+
+; The water surface: a thin disc just under the rim (see fountain_water.gdshader).
+[sub_resource type="CylinderMesh" id="Mesh_pool"]
+top_radius = 1.36
+bottom_radius = 1.36
+height = 0.004
+radial_segments = 96
+cap_bottom = false
+
+; Two soft noise maps used as drifting ripples on the water.
+[sub_resource type="FastNoiseLite" id="Noise_ripple_a"]
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="Ripple_a"]
+width = 256
+height = 256
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+noise = SubResource("Noise_ripple_a")
+
+[sub_resource type="FastNoiseLite" id="Noise_ripple_b"]
+seed = 7
+frequency = 0.035
+
+[sub_resource type="NoiseTexture2D" id="Ripple_b"]
+width = 256
+height = 256
+seamless = true
+as_normal_map = true
+bump_strength = 4.0
+noise = SubResource("Noise_ripple_b")
+
+[sub_resource type="ShaderMaterial" id="Mat_pool"]
+render_priority = -1
+shader = ExtResource("water_shader")
+shader_parameter/ripple_a = SubResource("Ripple_a")
+shader_parameter/ripple_b = SubResource("Ripple_b")
+
+; The tiled floor seen through the water, on the basin's own floor (y 0.52, inner wall r 1.32).
+[sub_resource type="CylinderMesh" id="Mesh_floor"]
+top_radius = 1.32
+bottom_radius = 1.32
+height = 0.01
+radial_segments = 64
+cap_bottom = false
+
+[sub_resource type="ShaderMaterial" id="Mat_floor"]
+shader = ExtResource("floor_shader")
+shader_parameter/tiles = ExtResource("tiles_diff")
+shader_parameter/tiles_normal = ExtResource("tiles_nor")
+
+[sub_resource type="SphereMesh" id="Mesh_pearl"]
+radius = 0.075
+height = 0.15
+radial_segments = 16
+rings = 8
+
+; Pearly white with a soft blue inner glow (the environment's glow makes it bloom).
+[sub_resource type="StandardMaterial3D" id="Mat_pearl"]
+albedo_color = Color(0.93, 0.94, 1, 1)
+roughness = 0.12
+clearcoat_enabled = true
+emission_enabled = true
+emission = Color(0.7, 0.85, 1, 1)
+emission_energy_multiplier = 4.0
+
+; The removable basin model surrounds the animated pool and the dream-error droplets.
+[node name="UpwardFountain" type="StaticBody3D"]
+script = ExtResource("2_fountain")
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("Shape_basin")
+
+[node name="Basin" parent="." instance=ExtResource("basin")]
+
+[node name="PoolFloor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_floor")
+surface_material_override/0 = SubResource("Mat_floor")
+
+[node name="Pool" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.635, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_pool")
+surface_material_override/0 = SubResource("Mat_pool")
+
+[node name="Droplets" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+amount = 260
+lifetime = 1.4
+preprocess = 1.4
+visibility_aabb = AABB(-2, -1, -2, 4, 7, 4)
+process_material = SubResource("Particles_water")
+draw_pass_1 = SubResource("Mesh_drop")
+
+[node name="Glints" type="GPUParticles3D" parent="Droplets"]
+amount = 50
+lifetime = 1.4
+preprocess = 1.4
+visibility_aabb = AABB(-2, -1, -2, 4, 7, 4)
+process_material = SubResource("Particles_water")
+draw_pass_1 = SubResource("Mesh_glint")
+
+[node name="Mist" type="GPUParticles3D" parent="Droplets"]
+amount = 24
+lifetime = 2.6
+preprocess = 2.6
+visibility_aabb = AABB(-2, -1, -2, 4, 3, 4)
+process_material = SubResource("Particles_mist")
+draw_pass_1 = SubResource("Mesh_mist")
+
+; Glowing pearls set into the basin side band (r 1.43, y 0.2-0.45), with four soft
+; lights so the glow reaches the cobbles.
+[node name="Pearls" type="Node3D" parent="."]
+
+[node name="Pearl1" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.450, 0.33, 0.000)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl2" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.340, 0.33, 0.555)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl3" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.025, 0.33, 1.025)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl4" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.555, 0.33, 1.340)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl5" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.33, 1.450)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl6" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.555, 0.33, 1.340)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl7" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.025, 0.33, 1.025)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl8" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.340, 0.33, 0.555)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl9" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.450, 0.33, 0.000)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl10" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.340, 0.33, -0.555)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl11" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.025, 0.33, -1.025)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl12" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.555, 0.33, -1.340)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl13" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000, 0.33, -1.450)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl14" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.555, 0.33, -1.340)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl15" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.025, 0.33, -1.025)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Pearl16" type="MeshInstance3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.340, 0.33, -0.555)
+cast_shadow = 0
+mesh = SubResource("Mesh_pearl")
+surface_material_override/0 = SubResource("Mat_pearl")
+
+[node name="Glow1" type="OmniLight3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.237, 0.33, 1.237)
+light_color = Color(0.7, 0.85, 1, 1)
+light_energy = 0.6
+omni_range = 1.6
+
+[node name="Glow2" type="OmniLight3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.237, 0.33, 1.237)
+light_color = Color(0.7, 0.85, 1, 1)
+light_energy = 0.6
+omni_range = 1.6
+
+[node name="Glow3" type="OmniLight3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.237, 0.33, -1.237)
+light_color = Color(0.7, 0.85, 1, 1)
+light_energy = 0.6
+omni_range = 1.6
+
+[node name="Glow4" type="OmniLight3D" parent="Pearls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.237, 0.33, -1.237)
+light_color = Color(0.7, 0.85, 1, 1)
+light_energy = 0.6
+omni_range = 1.6
+
+[node name="WaterColumn" type="StaticBody3D" parent="."]
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaterColumn"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+shape = SubResource("Shape_column")
+
+[node name="Label3D" type="Label3D" parent="." groups=["debug_label"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
+billboard = 1
+text = "Fountain (flows upward)"
+font_size = 40
+outline_size = 8
+
+[node name="DreamError" type="Node" parent="."]
+script = ExtResource("1_error")
+
+[node name="Splash" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.7, 0)
+stream = ExtResource("splash")
+bus = &"SFX"
+autoplay = true
+unit_size = 3.0
+max_distance = 12.0
+volume_db = -10.0
+max_db = -9.0

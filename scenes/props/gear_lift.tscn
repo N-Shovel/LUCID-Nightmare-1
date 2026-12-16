@@ -1,0 +1,144 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scenes/props/gear_lift.gd" id="1_gear"]
+[ext_resource type="Script" path="res://scripts/systems/bend_reverse.gd" id="2_reverse"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/gear_turn.wav" id="turn"]
+
+[sub_resource type="TorusMesh" id="Mesh_rim"]
+inner_radius = 2.93
+outer_radius = 3.50
+rings = 56
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_gear"]
+albedo_color = Color(0.76, 0.53, 0.29, 1)
+metallic = 0.5
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="Mesh_hub"]
+top_radius = 0.6
+bottom_radius = 0.6
+height = 0.6
+
+[sub_resource type="BoxMesh" id="Mesh_spoke"]
+size = Vector3(6.6, 0.35, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_spoke"]
+albedo_color = Color(0.35, 0.39, 0.43, 1)
+metallic = 0.6
+
+[sub_resource type="CylinderShape3D" id="Shape_aim"]
+height = 2.5
+radius = 3.6
+
+[sub_resource type="BoxShape3D" id="Shape_grinder"]
+size = Vector3(2.8, 1.6, 2.0)
+
+[sub_resource type="PrismMesh" id="Mesh_tooth"]
+size = Vector3(0.35, 0.5, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_grinder"]
+albedo_color = Color(0.55, 0.12, 0.12, 1)
+metallic = 0.7
+emission_enabled = true
+emission = Color(0.6, 0.1, 0.05, 1)
+emission_energy_multiplier = 0.6
+
+; PLACEHOLDER clock-tower gear (see gear_lift.gd for how it works).
+; The Wheel spins (visual only). Platforms are created by the script under
+; "Platforms". AimTarget is on layer 8 ("aim_only" = 128): the aim ray hits it so
+; you can Bend the gear, but you walk through it. It fills the whole front of the
+; gear out to the platforms' front edge, so it's within reach from a boarding ledge.
+[node name="GearLift" type="Node3D"]
+script = ExtResource("1_gear")
+
+[node name="Turning" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("turn")
+bus = &"SFX"
+unit_size = 4.0
+max_distance = 14.0
+max_db = -9.0
+
+[node name="Wheel" type="Node3D" parent="."]
+
+[node name="Rim" type="MeshInstance3D" parent="Wheel"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("Mesh_rim")
+surface_material_override/0 = SubResource("Mat_gear")
+
+[node name="Hub" type="MeshInstance3D" parent="Wheel"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0.2)
+mesh = SubResource("Mesh_hub")
+surface_material_override/0 = SubResource("Mat_spoke")
+
+[node name="SpokeA" type="MeshInstance3D" parent="Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+mesh = SubResource("Mesh_spoke")
+surface_material_override/0 = SubResource("Mat_spoke")
+
+[node name="SpokeB" type="MeshInstance3D" parent="Wheel"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0.2)
+mesh = SubResource("Mesh_spoke")
+surface_material_override/0 = SubResource("Mat_spoke")
+
+[node name="SpokeC" type="MeshInstance3D" parent="Wheel"]
+rotation = Vector3(0, 0, 0.7854)
+mesh = SubResource("Mesh_spoke")
+surface_material_override/0 = SubResource("Mat_spoke")
+
+[node name="SpokeD" type="MeshInstance3D" parent="Wheel"]
+rotation = Vector3(0, 0, -0.7854)
+mesh = SubResource("Mesh_spoke")
+surface_material_override/0 = SubResource("Mat_spoke")
+
+[node name="Platforms" type="Node3D" parent="."]
+
+[node name="AimTarget" type="StaticBody3D" parent="."]
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AimTarget"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 1.25)
+shape = SubResource("Shape_aim")
+
+[node name="Grinder" type="Area3D" parent="."]
+collision_layer = 64
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grinder"]
+shape = SubResource("Shape_grinder")
+
+[node name="ToothA" type="MeshInstance3D" parent="Grinder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, -0.55, 0)
+mesh = SubResource("Mesh_tooth")
+surface_material_override/0 = SubResource("Mat_grinder")
+
+[node name="ToothB" type="MeshInstance3D" parent="Grinder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, -0.55, 0)
+mesh = SubResource("Mesh_tooth")
+surface_material_override/0 = SubResource("Mat_grinder")
+
+[node name="ToothC" type="MeshInstance3D" parent="Grinder"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, -0.6, 0.9, 0)
+mesh = SubResource("Mesh_tooth")
+surface_material_override/0 = SubResource("Mat_grinder")
+
+[node name="ToothD" type="MeshInstance3D" parent="Grinder"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0.6, 0.9, 0)
+mesh = SubResource("Mesh_tooth")
+surface_material_override/0 = SubResource("Mat_grinder")
+
+[node name="Label3D" type="Label3D" parent="." groups=["debug_label"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
+billboard = 1
+text = "Gear"
+font_size = 40
+outline_size = 8
+
+[node name="Bend" type="Node" parent="."]
+script = ExtResource("2_reverse")
+required = true
+lucidity_cost = 20.0
+bend_time = 1.0
+prompt = "Reverse the gear"

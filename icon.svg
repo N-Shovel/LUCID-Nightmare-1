@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>LUCID: Nightmare 1 — The Drifting Town</title>
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#412459"/>
+      <stop offset=".53" stop-color="#211332"/>
+      <stop offset="1" stop-color="#100c21"/>
+    </linearGradient>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#fff1aa"/>
+      <stop offset=".5" stop-color="#ffbf68"/>
+      <stop offset="1" stop-color="#eb7857"/>
+    </linearGradient>
+    <linearGradient id="dawn" x2="0" y2="1">
+      <stop stop-color="#fff5be"/>
+      <stop offset=".52" stop-color="#ffbd59"/>
+      <stop offset="1" stop-color="#fb6163"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#night)"/>
+  <rect x="1" y="1" width="126" height="126" rx="23" fill="none" stroke="#805185" stroke-opacity=".55" stroke-width="2"/>
+
+  <!-- Rays around the Dream Lens -->
+  <path fill="url(#brass)" d="M64 5l5 15-5 5-5-5z
+    M39 11l12 13-6 2z M89 11L77 24l6 2z
+    M17 26l18 6-6 5z M111 26l-18 6 6 5z
+    M17 102l12-11 6 5z M111 102L99 91l-6 5z
+    M39 117l6-15 6 2z M89 117l-6-15-6 2z
+    M64 103l5 6-5 14-5-14z"/>
+  <path fill="url(#brass)" d="M5 64C24 45 37 28 64 28s40 17 59 36C104 83 91 100 64 100S24 83 5 64Z"/>
+  <path fill="#190f2c" d="M15 64C30 46 47 35 64 35S98 46 113 64C98 82 81 93 64 93S30 82 15 64Z"/>
+  <path fill="#ffe3a0" d="M26 56Q27 63 32 64Q27 65 26 72Q25 65 20 64Q25 63 26 56Z
+    M102 56Q103 63 108 64Q103 65 102 72Q101 65 96 64Q101 63 102 56Z"/>
+
+  <!-- The clock tower and rooftops silhouetted against dawn -->
+  <path fill="url(#dawn)" d="M40 74a26 26 0 1 1 48 0l-5-6-9 10V58h3Q67 50 64 42Q61 50 51 58h3v20l-9-10Z"/>
+  <circle cx="64" cy="67" r="7.2" fill="#fff1ad"/>
+  <path d="M64 62v5l3.5 2" fill="none" stroke="#190f2c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#ffaf60" d="M59 85v-5a1.5 1.5 0 0 1 3 0v5z M66 85v-5a1.5 1.5 0 0 1 3 0v5z"/>
+</svg>

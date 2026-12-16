@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/boss_lantern.gd" id="1_lantern"]
+[ext_resource type="Script" path="res://scripts/systems/lantern_glow.gd" id="2_glow"]
+[ext_resource type="Script" path="res://scripts/systems/light_zone.gd" id="3_zone"]
+[ext_resource type="Script" path="res://scripts/systems/bend_snuff.gd" id="4_snuff"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/lantern_draw.wav" id="draw"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/dream_town/arena_lantern.tscn" id="housing"]
+
+[ext_resource type="PackedScene" path="res://assets/town/dusk_crucible.glb" id="column"]
+
+[sub_resource type="BoxShape3D" id="Shape_pedestal"]
+size = Vector3(1.4, 4.2, 1.4)
+
+[sub_resource type="SphereMesh" id="Mesh_glow"]
+radius = 0.43
+height = 1.03
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="Mat_glow"]
+albedo_color = Color(1, 0.8, 0.45, 1)
+emission_enabled = true
+emission = Color(1, 0.6, 0.25, 1)
+emission_energy_multiplier = 2.0
+
+; Arena lantern (about 4.2 m tall). Solid (layer 1), so the aim ray
+; finds the Bend on it. Light pool (LightZone) 3.5 m around it.
+[node name="BossLantern" type="StaticBody3D"]
+script = ExtResource("1_lantern")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("Shape_pedestal")
+
+[node name="Pedestal" parent="." instance=ExtResource("column")]
+position = Vector3(0, 1.12, 0)
+scale = Vector3(0.44, 1.53, 0.44)
+
+[node name="Cage" parent="." instance=ExtResource("housing")]
+position = Vector3(0, 2.97, 0)
+scale = Vector3(1.62, 1.37, 1.62)
+
+[node name="Glow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_glow")
+surface_material_override/0 = SubResource("Mat_glow")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 2.5
+omni_range = 7.0
+
+[node name="LightZone" type="Node3D" parent="."]
+script = ExtResource("3_zone")
+radius = 3.5
+
+[node name="LanternGlow" type="Node" parent="." node_paths=PackedStringArray("light", "glow_mesh", "zone")]
+script = ExtResource("2_glow")
+light = NodePath("../Light")
+glow_mesh = NodePath("../Glow")
+zone = NodePath("../LightZone")
+
+[node name="Draw" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 3, 0)
+stream = ExtResource("draw")
+bus = &"SFX"
+unit_size = 3.5
+max_distance = 10.0
+volume_db = -3.0
+max_db = -2.0
+
+; Required Bend (see bendable.gd): if you can't afford it, it takes what you have.
+[node name="Bend" type="Node" parent="." node_paths=PackedStringArray("charge_sound")]
+script = ExtResource("4_snuff")
+charge_sound = NodePath("../Draw")
+play_bend_sound = false
+lucidity_cost = 10.0
+bend_time = 2.5
+max_range = 3.5
+prompt = "Put out the lantern"
+required = true
+
+[node name="Label3D" type="Label3D" parent="." groups=["debug_label"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0)
+billboard = 1
+text = "Arena lantern"
+font_size = 40
+outline_size = 8

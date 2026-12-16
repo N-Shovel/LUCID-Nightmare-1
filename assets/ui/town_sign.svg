@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520">
+  <title>Drifting Town hanging sign</title>
+  <defs>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#ffe1a0"/>
+      <stop offset=".23" stop-color="#c18b52"/>
+      <stop offset=".51" stop-color="#f0c682"/>
+      <stop offset=".82" stop-color="#ad7349"/>
+      <stop offset="1" stop-color="#795037"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#281725"/>
+      <stop offset=".3" stop-color="#412433"/>
+      <stop offset=".66" stop-color="#361f2e"/>
+      <stop offset="1" stop-color="#1e1222"/>
+    </linearGradient>
+    <linearGradient id="enamel" x2="0" y2="1">
+      <stop stop-color="#171121"/>
+      <stop offset=".44" stop-color="#2b1c31"/>
+      <stop offset="1" stop-color="#15101e"/>
+    </linearGradient>
+    <g id="bolt">
+      <circle r="7" fill="url(#brass)" stroke="#140e1b" stroke-width="3"/>
+      <circle cy="-1" r="3" fill="#ffe2a0"/>
+    </g>
+    <path id="board" d="M154 98H311Q338 98 352 83Q385 50 418 83Q432 98 459 98H616
+      Q617 129 650 130V433Q617 434 616 465H468Q425 465 385 490Q345 465 302 465H154
+      Q153 434 120 433V130Q153 129 154 98Z"/>
+  </defs>
+
+  <!-- Carved walnut edge and recessed face -->
+  <use href="#board" y="13" fill="#0c0916" fill-opacity=".5" stroke="#0c0916" stroke-opacity=".4" stroke-width="12"/>
+  <use href="#board" y="7" fill="#261421" stroke="#0e0a16" stroke-width="12"/>
+  <use href="#board" fill="url(#wood)" stroke="url(#brass)" stroke-width="5"/>
+  <path d="M175 121H595Q601 143 626 149V414Q601 420 595 442H175Q169 420 144 414V149Q169 143 175 121Z"
+        fill="url(#enamel)" stroke="#100a17" stroke-width="8"/>
+  <path d="M179 126H591Q599 148 621 153V410Q599 416 591 437H179Q171 416 149 410V153Q171 148 179 126Z"
+        fill="none" stroke="#bd8754" stroke-width="2"/>
+  <g fill="none" stroke="#ae6f56" stroke-width="2" opacity=".32">
+    <path d="M216 107Q291 117 329 104M240 114L282 116M555 108Q521 115 462 108L438 109"/>
+    <path d="M130 178Q138 210 130 274T131 389M137 301L137 359M639 160Q632 197 639 246T638 398M633 216L634 274"/>
+    <path d="M171 454Q264 444 315 455T363 462M197 458L254 454M607 451Q498 458 482 453T411 465"/>
+  </g>
+  <use href="#bolt" x="200" y="109"/>
+  <use href="#bolt" x="570" y="109"/>
+  <use href="#bolt" x="200" y="454"/>
+  <use href="#bolt" x="570" y="454"/>
+
+  <!-- The watching eye in the crest -->
+  <path d="M264 114L344 109L356 114L344 119ZM506 114L426 109L414 114L426 119Z" fill="#b6814d"/>
+  <circle cx="385" cy="110" r="33" fill="#181121" stroke="url(#brass)" stroke-width="4"/>
+  <path d="M358 110Q385 77 412 110Q385 143 358 110Z" fill="#f2bc70"/>
+  <circle cx="385" cy="110" r="13" fill="#221327"/>
+  <path fill="#ffdb89" d="M385 99Q386 109 394 110Q386 111 385 121Q384 111 376 110Q384 109 385 99Z"/>
+  <path fill="url(#brass)" d="M385 444L396 456L385 478L374 456ZM324 447L367 453L371 461ZM446 447L403 453L399 461Z"/>
+</svg>

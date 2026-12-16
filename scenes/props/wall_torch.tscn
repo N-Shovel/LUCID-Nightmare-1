@@ -1,0 +1,238 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/wall_torch.gd" id="1_torch"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/torch_fire.wav" id="fire"]
+[ext_resource type="PackedScene" path="res://assets/town/wall_torch.glb" id="2_model"]
+
+; A soft round dot for embers and smoke. (Flame tongues get a teardrop made in wall_torch.gd.)
+[sub_resource type="Gradient" id="Grad_dot"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Tex_dot"]
+gradient = SubResource("Grad_dot")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_add"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_add_dot"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("Tex_dot")
+billboard_mode = 3
+billboard_keep_scale = true
+
+; --- Core: small, short-lived, pale-yellow tongues right on the head.
+[sub_resource type="Gradient" id="Grad_core"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 0.85, 0.55, 0, 1, 0.8, 0.45, 0.75, 1, 0.5, 0.15, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_core"]
+gradient = SubResource("Grad_core")
+
+[sub_resource type="ParticleProcessMaterial" id="Proc_core"]
+emission_shape = 1
+emission_sphere_radius = 0.025
+angle_min = -8.0
+angle_max = 8.0
+direction = Vector3(0, 1, 0)
+spread = 6.0
+initial_velocity_min = 0.25
+initial_velocity_max = 0.4
+gravity = Vector3(0, 0.6, 0)
+scale_min = 0.8
+scale_max = 1.1
+color_ramp = SubResource("Ramp_core")
+
+[sub_resource type="QuadMesh" id="Quad_core"]
+material = SubResource("Mat_add")
+size = Vector2(0.07, 0.14)
+
+; --- Flame tongues: orange, licking upward, swaying, shrinking to a point.
+[sub_resource type="Gradient" id="Grad_flame"]
+offsets = PackedFloat32Array(0, 0.12, 0.45, 0.75, 1)
+colors = PackedColorArray(1, 0.6, 0.2, 0, 1, 0.55, 0.16, 0.55, 0.95, 0.35, 0.07, 0.45, 0.6, 0.15, 0.03, 0.2, 0.25, 0.05, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_flame"]
+gradient = SubResource("Grad_flame")
+
+[sub_resource type="Curve" id="Curve_flame"]
+_data = [Vector2(0, 0.55), 0.0, 0.0, 0, 0, Vector2(0.3, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.25), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="Scale_flame"]
+curve = SubResource("Curve_flame")
+
+[sub_resource type="ParticleProcessMaterial" id="Proc_flame"]
+emission_shape = 1
+emission_sphere_radius = 0.04
+angle_min = -12.0
+angle_max = 12.0
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 0.3
+initial_velocity_max = 0.55
+gravity = Vector3(0, 0.9, 0)
+damping_min = 0.4
+damping_max = 0.8
+scale_min = 0.7
+scale_max = 1.25
+scale_curve = SubResource("Scale_flame")
+color_ramp = SubResource("Ramp_flame")
+turbulence_enabled = true
+turbulence_noise_strength = 0.35
+turbulence_noise_scale = 1.6
+turbulence_noise_speed = Vector3(0, 0.6, 0)
+
+[sub_resource type="QuadMesh" id="Quad_flame"]
+material = SubResource("Mat_add")
+size = Vector2(0.13, 0.26)
+
+; --- Embers: tiny bright sparks that pop off and wander up.
+[sub_resource type="Gradient" id="Grad_ember"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.8, 0.4, 1, 1, 0.4, 0.08, 0.9, 0.6, 0.1, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_ember"]
+gradient = SubResource("Grad_ember")
+
+[sub_resource type="ParticleProcessMaterial" id="Proc_ember"]
+lifetime_randomness = 0.5
+emission_shape = 1
+emission_sphere_radius = 0.05
+direction = Vector3(0, 1, 0)
+spread = 35.0
+initial_velocity_min = 0.4
+initial_velocity_max = 1.2
+gravity = Vector3(0, 0.3, 0)
+damping_min = 0.3
+damping_max = 0.6
+scale_min = 0.5
+scale_max = 1.2
+color_ramp = SubResource("Ramp_ember")
+turbulence_enabled = true
+turbulence_noise_strength = 1.6
+turbulence_noise_scale = 1.4
+
+[sub_resource type="QuadMesh" id="Quad_ember"]
+material = SubResource("Mat_add_dot")
+size = Vector2(0.022, 0.022)
+
+; --- Smoke: thin dark wisps that start above the flame and spread.
+[sub_resource type="Gradient" id="Grad_smoke"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(0.12, 0.1, 0.1, 0, 0.12, 0.1, 0.1, 0.22, 0.18, 0.16, 0.18, 0)
+
+[sub_resource type="GradientTexture1D" id="Ramp_smoke"]
+gradient = SubResource("Grad_smoke")
+
+[sub_resource type="Curve" id="Curve_smoke"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="Scale_smoke"]
+curve = SubResource("Curve_smoke")
+
+[sub_resource type="ParticleProcessMaterial" id="Proc_smoke"]
+emission_shape = 1
+emission_sphere_radius = 0.04
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 1, 0)
+spread = 8.0
+initial_velocity_min = 0.25
+initial_velocity_max = 0.4
+angular_velocity_min = -25.0
+angular_velocity_max = 25.0
+gravity = Vector3(0, 0.25, 0)
+scale_curve = SubResource("Scale_smoke")
+color_ramp = SubResource("Ramp_smoke")
+turbulence_enabled = true
+turbulence_noise_strength = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_smoke"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("Tex_dot")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="Quad_smoke"]
+material = SubResource("Mat_smoke")
+size = Vector2(0.35, 0.35)
+
+; Wall torch (assets/town/wall_torch.glb). Origin on the wall surface, +Z out of
+; the wall; the torch head is at about (0, 0.47, 0.39). Purely visual: no collision.
+[node name="WallTorch" type="Node3D"]
+script = ExtResource("1_torch")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Crackle" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.5, 0.395)
+stream = ExtResource("fire")
+bus = &"SFX"
+unit_size = 1.1
+max_distance = 2.5
+out_of_range_mode = 1
+volume_db = -9.0
+max_db = -9.0
+
+[node name="Core" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49, 0.395)
+cast_shadow = 0
+amount = 10
+lifetime = 0.35
+preprocess = 1.0
+visibility_aabb = AABB(-0.5, -0.3, -0.5, 1, 1.5, 1)
+process_material = SubResource("Proc_core")
+draw_pass_1 = SubResource("Quad_core")
+
+[node name="Flame" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.395)
+cast_shadow = 0
+amount = 22
+lifetime = 0.6
+preprocess = 1.0
+visibility_aabb = AABB(-0.5, -0.3, -0.5, 1, 1.5, 1)
+process_material = SubResource("Proc_flame")
+draw_pass_1 = SubResource("Quad_flame")
+
+[node name="Embers" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0.395)
+cast_shadow = 0
+amount = 10
+lifetime = 1.6
+preprocess = 2.0
+visibility_aabb = AABB(-1, -0.3, -1, 2, 2.5, 2)
+process_material = SubResource("Proc_ember")
+draw_pass_1 = SubResource("Quad_ember")
+
+[node name="Smoke" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0.41)
+cast_shadow = 0
+amount = 10
+lifetime = 2.2
+preprocess = 3.0
+visibility_aabb = AABB(-1, -0.3, -1, 2, 2.5, 2)
+process_material = SubResource("Proc_smoke")
+draw_pass_1 = SubResource("Quad_smoke")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.48)
+light_color = Color(1, 0.72, 0.45, 1)
+light_energy = 1.4
+omni_range = 10.0
