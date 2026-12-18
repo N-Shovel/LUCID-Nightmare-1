@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/props/materials/surface.gdshader" id="surface_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_roof_scales/dream_roof_scales_diff.jpg" id="tex_dream_roof_scales_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_roof_scales/dream_roof_scales_nor_gl.jpg" id="tex_dream_roof_scales_nor_gl"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_roof_scales/dream_roof_scales_rough.jpg" id="tex_dream_roof_scales_rough"]
+
+[resource]
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_roof_scales_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_roof_scales_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_roof_scales_rough")
+shader_parameter/floor_size = 4.0
+shader_parameter/floor_color = Color(0.5365, 0.4642, 0.3909, 1)
+shader_parameter/floor_mean = Color(0.5428, 0.5190, 0.5856, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_roof_scales_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_roof_scales_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_roof_scales_rough")
+shader_parameter/wall_size = 4.0
+shader_parameter/wall_color = Color(0.5365, 0.4642, 0.3909, 1)
+shader_parameter/wall_mean = Color(0.5428, 0.5190, 0.5856, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_roof_scales_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_roof_scales_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_roof_scales_rough")
+shader_parameter/ceil_size = 4.0
+shader_parameter/ceil_color = Color(0.5365, 0.4642, 0.3909, 1)
+shader_parameter/ceil_mean = Color(0.5428, 0.5190, 0.5856, 1)

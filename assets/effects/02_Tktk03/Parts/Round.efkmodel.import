@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://cjyp1sjjacbuy"
+path="res://.godot/imported/Round.efkmodel-d2fd46c5d37f80676634e29bef8db6a8.res"
+
+[deps]
+
+source_file="res://assets/effects/02_Tktk03/Parts/Round.efkmodel"
+dest_files=["res://.godot/imported/Round.efkmodel-d2fd46c5d37f80676634e29bef8db6a8.res"]
+
+[params]
+
+compress=true

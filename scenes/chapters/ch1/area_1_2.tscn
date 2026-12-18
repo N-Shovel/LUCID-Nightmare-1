@@ -1,0 +1,564 @@
+[gd_scene format=3 uid="uid://b40n8ve5fm1ub"]
+
+[ext_resource type="Script" uid="uid://beqvh8ddw0edx" path="res://scenes/chapters/ch1/area_1_2.gd" id="1_area_1_2"]
+[ext_resource type="Environment" uid="uid://d1tumx2n7aemm" path="res://scenes/chapters/ch1/ch1_night_environment.tres" id="2_ch1_dusk_e"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/props/town_house.tscn" id="4_town_house"]
+[ext_resource type="PackedScene" path="res://scenes/props/floating_lantern.tscn" id="5_floating_l"]
+[ext_resource type="PackedScene" path="res://scenes/props/lantern_post.tscn" id="6_lantern_po"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/drowser.tscn" id="7_drowser"]
+[ext_resource type="PackedScene" uid="uid://fnttay1fds2y" path="res://scenes/bosses/lamplighter.tscn" id="8_lamplighte"]
+[ext_resource type="PackedScene" path="res://scenes/props/wrong_shadow.tscn" id="9_wrong_shad"]
+[ext_resource type="PackedScene" path="res://scenes/props/upside_down_stairs.tscn" id="10_upside_dow"]
+[ext_resource type="PackedScene" path="res://scenes/props/scramble_sign.tscn" id="11_scramble_s"]
+[ext_resource type="PackedScene" path="res://scenes/props/memory_fragment.tscn" id="12_memory_fra"]
+[ext_resource type="PackedScene" path="res://scenes/props/checkpoint.tscn" id="13_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/props/area_exit.tscn" id="14_area_exit"]
+[ext_resource type="PackedScene" path="res://scenes/props/story_trigger.tscn" id="15_story_trig"]
+[ext_resource type="Script" uid="uid://dt3tlnhd7mwr3" path="res://scripts/systems/hint_marker.gd" id="16_hint_marke"]
+[ext_resource type="PackedScene" uid="uid://cy8qh3wavrjqf" path="res://assets/town/broken_alarm.glb" id="alarm_fragment"]
+[ext_resource type="Script" uid="uid://c6f5sy6s6drhy" path="res://scenes/props/firefly_swarm.gd" id="firefly_swarm"]
+[ext_resource type="PackedScene" path="res://scenes/props/mist.tscn" id="mist"]
+[ext_resource type="Shader" uid="uid://3tgxexwqa0h" path="res://scenes/props/materials/surface.gdshader" id="surface_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_cobble/dream_cobble_diff.jpg" id="tex_dream_cobble_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_cobble/dream_cobble_nor_gl.jpg" id="tex_dream_cobble_nor_gl"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_cobble/dream_cobble_rough.jpg" id="tex_dream_cobble_rough"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_stone_wall/dream_stone_wall_diff.jpg" id="tex_dream_stone_wall_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_stone_wall/dream_stone_wall_nor_gl.jpg" id="tex_dream_stone_wall_nor_gl"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_stone_wall/dream_stone_wall_rough.jpg" id="tex_dream_stone_wall_rough"]
+[ext_resource type="PackedScene" path="res://scenes/props/tower_uplight.tscn" id="tower_uplight"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/boss_suspense.wav" id="boss_suspense"]
+
+[sub_resource type="NavigationMesh" id="NavMesh"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+
+[sub_resource type="ShaderMaterial" id="Mat_cobble"]
+render_priority = 0
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_cobble_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_cobble_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_cobble_rough")
+shader_parameter/floor_size = 2.0
+shader_parameter/floor_color = Color(0.59, 0.54, 0.53, 1)
+shader_parameter/floor_mean = Color(0.5305, 0.5279, 0.5759, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/wall_size = 2.055
+shader_parameter/wall_color = Color(0.59, 0.54, 0.53, 1)
+shader_parameter/wall_mean = Color(0.4018, 0.3943, 0.4612, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/ceil_size = 2.055
+shader_parameter/ceil_color = Color(0.59, 0.54, 0.53, 1)
+shader_parameter/ceil_mean = Color(0.4018, 0.3943, 0.4612, 1)
+shader_parameter/checker_size = 0.0
+shader_parameter/checker_offset = Vector2(0, 0)
+shader_parameter/checker_dark = Color(0.16, 0.16, 0.18, 1)
+shader_parameter/wall_round = false
+shader_parameter/round_center = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="Mat_wall"]
+render_priority = 0
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/floor_size = 2.055
+shader_parameter/floor_color = Color(0.6, 0.49, 0.49, 1)
+shader_parameter/floor_mean = Color(0.4018, 0.3943, 0.4612, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/wall_size = 2.055
+shader_parameter/wall_color = Color(0.6, 0.49, 0.49, 1)
+shader_parameter/wall_mean = Color(0.4018, 0.3943, 0.4612, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/ceil_size = 2.055
+shader_parameter/ceil_color = Color(0.6, 0.49, 0.49, 1)
+shader_parameter/ceil_mean = Color(0.4018, 0.3943, 0.4612, 1)
+shader_parameter/checker_size = 0.0
+shader_parameter/checker_offset = Vector2(0, 0)
+shader_parameter/checker_dark = Color(0.16, 0.16, 0.18, 1)
+shader_parameter/wall_round = false
+shader_parameter/round_center = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="Mat_alley"]
+render_priority = 0
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/floor_size = 2.055
+shader_parameter/floor_color = Color(0.39, 0.37, 0.43, 1)
+shader_parameter/floor_mean = Color(0.4018, 0.3943, 0.4612, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/wall_size = 2.055
+shader_parameter/wall_color = Color(0.39, 0.37, 0.43, 1)
+shader_parameter/wall_mean = Color(0.4018, 0.3943, 0.4612, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/ceil_size = 2.055
+shader_parameter/ceil_color = Color(0.39, 0.37, 0.43, 1)
+shader_parameter/ceil_mean = Color(0.4018, 0.3943, 0.4612, 1)
+shader_parameter/checker_size = 0.0
+shader_parameter/checker_offset = Vector2(0, 0)
+shader_parameter/checker_dark = Color(0.16, 0.16, 0.18, 1)
+shader_parameter/wall_round = false
+shader_parameter/round_center = Vector2(0, 0)
+
+[node name="Area_1_2" type="Node3D" unique_id=1123738191]
+script = ExtResource("1_area_1_2")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=492750311]
+environment = ExtResource("2_ch1_dusk_e")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=137745045]
+transform = Transform3D(0, 0.04362, -0.99905, 0, 0.99905, 0.04362, 1, 0, 0, 0, 20, 0)
+light_color = Color(0.6, 0.7, 1, 1)
+light_energy = 0.0
+shadow_enabled = true
+directional_shadow_max_distance = 80.0
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=378342808]
+navigation_mesh = SubResource("NavMesh")
+
+[node name="Level" type="CSGCombiner3D" parent="NavigationRegion3D" unique_id=1594708472 groups=["footstep_pavement"]]
+use_collision = true
+
+[node name="Ground" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=1123398661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -51)
+size = Vector3(40, 1, 118)
+material = SubResource("Mat_cobble")
+
+[node name="GateSouth" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=374626119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 6.5)
+size = Vector3(24, 5, 1)
+material = SubResource("Mat_wall")
+
+[node name="GateWest" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=404531977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 2.5, 3)
+size = Vector3(7, 5, 6)
+material = SubResource("Mat_wall")
+
+[node name="GateEast" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=362931028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 2.5, 2)
+size = Vector3(7, 5, 8)
+material = SubResource("Mat_wall")
+
+[node name="StreetBackWest" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=1826936765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 2.5, -22)
+size = Vector3(1, 5, 44)
+material = SubResource("Mat_wall")
+
+[node name="StreetBackEast" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=810257104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 2.5, -23)
+size = Vector3(1, 5, 42)
+material = SubResource("Mat_wall")
+
+[node name="PlazaSouthWest" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=1577452425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.5, -44.5)
+size = Vector3(10, 5, 1)
+material = SubResource("Mat_wall")
+
+[node name="PlazaSouthEast" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=235077165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.5, -44.5)
+size = Vector3(10, 5, 1)
+material = SubResource("Mat_wall")
+
+[node name="PlazaWest" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=186248087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 2.5, -57.5)
+size = Vector3(1, 5, 25)
+material = SubResource("Mat_wall")
+
+[node name="PlazaEast" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=1343770590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 2.5, -57.5)
+size = Vector3(1, 5, 25)
+material = SubResource("Mat_wall")
+
+[node name="AlleyWest1" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=706824912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.5, -71)
+size = Vector3(8, 7, 2)
+material = SubResource("Mat_alley")
+
+[node name="AlleyWest2" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=1167507752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.5, -82)
+size = Vector3(8, 7, 12)
+material = SubResource("Mat_alley")
+
+[node name="AlleyWest3" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=1489864587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.5, -98.5)
+size = Vector3(8, 7, 13)
+material = SubResource("Mat_alley")
+
+[node name="NookBackW1" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=1119741237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.75, 3.5, -74)
+size = Vector3(4.5, 7, 4)
+material = SubResource("Mat_alley")
+
+[node name="NookBackW2" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=1023432243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.75, 3.5, -90)
+size = Vector3(4.5, 7, 4)
+material = SubResource("Mat_alley")
+
+[node name="AlleyEast1" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=1587761950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.5, -75)
+size = Vector3(8, 7, 10)
+material = SubResource("Mat_alley")
+
+[node name="AlleyEast2" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=1118497446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.5, -86)
+size = Vector3(8, 7, 4)
+material = SubResource("Mat_alley")
+
+[node name="AlleyEast3" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=1963981926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.5, -94)
+size = Vector3(8, 7, 4)
+material = SubResource("Mat_alley")
+
+[node name="AlleyEast4" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=756490819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3.5, -102.5)
+size = Vector3(8, 7, 5)
+material = SubResource("Mat_alley")
+
+[node name="NookBackE1" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=592525445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 3.5, -82)
+size = Vector3(4.5, 7, 4)
+material = SubResource("Mat_alley")
+
+[node name="NookBackFragment" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=2094775806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 3.5, -90)
+size = Vector3(4.5, 7, 4)
+material = SubResource("Mat_alley")
+
+[node name="NookBackE2" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=2070653099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 3.5, -98)
+size = Vector3(4.5, 7, 4)
+material = SubResource("Mat_alley")
+
+[node name="AlleyEnd" type="CSGBox3D" parent="NavigationRegion3D/Level" unique_id=1511081123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -105.5)
+size = Vector3(24, 7, 1)
+material = SubResource("Mat_alley")
+
+[node name="Houses" type="Node3D" parent="NavigationRegion3D" unique_id=1628674355]
+
+[node name="West1" parent="NavigationRegion3D/Houses" unique_id=1048238693 instance=ExtResource("4_town_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8, 0, -3.5)
+size = Vector3(7, 5, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="West2" parent="NavigationRegion3D/Houses" unique_id=185392036 instance=ExtResource("4_town_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8, 0, -14.5)
+size = Vector3(7, 6.5, 6)
+wall_color = Color(0.62, 0.5, 0.45, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="West3" parent="NavigationRegion3D/Houses" unique_id=1573335906 instance=ExtResource("4_town_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8, 0, -25.5)
+size = Vector3(7, 5, 6)
+wall_color = Color(0.5, 0.45, 0.58, 1)
+roof_color = Color(0.28, 0.2, 0.34, 1)
+
+[node name="West4" parent="NavigationRegion3D/Houses" unique_id=1255646976 instance=ExtResource("4_town_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8, 0, -36.5)
+size = Vector3(7, 6.5, 6)
+wall_color = Color(0.58, 0.48, 0.42, 1)
+roof_color = Color(0.34, 0.2, 0.24, 1)
+
+[node name="East1" parent="NavigationRegion3D/Houses" unique_id=1654683054 instance=ExtResource("4_town_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8, 0, -5.5)
+size = Vector3(7, 6, 6)
+wall_color = Color(0.5, 0.45, 0.58, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="East2" parent="NavigationRegion3D/Houses" unique_id=1119829430 instance=ExtResource("4_town_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8, 0, -16.5)
+size = Vector3(7, 4.8, 6)
+wall_color = Color(0.58, 0.48, 0.42, 1)
+roof_color = Color(0.28, 0.2, 0.34, 1)
+
+[node name="East3" parent="NavigationRegion3D/Houses" unique_id=671014758 instance=ExtResource("4_town_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8, 0, -27.5)
+size = Vector3(7, 6, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.34, 0.2, 0.24, 1)
+
+[node name="East4" parent="NavigationRegion3D/Houses" unique_id=1198642725 instance=ExtResource("4_town_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8, 0, -38.5)
+size = Vector3(7, 4.8, 6)
+wall_color = Color(0.62, 0.5, 0.45, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="TallWest" parent="NavigationRegion3D/Houses" unique_id=367127683 instance=ExtResource("4_town_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -67)
+size = Vector3(10, 8, 6)
+flat_roof = true
+wall_color = Color(0.4, 0.34, 0.44, 1)
+roof_color = Color(0.22, 0.16, 0.24, 1)
+
+[node name="TallEast" parent="NavigationRegion3D/Houses" unique_id=1501425020 instance=ExtResource("4_town_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -67)
+size = Vector3(10, 8, 6)
+flat_roof = true
+wall_color = Color(0.42, 0.36, 0.4, 1)
+roof_color = Color(0.22, 0.16, 0.24, 1)
+
+[node name="StreetLanterns" type="Node3D" parent="." unique_id=1095859232]
+
+[node name="Lantern1" parent="StreetLanterns" unique_id=380405435 instance=ExtResource("5_floating_l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Lantern2" parent="StreetLanterns" unique_id=1632788669 instance=ExtResource("5_floating_l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.5)
+
+[node name="Lantern3" parent="StreetLanterns" unique_id=695354598 instance=ExtResource("5_floating_l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+
+[node name="Lantern4" parent="StreetLanterns" unique_id=1176246985 instance=ExtResource("5_floating_l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -35.5)
+
+[node name="Lantern5" parent="StreetLanterns" unique_id=608506972 instance=ExtResource("5_floating_l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -54)
+
+[node name="Lantern6" parent="StreetLanterns" unique_id=1615821311 instance=ExtResource("5_floating_l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -54)
+
+[node name="RooftopLanterns" type="Node3D" parent="." unique_id=458651998]
+
+[node name="Rooftop1" parent="RooftopLanterns" unique_id=2070216538 instance=ExtResource("5_floating_l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 8, -66)
+height = 1.4
+lit = false
+makes_safe_zone = false
+extra_light = NodePath("Spotlight")
+
+[node name="Spotlight" type="SpotLight3D" parent="RooftopLanterns/Rooftop1" unique_id=1883507315]
+transform = Transform3D(1, 0, 0, 0, 0.7356, -0.6775, 0, 0.6775, 0.7356, 0, 5, 5)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 6.0
+spot_range = 10.0
+spot_angle = 40.0
+
+[node name="Rooftop2" parent="RooftopLanterns" unique_id=1550176262 instance=ExtResource("5_floating_l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 8, -66)
+height = 1.4
+lit = false
+makes_safe_zone = false
+extra_light = NodePath("Spotlight")
+
+[node name="Spotlight" type="SpotLight3D" parent="RooftopLanterns/Rooftop2" unique_id=411352715]
+transform = Transform3D(1, 0, 0, 0, 0.7356, -0.6775, 0, 0.6775, 0.7356, 0, 5, 5)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 6.0
+spot_range = 10.0
+spot_angle = 40.0
+
+[node name="Rooftop3" parent="RooftopLanterns" unique_id=185495799 instance=ExtResource("5_floating_l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 8, -66)
+height = 1.4
+lit = false
+makes_safe_zone = false
+extra_light = NodePath("Spotlight")
+
+[node name="Spotlight" type="SpotLight3D" parent="RooftopLanterns/Rooftop3" unique_id=587482325]
+transform = Transform3D(1, 0, 0, 0, 0.7356, -0.6775, 0, 0.6775, 0.7356, 0, 5, 5)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 6.0
+spot_range = 10.0
+spot_angle = 40.0
+
+[node name="Rooftop4" parent="RooftopLanterns" unique_id=472410863 instance=ExtResource("5_floating_l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 8, -66)
+height = 1.4
+lit = false
+makes_safe_zone = false
+extra_light = NodePath("Spotlight")
+
+[node name="Spotlight" type="SpotLight3D" parent="RooftopLanterns/Rooftop4" unique_id=618655199]
+transform = Transform3D(1, 0, 0, 0, 0.7356, -0.6775, 0, 0.6775, 0.7356, 0, 5, 5)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 6.0
+spot_range = 10.0
+spot_angle = 40.0
+
+[node name="AlleyPosts" type="Node3D" parent="." unique_id=1659687987]
+
+[node name="Post1" parent="AlleyPosts" unique_id=1862755656 instance=ExtResource("6_lantern_po")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.75, 0, -74)
+look_conversation = "ch1_lantern_posts"
+bend_offset = Vector3(5.75, 0, 0)
+
+[node name="Post2" parent="AlleyPosts" unique_id=733197567 instance=ExtResource("6_lantern_po")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 0, -82)
+look_conversation = "ch1_lantern_posts"
+bend_offset = Vector3(-5.75, 0, 0)
+
+[node name="Post3" parent="AlleyPosts" unique_id=1734340942 instance=ExtResource("6_lantern_po")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.75, 0, -90)
+look_conversation = "ch1_lantern_posts"
+bend_offset = Vector3(5.75, 0, 0)
+
+[node name="Post4" parent="AlleyPosts" unique_id=1738619232 instance=ExtResource("6_lantern_po")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 0, -98)
+look_conversation = "ch1_lantern_posts"
+bend_offset = Vector3(-5.75, 0, 0)
+
+[node name="Lamplighter" parent="." unique_id=428020368 instance=ExtResource("8_lamplighte")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 8, -67)
+
+[node name="Suspense" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("boss_suspense")
+bus = &"SFX"
+
+[node name="BossUplights" type="Node3D" parent="." unique_id=825001046]
+
+[node name="West1" parent="BossUplights" unique_id=1471868536 instance=ExtResource("tower_uplight")]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -12, 7.6, -63.2)
+
+[node name="West2" parent="BossUplights" unique_id=98669577 instance=ExtResource("tower_uplight")]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -7, 7.6, -63.2)
+
+[node name="East1" parent="BossUplights" unique_id=968949832 instance=ExtResource("tower_uplight")]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 7, 7.6, -63.2)
+
+[node name="East2" parent="BossUplights" unique_id=1231000840 instance=ExtResource("tower_uplight")]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 12, 7.6, -63.2)
+
+[node name="Drowsers" type="Node3D" parent="." unique_id=1237864386]
+
+[node name="Street1" parent="Drowsers" unique_id=1116665548 instance=ExtResource("7_drowser")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8, 0, -9)
+
+[node name="Street2" parent="Drowsers" unique_id=1569725502 instance=ExtResource("7_drowser")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8, 0, -22)
+
+[node name="Street3" parent="Drowsers" unique_id=1523050025 instance=ExtResource("7_drowser")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8, 0, -31)
+
+[node name="Alley1" parent="Drowsers" unique_id=181349442 instance=ExtResource("7_drowser")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -78)
+
+[node name="Alley2" parent="Drowsers" unique_id=1004095647 instance=ExtResource("7_drowser")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -86)
+
+[node name="Alley3" parent="Drowsers" unique_id=1094218339 instance=ExtResource("7_drowser")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -95)
+
+[node name="FragmentGuard" parent="Drowsers" unique_id=1432139552 instance=ExtResource("7_drowser")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5, 0, -89.5)
+
+[node name="WrongShadow" parent="." unique_id=1440388309 instance=ExtResource("9_wrong_shad")]
+transform = Transform3D(0.3342377, 0, -0.9424888, 0, 1, 0, 0.9424888, 0, 0.3342377, 3.8, 0, -19)
+
+[node name="LanternFrame" parent="WrongShadow" index="2"]
+transform = Transform3D(0.68, 0, 0, 0, 0.7, 0, 0, 0, 0.68, -2.4, 2.5, 0)
+
+[node name="DreamError" parent="WrongShadow" index="9"]
+mote_line = "ch1_noticed_shadow"
+
+[node name="UpsideDownStairs" parent="." unique_id=786464480 instance=ExtResource("10_upside_dow")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.9, 5.5, -26)
+
+[node name="DreamError" parent="UpsideDownStairs" index="8"]
+mote_line = "ch1_noticed_stairs"
+
+[node name="ScrambleSign" parent="." unique_id=97243730 instance=ExtResource("11_scramble_s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -41)
+text = "LANTERN ST."
+
+[node name="DreamError" parent="ScrambleSign" index="5"]
+mote_line = "ch1_noticed_street_sign"
+
+[node name="SignFireflies" type="Node3D" parent="." unique_id=446935958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2.4, -40.7)
+script = ExtResource("firefly_swarm")
+count = 5
+extents = Vector3(1.3, 0.5, 0.45)
+light_energy = 1.4
+light_range = 3.0
+
+[node name="Graffiti" type="Label3D" parent="." unique_id=631551430]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.95, 2.6, -100.5)
+modulate = Color(0.98, 0.92, 0.75, 1)
+outline_modulate = Color(0.1, 0.05, 0.12, 1)
+text = "MORNING COMES AT SIX,
+IF YOU LET IT."
+font_size = 72
+outline_size = 10
+
+[node name="MemoryFragment2" parent="." unique_id=424655533 instance=ExtResource("12_memory_fra")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.8, 0, -90)
+fragment_id = 2
+pickup_conversation = "ch1_fragment2_voice"
+
+[node name="BrokenAlarm" parent="." unique_id=1122129148 instance=ExtResource("alarm_fragment")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.2, 0.28, -90.6)
+
+[node name="CheckpointStreetEnd" parent="." unique_id=798109560 instance=ExtResource("13_checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -42)
+
+[node name="CheckpointPlaza" parent="." unique_id=1362268434 instance=ExtResource("13_checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
+
+[node name="CheckpointAlley" parent="." unique_id=588959873 instance=ExtResource("13_checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -86)
+
+[node name="AreaExit" parent="." unique_id=1129081129 instance=ExtResource("14_area_exit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -103.5)
+next_area = "1-3"
+
+[node name="Hints" type="Node3D" parent="." unique_id=28888573]
+
+[node name="Post" type="Marker3D" parent="Hints" unique_id=522316936]
+script = ExtResource("16_hint_marke")
+
+[node name="Exit" type="Marker3D" parent="Hints" unique_id=1832940180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -103.5)
+script = ExtResource("16_hint_marke")
+
+[node name="Triggers" type="Node3D" parent="." unique_id=439574899]
+
+[node name="DrowserIntro" parent="Triggers" unique_id=1858935449 instance=ExtResource("15_story_trig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+size = Vector3(10, 3, 2)
+
+[node name="LensHint" parent="Triggers" unique_id=1501333961 instance=ExtResource("15_story_trig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
+size = Vector3(10, 3, 4)
+
+[node name="Sighting" parent="Triggers" unique_id=969087744 instance=ExtResource("15_story_trig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -46.5)
+size = Vector3(10, 3, 3)
+
+[node name="Graffiti" parent="Triggers" unique_id=624919382 instance=ExtResource("15_story_trig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -98.5)
+size = Vector3(8, 3, 3)
+ambient_conversation = "ch1_graffiti"
+
+[node name="Player" parent="." unique_id=825934917 instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+
+[node name="StreetMist" parent="." unique_id=2125643060 instance=ExtResource("mist")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7, -21)
+size = Vector3(16, 9, 46)
+density = 40.0
+
+[node name="AlleyMist" parent="." unique_id=638746971 instance=ExtResource("mist")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7, -75)
+emitting = false
+size = Vector3(18, 9, 62)
+density = 25.0
+tint = Color(0.42, 0.38, 0.55, 1)
+
+[editable path="WrongShadow"]
+[editable path="UpsideDownStairs"]
+[editable path="ScrambleSign"]

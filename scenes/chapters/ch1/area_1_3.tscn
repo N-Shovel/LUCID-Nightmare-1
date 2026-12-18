@@ -1,0 +1,640 @@
+[gd_scene format=3 uid="uid://dfj5i5qi35ws7"]
+
+[ext_resource type="Script" uid="uid://rxl8mx5xvpdp" path="res://scenes/chapters/ch1/area_1_3.gd" id="1_area_1_3"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/props/gear_lift.tscn" id="3_gear_lift"]
+[ext_resource type="PackedScene" path="res://scenes/props/pendulum.tscn" id="4_pendulum"]
+[ext_resource type="PackedScene" path="res://scenes/props/clock_face.tscn" id="5_clock_face"]
+[ext_resource type="PackedScene" path="res://scenes/props/dream_town/tower_sign.tscn" id="6_scramble_s"]
+[ext_resource type="PackedScene" path="res://scenes/props/checkpoint.tscn" id="7_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/props/area_exit.tscn" id="8_area_exit"]
+[ext_resource type="PackedScene" path="res://scenes/props/story_trigger.tscn" id="9_story_trig"]
+[ext_resource type="Script" uid="uid://dt3tlnhd7mwr3" path="res://scripts/systems/hint_marker.gd" id="10_hint_marke"]
+[ext_resource type="Script" uid="uid://e1caibm4geb4" path="res://scripts/systems/dream_error.gd" id="11_dream_erro"]
+[ext_resource type="Script" uid="uid://ugqee02mg4gi" path="res://scripts/systems/bend_spin.gd" id="12_bend_spin"]
+[ext_resource type="PackedScene" path="res://scenes/props/wall_torch.tscn" id="13_wall_torch"]
+[ext_resource type="PackedScene" path="res://scenes/props/plank_glow.tscn" id="14_plank_glow"]
+[ext_resource type="Script" uid="uid://c6f5sy6s6drhy" path="res://scenes/props/firefly_swarm.gd" id="15_fireflies"]
+[ext_resource type="PackedScene" path="res://scenes/props/dream_town/clock_stone.tscn" id="dt_stone"]
+[ext_resource type="PackedScene" path="res://scenes/props/mist.tscn" id="mist"]
+[ext_resource type="Shader" uid="uid://3tgxexwqa0h" path="res://scenes/props/materials/surface.gdshader" id="surface_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_tower_brick/dream_tower_brick_diff.jpg" id="tex_dream_tower_brick_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_tower_brick/dream_tower_brick_nor_gl.jpg" id="tex_dream_tower_brick_nor_gl"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_tower_brick/dream_tower_brick_rough.jpg" id="tex_dream_tower_brick_rough"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_wood/dream_wood_diff.jpg" id="tex_dream_wood_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_wood/dream_wood_nor_gl.jpg" id="tex_dream_wood_nor_gl"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_wood/dream_wood_rough.jpg" id="tex_dream_wood_rough"]
+
+[sub_resource type="Environment" id="Env_tower"]
+background_mode = 1
+background_color = Color(0.002, 0.0015, 0.003, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.48, 0.42, 1)
+ambient_light_energy = 0.02
+tonemap_mode = 2
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.01, 0.01, 0.02, 1)
+fog_density = 0.012
+fog_height = -1.0
+fog_height_density = 0.4
+
+[sub_resource type="ShaderMaterial" id="Mat_stone"]
+render_priority = 0
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/floor_size = 2.5
+shader_parameter/floor_color = Color(0.34, 0.29, 0.34, 1)
+shader_parameter/floor_mean = Color(0.4319, 0.3976, 0.4510, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/wall_size = 2.5
+shader_parameter/wall_color = Color(0.34, 0.29, 0.34, 1)
+shader_parameter/wall_mean = Color(0.4319, 0.3976, 0.4510, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/ceil_size = 2.5
+shader_parameter/ceil_color = Color(0.34, 0.29, 0.34, 1)
+shader_parameter/ceil_mean = Color(0.4319, 0.3976, 0.4510, 1)
+shader_parameter/checker_size = 0.0
+shader_parameter/checker_offset = Vector2(0, 0)
+shader_parameter/checker_dark = Color(0.16, 0.16, 0.18, 1)
+shader_parameter/wall_round = false
+shader_parameter/round_center = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="Mat_dark"]
+render_priority = 0
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/floor_size = 2.5
+shader_parameter/floor_color = Color(0.08, 0.06, 0.1, 1)
+shader_parameter/floor_mean = Color(0.4319, 0.3976, 0.4510, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/wall_size = 2.5
+shader_parameter/wall_color = Color(0.08, 0.06, 0.1, 1)
+shader_parameter/wall_mean = Color(0.4319, 0.3976, 0.4510, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/ceil_size = 2.5
+shader_parameter/ceil_color = Color(0.08, 0.06, 0.1, 1)
+shader_parameter/ceil_mean = Color(0.4319, 0.3976, 0.4510, 1)
+shader_parameter/checker_size = 0.0
+shader_parameter/checker_offset = Vector2(0, 0)
+shader_parameter/checker_dark = Color(0.16, 0.16, 0.18, 1)
+shader_parameter/wall_round = false
+shader_parameter/round_center = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="Mat_floor"]
+render_priority = 0
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_wood_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_wood_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_wood_rough")
+shader_parameter/floor_size = 1.5
+shader_parameter/floor_color = Color(0.4, 0.3, 0.24, 1)
+shader_parameter/floor_mean = Color(0.5422, 0.4219, 0.3876, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_wood_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_wood_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_wood_rough")
+shader_parameter/wall_size = 1.5
+shader_parameter/wall_color = Color(0.4, 0.3, 0.24, 1)
+shader_parameter/wall_mean = Color(0.5422, 0.4219, 0.3876, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_wood_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_wood_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_wood_rough")
+shader_parameter/ceil_size = 1.5
+shader_parameter/ceil_color = Color(0.4, 0.3, 0.24, 1)
+shader_parameter/ceil_mean = Color(0.5422, 0.4219, 0.3876, 1)
+shader_parameter/checker_size = 0.0
+shader_parameter/checker_offset = Vector2(0, 0)
+shader_parameter/checker_dark = Color(0.16, 0.16, 0.18, 1)
+shader_parameter/wall_round = false
+shader_parameter/round_center = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="Mat_ledge"]
+render_priority = 0
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_wood_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_wood_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_wood_rough")
+shader_parameter/floor_size = 1.5
+shader_parameter/floor_color = Color(0.46, 0.34, 0.24, 1)
+shader_parameter/floor_mean = Color(0.5422, 0.4219, 0.3876, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_wood_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_wood_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_wood_rough")
+shader_parameter/wall_size = 1.5
+shader_parameter/wall_color = Color(0.46, 0.34, 0.24, 1)
+shader_parameter/wall_mean = Color(0.5422, 0.4219, 0.3876, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_wood_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_wood_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_wood_rough")
+shader_parameter/ceil_size = 1.5
+shader_parameter/ceil_color = Color(0.46, 0.34, 0.24, 1)
+shader_parameter/ceil_mean = Color(0.5422, 0.4219, 0.3876, 1)
+shader_parameter/checker_size = 0.0
+shader_parameter/checker_offset = Vector2(0, 0)
+shader_parameter/checker_dark = Color(0.16, 0.16, 0.18, 1)
+shader_parameter/wall_round = false
+shader_parameter/round_center = Vector2(0, 0)
+
+[sub_resource type="BoxShape3D" id="Shape_plank"]
+size = Vector3(2, 0.3, 1.2)
+
+[sub_resource type="BoxMesh" id="Mesh_plank"]
+size = Vector3(2, 0.3, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_plank"]
+albedo_color = Color(0.85, 0.65, 0.3, 1)
+metallic = 0.6
+roughness = 0.4
+emission_enabled = true
+emission = Color(1, 0.7, 0.3, 1)
+emission_energy_multiplier = 0.4
+
+[node name="Area_1_3" type="Node3D" unique_id=778426181]
+script = ExtResource("1_area_1_3")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2134216290]
+environment = SubResource("Env_tower")
+
+[node name="ShaftMist" parent="." unique_id=888314890 instance=ExtResource("mist")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, -4)
+size = Vector3(23, 5, 16)
+density = 70.0
+opacity = 0.6
+tint = Color(0.6, 0.52, 0.68, 1)
+drift_speed = 0.25
+
+[node name="ShaftMistHigh" parent="." unique_id=1278887476 instance=ExtResource("mist")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.2, -4)
+size = Vector3(23, 0.8, 16)
+density = 18.0
+opacity = 0.3
+tint = Color(0.6, 0.52, 0.68, 1)
+drift_speed = 0.2
+
+[node name="ShaftFireflies" type="Node3D" parent="." unique_id=1965352335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4)
+script = ExtResource("15_fireflies")
+count = 10
+extents = Vector3(9, 3, 6)
+
+[node name="Level" type="CSGCombiner3D" parent="." unique_id=475189591 groups=["footstep_wood"]]
+use_collision = true
+
+[node name="WallWest" type="CSGBox3D" parent="Level" unique_id=399394574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 10, 0)
+size = Vector3(1, 50, 26)
+material = SubResource("Mat_stone")
+
+[node name="WallEast" type="CSGBox3D" parent="Level" unique_id=1014903448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 10, 0)
+size = Vector3(1, 50, 26)
+material = SubResource("Mat_stone")
+
+[node name="WallNorth" type="CSGBox3D" parent="Level" unique_id=252676195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -12.5)
+size = Vector3(26, 50, 1)
+material = SubResource("Mat_stone")
+
+[node name="WallSouth" type="CSGBox3D" parent="Level" unique_id=599303819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 12.5)
+size = Vector3(26, 50, 1)
+material = SubResource("Mat_stone")
+
+[node name="Ceiling" type="CSGBox3D" parent="Level" unique_id=2099988308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 35.5, 0)
+size = Vector3(26, 1, 26)
+material = SubResource("Mat_stone")
+
+[node name="ShaftBottom" type="CSGBox3D" parent="Level" unique_id=827113798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.5, 0)
+size = Vector3(24, 1, 24)
+material = SubResource("Mat_dark")
+
+[node name="L0_Floor" type="CSGBox3D" parent="Level" unique_id=1940980923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.5, 8)
+size = Vector3(9, 1, 8)
+material = SubResource("Mat_floor")
+
+[node name="L0_BarrierEast" type="CSGBox3D" parent="Level" unique_id=315819596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85, 8.031347, 8)
+size = Vector3(0.3, 6.3373046, 8)
+material = SubResource("Mat_ledge")
+
+[node name="L0_RailingEast" type="CSGBox3D" parent="Level" unique_id=1490950596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, 4.15)
+size = Vector3(6, 1, 0.3)
+material = SubResource("Mat_ledge")
+
+[node name="L1_Balcony" type="CSGBox3D" parent="Level" unique_id=295256407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.95, 3.4, 5)
+size = Vector3(6.1, 0.5, 2)
+material = SubResource("Mat_ledge")
+
+[node name="L1_WestWalk" type="CSGBox3D" parent="Level" unique_id=1665726986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3.4, -3)
+size = Vector3(2, 0.5, 18)
+material = SubResource("Mat_ledge")
+
+[node name="L1_NorthWalk" type="CSGBox3D" parent="Level" unique_id=1796934695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.4, -11)
+size = Vector3(10, 0.5, 2)
+material = SubResource("Mat_ledge")
+
+[node name="L2_NorthWalk" type="CSGBox3D" parent="Level" unique_id=182894325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.45, 6.9, -11)
+size = Vector3(11.1, 0.5, 2)
+material = SubResource("Mat_ledge")
+
+[node name="L3_EastLedge" type="CSGBox3D" parent="Level" unique_id=1305927148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 8.45, 7.875)
+size = Vector3(3, 0.5, 8.25)
+material = SubResource("Mat_ledge")
+
+[node name="L4_LandingWest" type="CSGBox3D" parent="Level" unique_id=1928910164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 11.45, 8)
+size = Vector3(18, 0.5, 8)
+material = SubResource("Mat_floor")
+
+[node name="L4_LandingEast" type="CSGBox3D" parent="Level" unique_id=128632351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 11.45, 8)
+size = Vector3(3, 0.5, 8)
+material = SubResource("Mat_floor")
+
+[node name="TopPlatform" type="CSGBox3D" parent="Level" unique_id=259271828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 16, -9.75)
+size = Vector3(6, 0.5, 4.5)
+material = SubResource("Mat_floor")
+
+[node name="Lights" type="Node3D" parent="." unique_id=1853811037]
+
+[node name="Torch1" parent="Lights" unique_id=395151676 instance=ExtResource("13_wall_torch")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 2.2, 12)
+light_energy = 1.6
+light_range = 13.0
+
+[node name="Torch2" parent="Lights" unique_id=217561981 instance=ExtResource("13_wall_torch")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 5.5, 1)
+
+[node name="Torch3" parent="Lights" unique_id=1714561594 instance=ExtResource("13_wall_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 8.9, -12)
+
+[node name="Torch4" parent="Lights" unique_id=1827825279 instance=ExtResource("13_wall_torch")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 12, 9.8, -3)
+light_energy = 1.2
+light_range = 9.0
+
+[node name="Torch5" parent="Lights" unique_id=1545733164 instance=ExtResource("13_wall_torch")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10.5, 9.6, 12)
+light_energy = 1.0
+light_range = 7.0
+
+[node name="Torch6" parent="Lights" unique_id=122875486 instance=ExtResource("13_wall_torch")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.5, 13.6, 12)
+light_energy = 1.6
+light_range = 12.0
+
+[node name="Torch7" parent="Lights" unique_id=1098875335 instance=ExtResource("13_wall_torch")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 13.6, 12)
+light_energy = 1.2
+
+[node name="Torch8" parent="Lights" unique_id=792011187 instance=ExtResource("13_wall_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 17.8, -12)
+light_range = 9.0
+
+[node name="Torch9" parent="Lights" unique_id=168641682 instance=ExtResource("13_wall_torch")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -10, 13.6, 12)
+light_energy = 1.2
+light_range = 9.0
+
+[node name="Torch10" parent="Lights" unique_id=2097137594 instance=ExtResource("13_wall_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6.2, -12)
+light_energy = 1.2
+light_range = 9.0
+
+[node name="Torch11" parent="Lights" unique_id=339691066 instance=ExtResource("13_wall_torch")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 12, 8.8, -9.05)
+light_energy = 1.0
+light_range = 7.0
+
+[node name="Gears" type="Node3D" parent="." unique_id=1304480749]
+
+[node name="GearA" parent="Gears" unique_id=1754580628 instance=ExtResource("3_gear_lift")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1.5)
+
+[node name="GearB" parent="Gears" unique_id=899244562 instance=ExtResource("3_gear_lift")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0.7, -7.5)
+backward = true
+rise_on_reverse = 2.8
+
+[node name="GearC" parent="Gears" unique_id=1847577988 instance=ExtResource("3_gear_lift")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.5, 5.75, 7.9)
+radius = 3.0
+backward = true
+rise_on_reverse = 2.8
+
+[node name="Pendulums" type="Node3D" parent="." unique_id=2141819073]
+
+[node name="WestWalkA" parent="Pendulums" unique_id=509553996 instance=ExtResource("4_pendulum")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 8.65, 0)
+amplitude = 35
+period = 3
+
+[node name="WestWalkB" parent="Pendulums" unique_id=734304838 instance=ExtResource("4_pendulum")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 8.65, -5)
+amplitude = 35
+period = 3
+phase = 0.5
+
+[node name="WestBeam" type="CSGBox3D" parent="Pendulums" unique_id=1578769636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 8.85, 0)
+size = Vector3(0.5, 0.5, 24)
+material = SubResource("Mat_ledge")
+
+[node name="EastBeam" type="CSGBox3D" parent="Pendulums" unique_id=1032969957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.25, 13.2, -1.8)
+size = Vector3(3.5, 0.5, 0.5)
+material = SubResource("Mat_ledge")
+
+[node name="Stones" parent="Pendulums" unique_id=1268808957 instance=ExtResource("4_pendulum")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 13, -1.8)
+amplitude = 30
+period = 3.4
+phase = 0.25
+
+[node name="SteppingStones" type="Node3D" parent="." unique_id=1960020204]
+
+[node name="Stone1" parent="SteppingStones" unique_id=1001050386 instance=ExtResource("5_clock_face")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 9.5, 7.25, -7.8)
+shown_time = 1.5
+frame = ExtResource("dt_stone")
+
+[node name="Label3D" parent="SteppingStones/Stone1" index="8"]
+visible = false
+
+[node name="Stone2" parent="SteppingStones" unique_id=822067489 instance=ExtResource("5_clock_face")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 9.5, 7.6, -4.8)
+shown_time = 4.2
+frame = ExtResource("dt_stone")
+
+[node name="Label3D" parent="SteppingStones/Stone2" index="8"]
+visible = false
+
+[node name="Stone3" parent="SteppingStones" unique_id=703105964 instance=ExtResource("5_clock_face")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 9.5, 7.95, -1.8)
+shown_time = 6.9
+frame = ExtResource("dt_stone")
+
+[node name="Label3D" parent="SteppingStones/Stone3" index="8"]
+visible = false
+
+[node name="Stone4" parent="SteppingStones" unique_id=589700424 instance=ExtResource("5_clock_face")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 9.5, 8.3, 1.2)
+shown_time = 9.6
+frame = ExtResource("dt_stone")
+
+[node name="Label3D" parent="SteppingStones/Stone4" index="8"]
+visible = false
+
+[node name="BackwardClock" parent="." unique_id=1752887775 instance=ExtResource("5_clock_face")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2, 6.5, -3)
+tick_speed = -1.5
+
+[node name="Label3D" parent="BackwardClock" index="8"]
+text = "Clock (running backward)"
+
+[node name="DreamError" type="Node" parent="BackwardClock" unique_id=308449148]
+script = ExtResource("11_dream_erro")
+mote_line = "ch1_noticed_backward_clock"
+
+[node name="ClockFirefly" type="Node3D" parent="BackwardClock"]
+position = Vector3(-0.85, 1.5, 0.85)
+script = ExtResource("15_fireflies")
+count = 1
+extents = Vector3(0.36, 0.18, 0.15)
+light_energy = 0.45
+light_range = 2.5
+
+; Keep the hands readable even at the low point of the firefly's pulse.
+[node name="DialLight" type="OmniLight3D" parent="BackwardClock"]
+position = Vector3(0, 0.1, 1.65)
+light_color = Color(1, 0.84, 0.57, 1)
+light_energy = 0.85
+light_specular = 0.02
+omni_range = 3.2
+
+[node name="TowerSign" parent="." unique_id=2051121790 instance=ExtResource("6_scramble_s")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 12, 7.15, -10.65)
+text = "THIS WAY UP"
+
+[node name="DreamError" parent="TowerSign" index="9"]
+mote_line = "ch1_noticed_tower_sign"
+
+[node name="TimePuzzle" type="Node3D" parent="." unique_id=1242092808]
+
+[node name="Clocks" type="Node3D" parent="TimePuzzle" unique_id=1160617026]
+
+[node name="ClockSouth" parent="TimePuzzle/Clocks" unique_id=307792248 instance=ExtResource("5_clock_face")]
+transform = Transform3D(-1.6, 0, 0, 0, 1.6, 0, 0, 0, -1.6, -6, 14.8, 11.85)
+shown_time = 2
+target_hour = 6
+
+[node name="Label3D" parent="TimePuzzle/Clocks/ClockSouth" index="8"]
+text = "Clock"
+
+[node name="Spin" type="Node" parent="TimePuzzle/Clocks/ClockSouth" unique_id=1722773997]
+script = ExtResource("12_bend_spin")
+lucidity_cost = 5
+prompt = "Set to 6 o'clock"
+
+[node name="ClockWest" parent="TimePuzzle/Clocks" unique_id=1274537553 instance=ExtResource("5_clock_face")]
+transform = Transform3D(0, 0, 1.6, 0, 1.6, 0, -1.6, 0, 0, -11.85, 14.8, 8)
+shown_time = 9
+target_hour = 6
+
+[node name="Label3D" parent="TimePuzzle/Clocks/ClockWest" index="8"]
+text = "Clock"
+
+[node name="Spin" type="Node" parent="TimePuzzle/Clocks/ClockWest" unique_id=810219768]
+script = ExtResource("12_bend_spin")
+lucidity_cost = 5
+prompt = "Set to 6 o'clock"
+
+[node name="ClockShaft" parent="TimePuzzle/Clocks" unique_id=1181408565 instance=ExtResource("5_clock_face")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 3, 15, 2.5)
+shown_time = 11
+target_hour = 6
+
+[node name="Label3D" parent="TimePuzzle/Clocks/ClockShaft" index="8"]
+text = "Clock"
+
+[node name="Spin" type="Node" parent="TimePuzzle/Clocks/ClockShaft" unique_id=1042267863]
+script = ExtResource("12_bend_spin")
+lucidity_cost = 5
+prompt = "Set to 6 o'clock"
+
+[node name="Planks" type="Node3D" parent="TimePuzzle" unique_id=478440012]
+
+[node name="Plank1" type="StaticBody3D" parent="TimePuzzle/Planks" unique_id=913632041 groups=["footstep_wood"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 12.2, 2.9)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TimePuzzle/Planks/Plank1" unique_id=1104180315]
+shape = SubResource("Shape_plank")
+
+[node name="Mesh" type="MeshInstance3D" parent="TimePuzzle/Planks/Plank1" unique_id=94368837]
+mesh = SubResource("Mesh_plank")
+surface_material_override/0 = SubResource("Mat_plank")
+
+[node name="Glow" parent="TimePuzzle/Planks/Plank1" unique_id=1173552080 instance=ExtResource("14_plank_glow")]
+
+[node name="Plank2" type="StaticBody3D" parent="TimePuzzle/Planks" unique_id=544801687 groups=["footstep_wood"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 12.85, 1.3)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TimePuzzle/Planks/Plank2" unique_id=1041867720]
+shape = SubResource("Shape_plank")
+
+[node name="Mesh" type="MeshInstance3D" parent="TimePuzzle/Planks/Plank2" unique_id=2043504313]
+mesh = SubResource("Mesh_plank")
+surface_material_override/0 = SubResource("Mat_plank")
+
+[node name="Glow" parent="TimePuzzle/Planks/Plank2" unique_id=678389686 instance=ExtResource("14_plank_glow")]
+
+[node name="Plank3" type="StaticBody3D" parent="TimePuzzle/Planks" unique_id=561660528 groups=["footstep_wood"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 13.5, -0.3)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TimePuzzle/Planks/Plank3" unique_id=2013485917]
+shape = SubResource("Shape_plank")
+
+[node name="Mesh" type="MeshInstance3D" parent="TimePuzzle/Planks/Plank3" unique_id=1328771741]
+mesh = SubResource("Mesh_plank")
+surface_material_override/0 = SubResource("Mat_plank")
+
+[node name="Glow" parent="TimePuzzle/Planks/Plank3" unique_id=1134646797 instance=ExtResource("14_plank_glow")]
+
+[node name="Plank4" type="StaticBody3D" parent="TimePuzzle/Planks" unique_id=763398632 groups=["footstep_wood"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 14.15, -1.9)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TimePuzzle/Planks/Plank4" unique_id=59217569]
+shape = SubResource("Shape_plank")
+
+[node name="Mesh" type="MeshInstance3D" parent="TimePuzzle/Planks/Plank4" unique_id=1180346176]
+mesh = SubResource("Mesh_plank")
+surface_material_override/0 = SubResource("Mat_plank")
+
+[node name="Glow" parent="TimePuzzle/Planks/Plank4" unique_id=1621877656 instance=ExtResource("14_plank_glow")]
+
+[node name="Plank5" type="StaticBody3D" parent="TimePuzzle/Planks" unique_id=797072006 groups=["footstep_wood"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 14.8, -3.5)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TimePuzzle/Planks/Plank5" unique_id=1304998482]
+shape = SubResource("Shape_plank")
+
+[node name="Mesh" type="MeshInstance3D" parent="TimePuzzle/Planks/Plank5" unique_id=1251346608]
+mesh = SubResource("Mesh_plank")
+surface_material_override/0 = SubResource("Mat_plank")
+
+[node name="Glow" parent="TimePuzzle/Planks/Plank5" unique_id=1420842304 instance=ExtResource("14_plank_glow")]
+
+[node name="Plank6" type="StaticBody3D" parent="TimePuzzle/Planks" unique_id=1361977686 groups=["footstep_wood"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 15.45, -5.1)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TimePuzzle/Planks/Plank6" unique_id=1902585548]
+shape = SubResource("Shape_plank")
+
+[node name="Mesh" type="MeshInstance3D" parent="TimePuzzle/Planks/Plank6" unique_id=609648303]
+mesh = SubResource("Mesh_plank")
+surface_material_override/0 = SubResource("Mat_plank")
+
+[node name="Glow" parent="TimePuzzle/Planks/Plank6" unique_id=1910517438 instance=ExtResource("14_plank_glow")]
+
+[node name="Plank7" type="StaticBody3D" parent="TimePuzzle/Planks" unique_id=1937938437 groups=["footstep_wood"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 16.1, -6.7)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TimePuzzle/Planks/Plank7" unique_id=679800107]
+shape = SubResource("Shape_plank")
+
+[node name="Mesh" type="MeshInstance3D" parent="TimePuzzle/Planks/Plank7" unique_id=181439102]
+mesh = SubResource("Mesh_plank")
+surface_material_override/0 = SubResource("Mat_plank")
+
+[node name="Glow" parent="TimePuzzle/Planks/Plank7" unique_id=1674179806 instance=ExtResource("14_plank_glow")]
+
+[node name="CheckpointL1" parent="." unique_id=1099091571 instance=ExtResource("7_checkpoint")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7, 3.65, 5)
+
+[node name="CheckpointL2" parent="." unique_id=1719628364 instance=ExtResource("7_checkpoint")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4, 7.15, -11)
+
+[node name="CheckpointL3" parent="." unique_id=1299855744 instance=ExtResource("7_checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 8.7, 10)
+
+[node name="CheckpointL4" parent="." unique_id=617792138 instance=ExtResource("7_checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 11.7, 9)
+
+[node name="AreaExit" parent="." unique_id=800947116 instance=ExtResource("8_area_exit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 16.25, -10.5)
+next_area = "1-boss"
+
+[node name="Hints" type="Node3D" parent="." unique_id=2058663621]
+
+[node name="Gear" type="Marker3D" parent="Hints" unique_id=1971144365]
+script = ExtResource("10_hint_marke")
+
+[node name="Exit" type="Marker3D" parent="Hints" unique_id=1221387676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 18, -10.5)
+script = ExtResource("10_hint_marke")
+
+[node name="Triggers" type="Node3D" parent="." unique_id=149086285]
+
+[node name="Pendulums" parent="Triggers" unique_id=2138605108 instance=ExtResource("9_story_trig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3.65, 4.5)
+size = Vector3(2, 2, 3)
+ambient_conversation = "ch1_pendulums"
+
+[node name="GearB" parent="Triggers" unique_id=1216840257 instance=ExtResource("9_story_trig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.65, -11)
+size = Vector3(6, 2, 2)
+
+[node name="GearC" parent="Triggers" unique_id=235730635 instance=ExtResource("9_story_trig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 8.7, 7)
+size = Vector3(3, 2, 5)
+
+[node name="Puzzle" parent="Triggers" unique_id=259554007 instance=ExtResource("9_story_trig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.7, 8)
+size = Vector3(24, 3, 8)
+
+[node name="Top" parent="Triggers" unique_id=405130068 instance=ExtResource("9_story_trig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 16.25, -8.5)
+size = Vector3(6, 2, 2)
+ambient_conversation = "ch1_tower_top"
+
+[node name="Player" parent="." unique_id=1384754161 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[editable path="SteppingStones/Stone1"]
+[editable path="SteppingStones/Stone2"]
+[editable path="SteppingStones/Stone3"]
+[editable path="SteppingStones/Stone4"]
+[editable path="BackwardClock"]
+[editable path="TowerSign"]
+[editable path="TimePuzzle/Clocks/ClockSouth"]
+[editable path="TimePuzzle/Clocks/ClockWest"]
+[editable path="TimePuzzle/Clocks/ClockShaft"]

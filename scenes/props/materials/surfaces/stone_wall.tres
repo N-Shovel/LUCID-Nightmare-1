@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/props/materials/surface.gdshader" id="surface_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_stone_wall/dream_stone_wall_diff.jpg" id="tex_dream_stone_wall_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_stone_wall/dream_stone_wall_nor_gl.jpg" id="tex_dream_stone_wall_nor_gl"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_stone_wall/dream_stone_wall_rough.jpg" id="tex_dream_stone_wall_rough"]
+
+[resource]
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/floor_size = 2.055
+shader_parameter/floor_color = Color(0.3093, 0.2775, 0.2328, 1)
+shader_parameter/floor_mean = Color(0.4018, 0.3943, 0.4612, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/wall_size = 2.055
+shader_parameter/wall_color = Color(0.3093, 0.2775, 0.2328, 1)
+shader_parameter/wall_mean = Color(0.4018, 0.3943, 0.4612, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/ceil_size = 2.055
+shader_parameter/ceil_color = Color(0.3093, 0.2775, 0.2328, 1)
+shader_parameter/ceil_mean = Color(0.4018, 0.3943, 0.4612, 1)

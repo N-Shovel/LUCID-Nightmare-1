@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://bc2owie5nyr8l"
+path="res://.godot/imported/Benediction.efkefc-50ec570a975b0e28b15aafd72578c12a.res"
+
+[deps]
+
+source_file="res://assets/effects/01_Pierre02/Benediction.efkefc"
+dest_files=["res://.godot/imported/Benediction.efkefc-50ec570a975b0e28b15aafd72578c12a.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

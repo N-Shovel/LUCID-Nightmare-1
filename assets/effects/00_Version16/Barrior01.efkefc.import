@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://dbmmx8kdtlvt2"
+path="res://.godot/imported/Barrior01.efkefc-6ed624b5b04c0d7d8163f335e0341361.res"
+
+[deps]
+
+source_file="res://assets/effects/00_Version16/Barrior01.efkefc"
+dest_files=["res://.godot/imported/Barrior01.efkefc-6ed624b5b04c0d7d8163f335e0341361.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

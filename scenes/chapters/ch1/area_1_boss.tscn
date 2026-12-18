@@ -1,0 +1,1302 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/town/child.glb" id="art_child"]
+[ext_resource type="PackedScene" path="res://assets/town/old_woman.glb" id="art_old_woman"]
+[ext_resource type="PackedScene" path="res://assets/town/baker.glb" id="art_baker"]
+[ext_resource type="Script" path="res://scenes/chapters/ch1/area_1_boss.gd" id="1_area"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/lamplighter.tscn" id="3_lamplighter"]
+[ext_resource type="PackedScene" path="res://scenes/props/boss_lantern.tscn" id="4_boss_lantern"]
+[ext_resource type="PackedScene" path="res://scenes/props/dusk_lantern.tscn" id="5_dusk_lantern"]
+[ext_resource type="Script" path="res://scenes/bosses/lamplighter_fight.gd" id="6_fight"]
+[ext_resource type="PackedScene" path="res://scenes/props/checkpoint.tscn" id="7_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/props/alarm_clock.tscn" id="8_alarm_clock"]
+[ext_resource type="PackedScene" path="res://scenes/props/sun_on_string.tscn" id="9_sun"]
+[ext_resource type="PackedScene" path="res://scenes/props/downward_flame.tscn" id="10_flame"]
+[ext_resource type="PackedScene" path="res://scenes/props/watching_statue.tscn" id="11_statue"]
+[ext_resource type="PackedScene" path="res://scenes/props/npc_placeholder.tscn" id="12_npc"]
+[ext_resource type="Script" path="res://scripts/systems/hint_marker.gd" id="13_hint"]
+[ext_resource type="Environment" path="res://scenes/chapters/ch1/ch1_boss_environment.tres" id="15_env"]
+[ext_resource type="PackedScene" path="res://scenes/props/town_house.tscn" id="16_house"]
+[ext_resource type="PackedScene" path="res://scenes/props/street_lamp.tscn" id="town_lamp"]
+[ext_resource type="PackedScene" path="res://assets/town/fountain_basin.glb" id="town_basin"]
+[ext_resource type="PackedScene" path="res://assets/town/square_bench.glb" id="town_bench"]
+[ext_resource type="Shader" path="res://scenes/props/materials/surface.gdshader" id="surface_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_clock_marble/dream_clock_marble_diff.jpg" id="tex_dream_clock_marble_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_clock_marble/dream_clock_marble_nor_gl.jpg" id="tex_dream_clock_marble_nor_gl"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_clock_marble/dream_clock_marble_rough.jpg" id="tex_dream_clock_marble_rough"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_tower_brick/dream_tower_brick_diff.jpg" id="tex_dream_tower_brick_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_tower_brick/dream_tower_brick_nor_gl.jpg" id="tex_dream_tower_brick_nor_gl"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_tower_brick/dream_tower_brick_rough.jpg" id="tex_dream_tower_brick_rough"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_cobble/dream_cobble_diff.jpg" id="tex_dream_cobble_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_cobble/dream_cobble_nor_gl.jpg" id="tex_dream_cobble_nor_gl"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_cobble/dream_cobble_rough.jpg" id="tex_dream_cobble_rough"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_stone_wall/dream_stone_wall_diff.jpg" id="tex_dream_stone_wall_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_stone_wall/dream_stone_wall_nor_gl.jpg" id="tex_dream_stone_wall_nor_gl"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_stone_wall/dream_stone_wall_rough.jpg" id="tex_dream_stone_wall_rough"]
+
+[sub_resource type="ShaderMaterial" id="Mat_floor"]
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_clock_marble_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_clock_marble_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_clock_marble_rough")
+shader_parameter/floor_size = 4.0
+shader_parameter/floor_color = Color(0.72, 0.66, 0.56, 1)
+shader_parameter/floor_mean = Color(0.6874, 0.6446, 0.6797, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/wall_size = 2.5
+shader_parameter/wall_color = Color(0.36, 0.3, 0.35, 1)
+shader_parameter/wall_mean = Color(0.4319, 0.3976, 0.4510, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/ceil_size = 2.5
+shader_parameter/ceil_color = Color(0.36, 0.3, 0.35, 1)
+shader_parameter/ceil_mean = Color(0.4319, 0.3976, 0.4510, 1)
+shader_parameter/wall_round = true
+shader_parameter/round_center = Vector2(0, 0)
+[sub_resource type="ShaderMaterial" id="Mat_stone"]
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/floor_size = 2.5
+shader_parameter/floor_color = Color(0.36, 0.3, 0.35, 1)
+shader_parameter/floor_mean = Color(0.4319, 0.3976, 0.4510, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/wall_size = 2.5
+shader_parameter/wall_color = Color(0.36, 0.3, 0.35, 1)
+shader_parameter/wall_mean = Color(0.4319, 0.3976, 0.4510, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/ceil_size = 2.5
+shader_parameter/ceil_color = Color(0.36, 0.3, 0.35, 1)
+shader_parameter/ceil_mean = Color(0.4319, 0.3976, 0.4510, 1)
+[sub_resource type="ShaderMaterial" id="Mat_stone_round"]
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/floor_size = 2.5
+shader_parameter/floor_color = Color(0.36, 0.3, 0.35, 1)
+shader_parameter/floor_mean = Color(0.4319, 0.3976, 0.4510, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/wall_size = 2.5
+shader_parameter/wall_color = Color(0.36, 0.3, 0.35, 1)
+shader_parameter/wall_mean = Color(0.4319, 0.3976, 0.4510, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_tower_brick_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_tower_brick_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_tower_brick_rough")
+shader_parameter/ceil_size = 2.5
+shader_parameter/ceil_color = Color(0.36, 0.3, 0.35, 1)
+shader_parameter/ceil_mean = Color(0.4319, 0.3976, 0.4510, 1)
+shader_parameter/wall_round = true
+shader_parameter/round_center = Vector2(0, 0)
+[sub_resource type="ShaderMaterial" id="Mat_ground"]
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_cobble_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_cobble_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_cobble_rough")
+shader_parameter/floor_size = 2.0
+shader_parameter/floor_color = Color(0.3, 0.26, 0.3, 1)
+shader_parameter/floor_mean = Color(0.5305, 0.5279, 0.5759, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/wall_size = 2.055
+shader_parameter/wall_color = Color(0.3, 0.26, 0.3, 1)
+shader_parameter/wall_mean = Color(0.4018, 0.3943, 0.4612, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/ceil_size = 2.055
+shader_parameter/ceil_color = Color(0.3, 0.26, 0.3, 1)
+shader_parameter/ceil_mean = Color(0.4018, 0.3943, 0.4612, 1)
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+albedo_color = Color(0.1, 0.07, 0.08, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_plaza"]
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_cobble_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_cobble_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_cobble_rough")
+shader_parameter/floor_size = 2.0
+shader_parameter/floor_color = Color(0.59, 0.54, 0.53, 1)
+shader_parameter/floor_mean = Color(0.5305, 0.5279, 0.5759, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/wall_size = 2.055
+shader_parameter/wall_color = Color(0.59, 0.54, 0.53, 1)
+shader_parameter/wall_mean = Color(0.4018, 0.3943, 0.4612, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/ceil_size = 2.055
+shader_parameter/ceil_color = Color(0.59, 0.54, 0.53, 1)
+shader_parameter/ceil_mean = Color(0.4018, 0.3943, 0.4612, 1)
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+albedo_color = Color(0.1, 0.07, 0.08, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_street"]
+shader = ExtResource("surface_shader")
+shader_parameter/floor_albedo = ExtResource("tex_dream_cobble_diff")
+shader_parameter/floor_normal = ExtResource("tex_dream_cobble_nor_gl")
+shader_parameter/floor_rough = ExtResource("tex_dream_cobble_rough")
+shader_parameter/floor_size = 2.0
+shader_parameter/floor_color = Color(0.46, 0.42, 0.43, 1)
+shader_parameter/floor_mean = Color(0.5305, 0.5279, 0.5759, 1)
+shader_parameter/wall_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/wall_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/wall_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/wall_size = 2.055
+shader_parameter/wall_color = Color(0.46, 0.42, 0.43, 1)
+shader_parameter/wall_mean = Color(0.4018, 0.3943, 0.4612, 1)
+shader_parameter/ceil_albedo = ExtResource("tex_dream_stone_wall_diff")
+shader_parameter/ceil_normal = ExtResource("tex_dream_stone_wall_nor_gl")
+shader_parameter/ceil_rough = ExtResource("tex_dream_stone_wall_rough")
+shader_parameter/ceil_size = 2.055
+shader_parameter/ceil_color = Color(0.46, 0.42, 0.43, 1)
+shader_parameter/ceil_mean = Color(0.4018, 0.3943, 0.4612, 1)
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+albedo_color = Color(0.1, 0.07, 0.08, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_inlay_brass"]
+albedo_color = Color(0.56, 0.32, 0.12, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="TorusMesh" id="Mesh_inlay_inner"]
+material = SubResource("Mat_inlay_brass")
+inner_radius = 2.62
+outer_radius = 2.66
+rings = 96
+ring_segments = 4
+
+[sub_resource type="TorusMesh" id="Mesh_inlay_outer"]
+material = SubResource("Mat_inlay_brass")
+inner_radius = 3.13
+outer_radius = 3.17
+rings = 96
+ring_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="Mat_iron"]
+albedo_color = Color(0.16, 0.13, 0.12, 1)
+metallic = 0.7
+
+[sub_resource type="NavigationMesh" id="NavMesh"]
+geometry_parsed_geometry_type = 1
+geometry_collision_mask = 1
+cell_size = 0.25
+cell_height = 0.25
+agent_radius = 0.5
+
+[sub_resource type="BoxMesh" id="Mesh_trapdoor"]
+size = Vector3(1.8, 0.04, 1.8)
+
+[sub_resource type="BoxMesh" id="Mesh_minute"]
+size = Vector3(0.35, 0.04, 9)
+
+[sub_resource type="BoxMesh" id="Mesh_hour"]
+size = Vector3(0.6, 0.04, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_rail"]
+size = Vector3(3.6, 0.07, 0.07)
+
+[sub_resource type="BoxMesh" id="Mesh_rail_post"]
+size = Vector3(0.08, 0.9, 0.08)
+
+[sub_resource type="BoxShape3D" id="Shape_lookout"]
+size = Vector3(3.8, 4, 0.3)
+
+; Area 1-boss: the top of the clock tower, an open round platform under the frozen
+; dusk sky (Story Bible: "BOSS: THE LAMPLIGHTER"). Built from placeholders.
+;   Radius 14 m, a 1.1 m parapet around the edge, -Z is north. The floor is a giant
+;   clock face (numbers around the edge, two hands in the middle).
+;   The player comes up the trapdoor at the south edge. At the south there's a gap
+;   in the parapet (a lookout with an invisible wall) to see the town below.
+;   Four big lanterns stand at the NE/SE/SW/NW edges; the Dusk Lantern is in the
+;   middle. The sun hangs from a rope low in the west.
+;   Other dream errors: the candle on the east parapet (floating wax), and
+;   the cat statue on the NW parapet (watches Ren).
+;   Far below (20 m down, to the south): a few houses and the townsfolk, seen in the
+;   closing cutscene.
+[node name="Area_1_Boss" type="Node3D"]
+script = ExtResource("1_area")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("15_env")
+
+; Sky mode "Light only" (1): the sky doesn't draw its own sun disc; the SunOnString
+; below is the sun you see. The light shines FROM it: low in the west, toward the east.
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.2425, 0, -0.9701, 0.1122, 0.9933, 0.028, 0.9636, -0.1156, 0.2409, 0, 20, 0)
+light_color = Color(0.6, 0.7, 1, 1)
+light_energy = 0.0
+shadow_enabled = true
+directional_shadow_max_distance = 60
+sky_mode = 1
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavMesh")
+
+[node name="Level" type="CSGCombiner3D" parent="NavigationRegion3D" groups=["footstep_pavement"]]
+use_collision = true
+
+[node name="Floor" type="CSGCylinder3D" parent="NavigationRegion3D/Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+radius = 14.0
+height = 1.0
+sides = 48
+material = SubResource("Mat_floor")
+
+; A ring: the outer cylinder minus the inner one, minus the lookout gap (south).
+[node name="Parapet" type="CSGCylinder3D" parent="NavigationRegion3D/Level"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+radius = 14.6
+height = 1.6
+sides = 48
+material = SubResource("Mat_stone_round")
+
+[node name="Hole" type="CSGCylinder3D" parent="NavigationRegion3D/Level/Parapet"]
+operation = 2
+radius = 13.8
+height = 3.0
+sides = 48
+material = SubResource("Mat_stone_round")
+
+[node name="LookoutGap" type="CSGBox3D" parent="NavigationRegion3D/Level/Parapet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 14.2)
+operation = 2
+size = Vector3(3.6, 2, 2)
+material = SubResource("Mat_stone")
+
+; Invisible wall across the lookout gap, so nobody falls off the tower.
+[node name="LookoutWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 14.25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LookoutWall"]
+shape = SubResource("Shape_lookout")
+
+[node name="Rail" type="MeshInstance3D" parent="LookoutWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6, 0)
+mesh = SubResource("Mesh_rail")
+surface_material_override/0 = SubResource("Mat_iron")
+
+[node name="PostLeft" type="MeshInstance3D" parent="LookoutWall"]
+transform = Transform3D(1, 0, 0, 0, 0.45, 0, 0, 0, 1, -1.75, -1.8, 0)
+mesh = SubResource("Mesh_rail_post")
+surface_material_override/0 = SubResource("Mat_iron")
+
+[node name="PostRight" type="MeshInstance3D" parent="LookoutWall"]
+transform = Transform3D(1, 0, 0, 0, 0.45, 0, 0, 0, 1, 1.75, -1.8, 0)
+mesh = SubResource("Mesh_rail_post")
+surface_material_override/0 = SubResource("Mat_iron")
+
+[node name="Trapdoor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 12)
+mesh = SubResource("Mesh_trapdoor")
+surface_material_override/0 = SubResource("Mat_dark")
+
+; The floor is a clock face: numbers around the edge and two hands frozen at dusk
+; (about ten to seven). The closing cutscene turns them to six o'clock.
+[node name="ClockFace" type="Node3D" parent="."]
+
+[node name="Hour1" type="Label3D" parent="ClockFace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 5.8, 0.03, -10.0459)
+modulate = Color(0.25, 0.18, 0.22, 1)
+text = "1"
+font_size = 320
+outline_size = 0
+
+[node name="Hour2" type="Label3D" parent="ClockFace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 10.0459, 0.03, -5.8)
+modulate = Color(0.25, 0.18, 0.22, 1)
+text = "2"
+font_size = 320
+outline_size = 0
+
+[node name="Hour3" type="Label3D" parent="ClockFace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 11.6, 0.03, -0)
+modulate = Color(0.25, 0.18, 0.22, 1)
+text = "3"
+font_size = 320
+outline_size = 0
+
+[node name="Hour4" type="Label3D" parent="ClockFace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 10.0459, 0.03, 5.8)
+modulate = Color(0.25, 0.18, 0.22, 1)
+text = "4"
+font_size = 320
+outline_size = 0
+
+[node name="Hour5" type="Label3D" parent="ClockFace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 5.8, 0.03, 10.0459)
+modulate = Color(0.25, 0.18, 0.22, 1)
+text = "5"
+font_size = 320
+outline_size = 0
+
+[node name="Hour6" type="Label3D" parent="ClockFace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.03, 11.6)
+modulate = Color(0.25, 0.18, 0.22, 1)
+text = "6"
+font_size = 320
+outline_size = 0
+
+[node name="Hour7" type="Label3D" parent="ClockFace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -5.8, 0.03, 10.0459)
+modulate = Color(0.25, 0.18, 0.22, 1)
+text = "7"
+font_size = 320
+outline_size = 0
+
+[node name="Hour8" type="Label3D" parent="ClockFace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -10.0459, 0.03, 5.8)
+modulate = Color(0.25, 0.18, 0.22, 1)
+text = "8"
+font_size = 320
+outline_size = 0
+
+[node name="Hour9" type="Label3D" parent="ClockFace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -11.6, 0.03, 0)
+modulate = Color(0.25, 0.18, 0.22, 1)
+text = "9"
+font_size = 320
+outline_size = 0
+
+[node name="Hour10" type="Label3D" parent="ClockFace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -10.0459, 0.03, -5.8)
+modulate = Color(0.25, 0.18, 0.22, 1)
+text = "10"
+font_size = 320
+outline_size = 0
+
+[node name="Hour11" type="Label3D" parent="ClockFace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -5.8, 0.03, -10.0459)
+modulate = Color(0.25, 0.18, 0.22, 1)
+text = "11"
+font_size = 320
+outline_size = 0
+
+[node name="Hour12" type="Label3D" parent="ClockFace"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0, 0.03, -11.6)
+modulate = Color(0.25, 0.18, 0.22, 1)
+text = "12"
+font_size = 320
+outline_size = 0
+
+[node name="MinuteHand" type="Node3D" parent="ClockFace"]
+transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, 0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="ClockFace/MinuteHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -4.5)
+mesh = SubResource("Mesh_minute")
+surface_material_override/0 = SubResource("Mat_dark")
+
+[node name="HourHand" type="Node3D" parent="ClockFace"]
+transform = Transform3D(-0.9063, 0, -0.4226, 0, 1, 0, 0.4226, 0, -0.9063, 0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="ClockFace/HourHand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -3)
+mesh = SubResource("Mesh_hour")
+surface_material_override/0 = SubResource("Mat_dark")
+
+[node name="Lanterns" type="Node3D" parent="."]
+
+[node name="NorthEast" parent="Lanterns" instance=ExtResource("4_boss_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2125, 0, -7.2125)
+
+[node name="SouthEast" parent="Lanterns" instance=ExtResource("4_boss_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2125, 0, 7.2125)
+
+[node name="SouthWest" parent="Lanterns" instance=ExtResource("4_boss_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2125, 0, 7.2125)
+
+[node name="NorthWest" parent="Lanterns" instance=ExtResource("4_boss_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2125, 0, -7.2125)
+
+[node name="DuskLantern" parent="." instance=ExtResource("5_dusk_lantern")]
+
+; Starts north of the Dusk Lantern, facing the trapdoor.
+[node name="Lamplighter" parent="." instance=ExtResource("3_lamplighter")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -7)
+
+; Wisps and summoned Drowsers are added here (keep it at the origin).
+[node name="Summons" type="Node3D" parent="."]
+
+[node name="Fight" type="Node" parent="." node_paths=PackedStringArray("player", "lamplighter", "dusk_lantern", "lanterns_root", "summons_root")]
+script = ExtResource("6_fight")
+player = NodePath("../Player")
+lamplighter = NodePath("../Lamplighter")
+dusk_lantern = NodePath("../DuskLantern")
+lanterns_root = NodePath("../Lanterns")
+summons_root = NodePath("../Summons")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.5)
+
+[node name="EntryCheckpoint" parent="." instance=ExtResource("7_checkpoint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.5)
+
+; Anchor 1 appears here in the closing cutscene.
+[node name="AlarmClock" parent="." instance=ExtResource("8_alarm_clock")]
+
+; Dream errors (risky to hunt mid-fight: the lens slows you down).
+[node name="SunOnString" parent="." instance=ExtResource("9_sun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 3, 12)
+
+[node name="DreamError" parent="SunOnString"]
+mote_line = "ch1_noticed_sun"
+
+[node name="DownwardFlame" parent="." instance=ExtResource("10_flame")]
+position = Vector3(13.85, 1.1, 2.93)
+
+[node name="DreamError" parent="DownwardFlame"]
+mote_line = "ch1_noticed_flame"
+
+[node name="WatchingStatue" parent="." instance=ExtResource("11_statue")]
+transform = Transform3D(-0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, -0.7071, -10.04, 1.1, -10.04)
+
+[node name="DreamError" parent="WatchingStatue"]
+mote_line = "ch1_noticed_statue"
+
+[node name="Markers" type="Node3D" parent="."]
+
+; Where Ren stands to look down at the town in the closing cutscene.
+[node name="Lookout" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.3)
+
+[node name="Hints" type="Node3D" parent="."]
+
+[node name="AlarmClock" type="Marker3D" parent="Hints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("13_hint")
+
+; The town, 20 m below (only seen from the lookout). No collision needed.
+[node name="TownBelow" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+
+; A flat round ground centred on the tower; radius 90 reaches past every house.
+[node name="Ground" type="CSGCylinder3D" parent="TownBelow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+radius = 90.0
+height = 1.0
+sides = 64
+material = SubResource("Mat_ground")
+
+[node name="TowerBase" type="CSGCylinder3D" parent="TownBelow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.5, 0)
+radius = 13.5
+height = 19.0
+sides = 24
+material = SubResource("Mat_stone_round")
+
+; The 1-1 town square, rebuilt as the plaza 32 m south of the tower (same houses,
+; fountain, lamps and bench as 1-1), and a street grid of houses all around it.
+[node name="Streets" type="Node3D" parent="TownBelow"]
+
+[node name="Town" type="Node3D" parent="TownBelow"]
+
+[node name="Street1" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 0.03, 0)
+size = Vector3(6, 0.06, 84.865)
+material = SubResource("Mat_street")
+
+[node name="Street2" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 0.03, 0)
+size = Vector3(6, 0.06, 132.57)
+material = SubResource("Mat_street")
+
+[node name="Street3" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0.03, 0)
+size = Vector3(6, 0.06, 153.58)
+material = SubResource("Mat_street")
+
+[node name="Street4" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -47)
+size = Vector3(6, 0.06, 66)
+material = SubResource("Mat_street")
+
+[node name="Street5" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 65.25)
+size = Vector3(6, 0.06, 29.5)
+material = SubResource("Mat_street")
+
+[node name="Street6" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0.03, 0)
+size = Vector3(6, 0.06, 153.58)
+material = SubResource("Mat_street")
+
+[node name="Street7" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0.03, 0)
+size = Vector3(6, 0.06, 132.57)
+material = SubResource("Mat_street")
+
+[node name="Street8" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0.03, 0)
+size = Vector3(6, 0.06, 84.865)
+material = SubResource("Mat_street")
+
+[node name="Street9" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -70)
+size = Vector3(84.865, 0.06, 6)
+material = SubResource("Mat_street")
+
+[node name="Street10" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -46)
+size = Vector3(132.57, 0.06, 6)
+material = SubResource("Mat_street")
+
+[node name="Street11" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -23)
+size = Vector3(153.58, 0.06, 6)
+material = SubResource("Mat_street")
+
+[node name="Street12" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 55)
+size = Vector3(118.98, 0.06, 6)
+material = SubResource("Mat_street")
+
+[node name="Street13" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 78)
+size = Vector3(54.354, 0.06, 6)
+material = SubResource("Mat_street")
+
+[node name="Street14" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.03, 33.5)
+size = Vector3(6, 0.06, 40)
+material = SubResource("Mat_street")
+
+[node name="Street15" type="CSGBox3D" parent="TownBelow/Streets"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.03, 33.5)
+size = Vector3(6, 0.06, 40)
+material = SubResource("Mat_street")
+
+[node name="Plaza" type="Node3D" parent="TownBelow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 32)
+
+[node name="Paving" type="CSGBox3D" parent="TownBelow/Plaza"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+size = Vector3(37, 0.08, 37)
+material = SubResource("Mat_plaza")
+
+[node name="Fountain" parent="TownBelow/Plaza" instance=ExtResource("town_basin")]
+
+[node name="InnerRing" type="MeshInstance3D" parent="TownBelow/Plaza"]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 1, 0, 0.085, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_inlay_inner")
+
+[node name="OuterRing" type="MeshInstance3D" parent="TownBelow/Plaza"]
+transform = Transform3D(1, 0, 0, 0, 0.05, 0, 0, 0, 1, 0, 0.085, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_inlay_outer")
+
+[node name="Bench" parent="TownBelow/Plaza" instance=ExtResource("town_bench")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -10.675, 0.08, 8)
+
+[node name="LampNW" parent="TownBelow/Plaza" instance=ExtResource("town_lamp")]
+position = Vector3(-8.6, 0.08, -10)
+
+[node name="LampNE" parent="TownBelow/Plaza" instance=ExtResource("town_lamp")]
+position = Vector3(8.6, 0.08, -10)
+
+[node name="LampSW" parent="TownBelow/Plaza" instance=ExtResource("town_lamp")]
+position = Vector3(-8.6, 0.08, 10)
+
+[node name="LampSE" parent="TownBelow/Plaza" instance=ExtResource("town_lamp")]
+position = Vector3(8.6, 0.08, 10)
+
+[node name="FountainGlow" type="OmniLight3D" parent="TownBelow/Plaza"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+light_color = Color(0.6, 0.75, 1, 1)
+light_energy = 1.4
+omni_range = 10.0
+
+[node name="North1" parent="TownBelow/Plaza" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12, 0.08, -15)
+size = Vector3(8, 6, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="North2" parent="TownBelow/Plaza" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.08, -15)
+size = Vector3(7, 5, 6)
+wall_color = Color(0.62, 0.5, 0.45, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="North3" parent="TownBelow/Plaza" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 0.08, -15)
+size = Vector3(8, 6.5, 6)
+wall_color = Color(0.5, 0.45, 0.58, 1)
+roof_color = Color(0.28, 0.2, 0.34, 1)
+
+[node name="South1" parent="TownBelow/Plaza" instance=ExtResource("16_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -12, 0.08, 15)
+size = Vector3(8, 5.5, 6)
+wall_color = Color(0.6, 0.47, 0.42, 1)
+roof_color = Color(0.34, 0.2, 0.24, 1)
+
+[node name="South2" parent="TownBelow/Plaza" instance=ExtResource("16_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 0, 0.08, 15)
+size = Vector3(6, 6, 6)
+wall_color = Color(0.52, 0.44, 0.55, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="South3" parent="TownBelow/Plaza" instance=ExtResource("16_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 12, 0.08, 15)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.35, 0.22, 0.24, 1)
+
+[node name="West1" parent="TownBelow/Plaza" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15, 0.08, -6)
+size = Vector3(7, 5.5, 6)
+wall_color = Color(0.54, 0.46, 0.4, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+
+[node name="West2" parent="TownBelow/Plaza" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -15, 0.08, 4)
+size = Vector3(6, 5, 6)
+wall_color = Color(0.5, 0.42, 0.52, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="Bakery" parent="TownBelow/Plaza" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15, 0.08, -6)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.7, 0.55, 0.42, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+sign_text = "BAKERY"
+
+[node name="Shed" parent="TownBelow/Plaza" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.5, 0.08, 8)
+size = Vector3(6, 2.6, 3)
+wall_color = Color(0.45, 0.36, 0.3, 1)
+roof_color = Color(0.3, 0.22, 0.18, 1)
+flat_roof = true
+
+[node name="House1" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -63.4, 0, -38)
+size = Vector3(6, 4.5, 6)
+wall_color = Color(0.6, 0.47, 0.42, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="House2" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -76.6, 0, -9.5)
+size = Vector3(6, 7, 6)
+wall_color = Color(0.5, 0.52, 0.6, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House3" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -63.4, 0, -9.5)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House4" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -76.6, 0, 0)
+size = Vector3(9, 6, 6)
+wall_color = Color(0.52, 0.44, 0.55, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+sign_text = "LAMPS"
+
+[node name="House5" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -63.4, 0, 0)
+size = Vector3(6, 7, 6)
+wall_color = Color(0.6, 0.47, 0.42, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+sign_text = "HATS"
+
+[node name="House6" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -76.6, 0, 9.5)
+size = Vector3(8, 7, 6)
+wall_color = Color(0.62, 0.5, 0.45, 1)
+roof_color = Color(0.34, 0.2, 0.24, 1)
+
+[node name="House7" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -63.4, 0, 9.5)
+size = Vector3(8, 4.5, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+
+[node name="House8" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -76.6, 0, 19)
+size = Vector3(6, 5, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="House9" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -63.4, 0, 19)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.6, 0.47, 0.42, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House10" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -63.4, 0, 28.5)
+size = Vector3(7, 7, 6)
+wall_color = Color(0.54, 0.46, 0.4, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+
+[node name="House11" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -63.4, 0, 38)
+size = Vector3(9, 4.5, 6)
+wall_color = Color(0.54, 0.46, 0.4, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House12" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -63.4, 0, 47.5)
+size = Vector3(8, 4.5, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="House13" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -52.6, 0, -57)
+size = Vector3(9, 5, 6)
+wall_color = Color(0.54, 0.46, 0.4, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="House14" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -52.6, 0, -9.5)
+size = Vector3(8, 6.5, 6)
+wall_color = Color(0.5, 0.45, 0.58, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House15" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -39.4, 0, -9.5)
+size = Vector3(8, 6, 6)
+wall_color = Color(0.5, 0.52, 0.6, 1)
+roof_color = Color(0.28, 0.2, 0.34, 1)
+
+[node name="House16" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -52.6, 0, 0)
+size = Vector3(9, 4.5, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="House17" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -39.4, 0, 0)
+size = Vector3(6, 6.5, 6)
+wall_color = Color(0.66, 0.52, 0.44, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House18" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -52.6, 0, 9.5)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.62, 0.5, 0.45, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House19" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -39.4, 0, 9.5)
+size = Vector3(9, 7, 6)
+wall_color = Color(0.5, 0.45, 0.58, 1)
+roof_color = Color(0.35, 0.22, 0.24, 1)
+sign_text = "TEA"
+
+[node name="House20" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -52.6, 0, 19)
+size = Vector3(8, 7, 6)
+wall_color = Color(0.62, 0.5, 0.45, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+
+[node name="House21" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -39.4, 0, 19)
+size = Vector3(6, 6.5, 6)
+wall_color = Color(0.54, 0.46, 0.4, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+sign_text = "BOOKS"
+
+[node name="House22" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -52.6, 0, 28.5)
+size = Vector3(9, 6.5, 6)
+wall_color = Color(0.62, 0.5, 0.45, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+sign_text = "CANDLES"
+
+[node name="House23" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -39.4, 0, 28.5)
+size = Vector3(8, 7, 6)
+wall_color = Color(0.6, 0.55, 0.42, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House24" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -52.6, 0, 38)
+size = Vector3(8, 6.5, 6)
+wall_color = Color(0.5, 0.52, 0.6, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+sign_text = "CLOCKS"
+
+[node name="House25" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -52.6, 0, 47.5)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.62, 0.5, 0.45, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House26" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -39.4, 0, 66.5)
+size = Vector3(7, 7, 6)
+wall_color = Color(0.66, 0.52, 0.44, 1)
+roof_color = Color(0.34, 0.2, 0.24, 1)
+
+[node name="House27" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.6, 0, -57)
+size = Vector3(9, 7, 6)
+wall_color = Color(0.6, 0.55, 0.42, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House28" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -16.4, 0, -57)
+size = Vector3(8, 4.5, 6)
+wall_color = Color(0.6, 0.55, 0.42, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="House29" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -16.4, 0, -38)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.52, 0.44, 0.55, 1)
+roof_color = Color(0.34, 0.2, 0.24, 1)
+sign_text = "TAILOR"
+
+[node name="House30" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.6, 0, -9.5)
+size = Vector3(7, 6, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House31" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.6, 0, 0)
+size = Vector3(7, 5.5, 6)
+wall_color = Color(0.5, 0.52, 0.6, 1)
+roof_color = Color(0.28, 0.2, 0.34, 1)
+
+[node name="House32" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.6, 0, 9.5)
+size = Vector3(6, 7, 6)
+wall_color = Color(0.66, 0.52, 0.44, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House33" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.6, 0, 38)
+size = Vector3(6, 5, 6)
+wall_color = Color(0.62, 0.5, 0.45, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="House34" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.6, 0, 47.5)
+size = Vector3(6, 6.5, 6)
+wall_color = Color(0.66, 0.52, 0.44, 1)
+roof_color = Color(0.35, 0.22, 0.24, 1)
+sign_text = "INN"
+
+[node name="House35" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -16.4, 0, 66.5)
+size = Vector3(7, 5, 6)
+wall_color = Color(0.5, 0.52, 0.6, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House36" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.6, 0, -57)
+size = Vector3(9, 6.5, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+
+[node name="House37" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.4, 0, -57)
+size = Vector3(8, 7, 6)
+wall_color = Color(0.5, 0.52, 0.6, 1)
+roof_color = Color(0.35, 0.22, 0.24, 1)
+
+[node name="House38" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29.6, 0, -38)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.5, 0.45, 0.58, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House39" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29.6, 0, 0)
+size = Vector3(8, 7, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.34, 0.2, 0.24, 1)
+
+[node name="House40" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29.6, 0, 19)
+size = Vector3(7, 6.5, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.35, 0.22, 0.24, 1)
+
+[node name="House41" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29.6, 0, 38)
+size = Vector3(8, 5.5, 6)
+wall_color = Color(0.62, 0.5, 0.45, 1)
+roof_color = Color(0.28, 0.2, 0.34, 1)
+
+[node name="House42" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.4, 0, 66.5)
+size = Vector3(6, 5.5, 6)
+wall_color = Color(0.66, 0.52, 0.44, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House43" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29.6, 0, 66.5)
+size = Vector3(6, 7, 6)
+wall_color = Color(0.6, 0.55, 0.42, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="House44" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 52.6, 0, -57)
+size = Vector3(6, 5.5, 6)
+wall_color = Color(0.52, 0.44, 0.55, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="House45" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 39.4, 0, -38)
+size = Vector3(9, 7, 6)
+wall_color = Color(0.66, 0.52, 0.44, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House46" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 39.4, 0, -9.5)
+size = Vector3(8, 5.5, 6)
+wall_color = Color(0.5, 0.52, 0.6, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+
+[node name="House47" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 52.6, 0, -9.5)
+size = Vector3(9, 5.5, 6)
+wall_color = Color(0.5, 0.52, 0.6, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="House48" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 39.4, 0, 9.5)
+size = Vector3(8, 4.5, 6)
+wall_color = Color(0.6, 0.47, 0.42, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="House49" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 52.6, 0, 9.5)
+size = Vector3(7, 7, 6)
+wall_color = Color(0.54, 0.46, 0.4, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="House50" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 39.4, 0, 28.5)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.54, 0.46, 0.4, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House51" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 52.6, 0, 28.5)
+size = Vector3(8, 4.5, 6)
+wall_color = Color(0.5, 0.52, 0.6, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House52" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 39.4, 0, 38)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.6, 0.55, 0.42, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House53" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 39.4, 0, 47.5)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.35, 0.22, 0.24, 1)
+
+[node name="House54" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 76.6, 0, -9.5)
+size = Vector3(8, 7, 6)
+wall_color = Color(0.52, 0.44, 0.55, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+
+[node name="House55" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 63.4, 0, 0)
+size = Vector3(7, 5, 6)
+wall_color = Color(0.6, 0.55, 0.42, 1)
+roof_color = Color(0.35, 0.22, 0.24, 1)
+
+[node name="House56" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 63.4, 0, 9.5)
+size = Vector3(7, 7, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House57" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 76.6, 0, 9.5)
+size = Vector3(8, 4.5, 6)
+wall_color = Color(0.5, 0.52, 0.6, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House58" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 63.4, 0, 28.5)
+size = Vector3(8, 4.5, 6)
+wall_color = Color(0.52, 0.44, 0.55, 1)
+roof_color = Color(0.34, 0.2, 0.24, 1)
+
+[node name="House59" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 63.4, 0, 38)
+size = Vector3(8, 7, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="House60" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 63.4, 0, 47.5)
+size = Vector3(8, 4.5, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House61" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.25, 0, -76.6)
+size = Vector3(8, 6, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.35, 0.22, 0.24, 1)
+
+[node name="House62" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14.25, 0, -76.6)
+size = Vector3(6, 6.5, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.35, 0.22, 0.24, 1)
+
+[node name="House63" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 33.25, 0, -63.4)
+size = Vector3(8, 6.5, 6)
+wall_color = Color(0.52, 0.44, 0.55, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="House64" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -61.75, 0, -52.6)
+size = Vector3(9, 6, 6)
+wall_color = Color(0.6, 0.47, 0.42, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+
+[node name="House65" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -33.25, 0, -39.4)
+size = Vector3(8, 5.5, 6)
+wall_color = Color(0.5, 0.45, 0.58, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="House66" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 33.25, 0, -52.6)
+size = Vector3(6, 5, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+
+[node name="House67" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 61.75, 0, -52.6)
+size = Vector3(7, 7, 6)
+wall_color = Color(0.54, 0.46, 0.4, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House68" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -61.75, 0, -29.6)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.54, 0.46, 0.4, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House69" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -33.25, 0, -29.6)
+size = Vector3(7, 5, 6)
+wall_color = Color(0.54, 0.46, 0.4, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="House70" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.25, 0, -29.6)
+size = Vector3(8, 4.5, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+
+[node name="House71" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -14.25, 0, -16.4)
+size = Vector3(9, 7, 6)
+wall_color = Color(0.6, 0.47, 0.42, 1)
+roof_color = Color(0.28, 0.2, 0.34, 1)
+
+[node name="House72" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 14.25, 0, -16.4)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="House73" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 33.25, 0, -29.6)
+size = Vector3(8, 4.5, 6)
+wall_color = Color(0.6, 0.55, 0.42, 1)
+roof_color = Color(0.28, 0.2, 0.34, 1)
+
+[node name="House74" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 61.75, 0, -16.4)
+size = Vector3(7, 5, 6)
+wall_color = Color(0.6, 0.47, 0.42, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House75" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -39.4, 0, -61.75)
+size = Vector3(9, 4.5, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+
+[node name="House76" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -39.4, 0, 42.75)
+size = Vector3(6, 6, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.34, 0.2, 0.24, 1)
+
+[node name="House77" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.6, 0, 23.75)
+size = Vector3(6, 5.5, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.34, 0.2, 0.24, 1)
+
+[node name="House78" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.6, 0, 61.75)
+size = Vector3(6, 6, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House79" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.6, 0, -80.75)
+size = Vector3(9, 7, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.33, 0.2, 0.2, 1)
+
+[node name="House80" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.6, 0, -61.75)
+size = Vector3(8, 7, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="House81" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.6, 0, -33.25)
+size = Vector3(8, 6.5, 6)
+wall_color = Color(0.6, 0.47, 0.42, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House82" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29.6, 0, -14.25)
+size = Vector3(8, 7, 6)
+wall_color = Color(0.5, 0.45, 0.58, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="House83" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 52.6, 0, -33.25)
+size = Vector3(9, 5.5, 6)
+wall_color = Color(0.6, 0.47, 0.42, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="House84" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 63.4, 0, -33.25)
+size = Vector3(8, 5, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="House85" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 76.6, 0, 23.75)
+size = Vector3(8, 6.5, 6)
+wall_color = Color(0.55, 0.42, 0.5, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="House86" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -38, 0, -52.6)
+size = Vector3(8, 6, 6)
+wall_color = Color(0.52, 0.44, 0.55, 1)
+roof_color = Color(0.35, 0.22, 0.24, 1)
+
+[node name="House87" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -9.5, 0, 61.6)
+size = Vector3(6, 5, 6)
+wall_color = Color(0.52, 0.44, 0.55, 1)
+roof_color = Color(0.35, 0.22, 0.24, 1)
+
+[node name="House88" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 9.5, 0, 61.6)
+size = Vector3(6, 6.5, 6)
+wall_color = Color(0.62, 0.5, 0.45, 1)
+roof_color = Color(0.28, 0.2, 0.34, 1)
+
+[node name="House89" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, 38, 0, 61.6)
+size = Vector3(6, 4.5, 6)
+wall_color = Color(0.66, 0.52, 0.44, 1)
+roof_color = Color(0.28, 0.2, 0.34, 1)
+
+[node name="House90" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 38, 0, 71.4)
+size = Vector3(9, 4.5, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.28, 0.2, 0.34, 1)
+
+[node name="House91" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -52.6, 0, -35.625)
+size = Vector3(7, 5.5, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.34, 0.2, 0.24, 1)
+
+[node name="House92" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.6, 0, -35.625)
+size = Vector3(9, 5, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.3, 0.18, 0.3, 1)
+
+[node name="House93" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.4, 0, -35.625)
+size = Vector3(8, 6, 6)
+wall_color = Color(0.58, 0.5, 0.46, 1)
+roof_color = Color(0.32, 0.18, 0.28, 1)
+
+[node name="House94" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 52.6, 0, 40.375)
+size = Vector3(6, 7, 6)
+wall_color = Color(0.52, 0.44, 0.55, 1)
+roof_color = Color(0.45, 0.22, 0.2, 1)
+
+[node name="House95" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.125, 0, -52.6)
+size = Vector3(6, 6.5, 6)
+wall_color = Color(0.5, 0.52, 0.6, 1)
+roof_color = Color(0.34, 0.2, 0.24, 1)
+
+[node name="House96" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -78.375, 0, -16.4)
+size = Vector3(7, 5.5, 6)
+wall_color = Color(0.5, 0.45, 0.58, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="House97" parent="TownBelow/Town" instance=ExtResource("16_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 54.625, 0, 48.4)
+size = Vector3(8, 4.5, 6)
+wall_color = Color(0.5, 0.52, 0.6, 1)
+roof_color = Color(0.36, 0.2, 0.22, 1)
+
+[node name="Baker" parent="TownBelow" instance=ExtResource("12_npc")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -3, 0, 30)
+appearance = ExtResource("art_baker")
+display_name = "Baker"
+color = Color(0.95, 0.75, 0.55, 1)
+walk_radius = 1.5
+walk_speed = 0.8
+
+[node name="OldWoman" parent="TownBelow" instance=ExtResource("12_npc")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 5, 0, 34)
+appearance = ExtResource("art_old_woman")
+display_name = "Old Woman"
+color = Color(0.7, 0.65, 0.85, 1)
+walk_radius = 1.5
+walk_speed = 0.8
+
+[node name="Child" parent="TownBelow" instance=ExtResource("12_npc")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1, 0, 40)
+appearance = ExtResource("art_child")
+display_name = "Child"
+color = Color(0.55, 0.85, 0.6, 1)
+walk_radius = 1.5
+walk_speed = 0.8
+
+[editable path="SunOnString"]
+[editable path="DownwardFlame"]
+[editable path="WatchingStatue"]
