@@ -31,5 +31,5 @@ Made with **Godot 4.7** (GDScript, Forward+).
 3. **The Clock Tower Climb**: gears, pendulums and the clock-face puzzle.
 4. **The Lamplighter**: the three-phase boss on the tower top, then Anchor 1.
 
-Asset credits and licenses: `assets/ASSETS.md`. This project's own assets are
-CC BY-NC 4.0: free to use with credit, but not in for-profit games.
+Asset credits and licenses: `assets/ASSETS.md`. This project's own assets,
+except the Lamplighter, are CC BY-NC 4.0: free to use with credit, but not in for-profit games.
