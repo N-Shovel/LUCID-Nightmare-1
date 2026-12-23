@@ -51,6 +51,8 @@ func _ready() -> void:
 	GameState.set_objective("")
 	var start := GameState.debug_boss_start
 	GameState.debug_boss_start = 0
+	if GameState.resuming:
+		start = _saved_start()
 	# Let the player finish setting up (its checkpoint) before the story starts.
 	await get_tree().physics_frame
 	match start:
@@ -63,6 +65,17 @@ func _ready() -> void:
 			_closing()
 		_:
 			_intro()
+
+
+## Where Continue picks the story up: the fight phase that was reached, 4 once he is
+## beaten, or 0 for the beginning.
+func _saved_start() -> int:
+	if GameState.has_flag("1-boss:defeated"):
+		return 4
+	for phase in [3, 2]:
+		if GameState.has_flag("1-boss:phase%d" % phase):
+			return phase
+	return 0
 
 
 # --- Intro and the fight --------------------------------------------------------
@@ -85,6 +98,7 @@ func _intro() -> void:
 
 func _run_fight(from_phase: int) -> void:
 	for phase in range(from_phase, 4):
+		GameState.set_flag("1-boss:phase%d" % phase)
 		GameState.set_checkpoint(ENTRY, 0.0)
 		fight.start_phase(phase)
 		if phase == 1:
@@ -163,6 +177,7 @@ func _defeat() -> void:
 
 func _closing() -> void:
 	GameState.set_flag("1-boss:defeated")
+	SaveManager.save_game()
 	if GameState.debug_skip_cutscenes:
 		_apply_morning(0.0)
 		_townsfolk_look_up()

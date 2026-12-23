@@ -123,9 +123,14 @@ func _ready() -> void:
 	drowsiness.filled.connect(fall_asleep)
 	# Lucidity carries over from the previous area.
 	lucidity.value = GameState.player_lucidity
+	if GameState.resuming:
+		global_position = GameState.checkpoint_position
+		rotation.y = GameState.checkpoint_yaw
 	# Wherever the area starts you is the first checkpoint.
 	GameState.set_checkpoint(global_position, rotation.y)
 	_fall_start_y = global_position.y
+	if GameState.sleep_deeper:
+		_sleep_on_arrival()
 
 
 func _exit_tree() -> void:
@@ -169,10 +174,29 @@ func is_on_safe_ground(danger_radius: float = 10.0) -> bool:
 		return false
 	elif get_platform_velocity().length() > 0.05 or get_floor_normal().y < 0.9:
 		return false
+	return not _is_attacked(danger_radius)
+
+
+## An enemy is chasing or fighting Ren within `radius` meters.
+func _is_attacked(radius: float) -> bool:
 	for enemy in get_tree().get_nodes_in_group("enemy"):
-		if enemy is Node3D and enemy.has_method("is_threatening") and enemy.is_threatening() 				and enemy.global_position.distance_to(global_position) < danger_radius:
-			return false
-	return true
+		if enemy is Node3D and enemy.has_method("is_threatening") and enemy.is_threatening() 				and enemy.global_position.distance_to(global_position) < radius:
+			return true
+	return false
+
+
+## Being attacked, or falling with nothing underneath to land on? Leaving the game
+## now has a price (see SaveManager.leave_game).
+func is_in_danger() -> bool:
+	if _asleep or is_protected():
+		return false
+	if _is_attacked(10.0):
+		return true
+	if is_on_floor() or is_swimming or global_position.y >= _fall_start_y:
+		return false
+	var below := Vector3(global_position.x, fall_limit, global_position.z)
+	var ray := PhysicsRayQueryParameters3D.create(global_position, below, collision_mask, [get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 
 ## False while Ren is falling asleep (the screen fades to black). Things that
@@ -452,6 +476,9 @@ func fall_asleep(forced: bool = false) -> void:
 	velocity = Vector3.ZERO
 	# The penalty: Drowsiness can't drain as low as before (see drowsiness.gd).
 	GameState.raise_drowsiness_floor()
+	# Saved at once, so leaving can't undo it.
+	GameState.sleep_deeper = false
+	SaveManager.save_game()
 	fell_asleep.emit()
 	# Wait for the HUD's fade to black, then move back to the checkpoint.
 	await get_tree().create_timer(1.6).timeout
@@ -467,6 +494,14 @@ func fall_asleep(forced: bool = false) -> void:
 	_flows.clear()
 	_asleep = false
 	respawned.emit()
+
+
+## Continue after leaving in danger: fall asleep once the loading screen is gone.
+func _sleep_on_arrival() -> void:
+	await get_tree().physics_frame
+	while LoadingScreen.is_busy():
+		await get_tree().process_frame
+	fall_asleep(true)
 
 
 ## A quick widen-and-return of the view so Pulse feels like a push.

@@ -2,9 +2,10 @@ extends Control
 ## Main menu, "Dream Lens" design: the dream town at night with a brass Dream Lens
 ## drifting over it (drawn by menu/dream_town.gd and menu/dream_lens.gd). This
 ## script runs the buttons, the gold selection ring and the save line.
-## Continue is clickable only when a save exists; loading arrives in Phase 6.
+## Continue is clickable only when a save exists.
 
 const GOLD := Color("f3c77a")
+const ASK_ERASE := "ERASE SAVE?"
 const MONTHS := ["January", "February", "March", "April", "May", "June", "July",
 	"August", "September", "October", "November", "December"]
 
@@ -37,12 +38,14 @@ func _ready() -> void:
 	# Menus need a visible mouse cursor (gameplay captures it).
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-	new_game_button.pressed.connect(GameState.new_game)
+	continue_button.pressed.connect(SaveManager.load_game)
+	new_game_button.pressed.connect(_on_new_game)
+	new_game_button.focus_exited.connect(func(): new_game_button.text = "NEW GAME")
 	quit_button.pressed.connect(get_tree().quit)
 	quit_button.visible = not OS.has_feature("web")  # quitting in a browser leaves a dead page
 	continue_button.disabled = not SaveManager.has_save()
-	continue_button.tooltip_text = "Coming soon."
 	if continue_button.disabled:
+		continue_button.tooltip_text = "No saved game yet."
 		continue_button.focus_mode = FOCUS_NONE
 	settings_button.pressed.connect(settings_menu.open)
 	settings_menu.closed.connect(settings_button.grab_focus)
@@ -60,7 +63,15 @@ func _ready() -> void:
 	_play_intro()
 	# Lets the menu be driven with arrow keys + Enter as well as the mouse.
 	(new_game_button if continue_button.disabled else continue_button).grab_focus()
-	GameState.preload_area("1-1")
+	GameState.preload_area(SaveManager.read_save().get("area", "1-1"))
+
+
+## Starting over replaces the save, so the first press only asks.
+func _on_new_game() -> void:
+	if SaveManager.has_save() and new_game_button.text != ASK_ERASE:
+		new_game_button.text = ASK_ERASE
+	else:
+		GameState.new_game()
 
 
 func _process(_delta: float) -> void:
@@ -109,18 +120,14 @@ func _draw_selector() -> void:
 	selector.draw_colored_polygon(jewel, Color(GOLD, alpha))
 
 
-## Shows when (and, once saves store it, where) the game was last saved.
+## Shows when and where the game was last saved.
 func _show_save() -> void:
-	info.visible = SaveManager.has_save()
-	if not info.visible:
+	var save := SaveManager.read_save()
+	info.visible = not save.is_empty()
+	if save.is_empty():
 		return
-	saved_label.text = saved_when(FileAccess.get_modified_time(SaveManager.SAVE_PATH))
-	var json := JSON.new()
-	var area_name := ""
-	if json.parse(FileAccess.get_file_as_string(SaveManager.SAVE_PATH)) == OK and json.data is Dictionary and json.data.has("area"):
-		area_name = str(GameState.get_area(str(json.data["area"])).get("name", ""))
-	area_label.text = area_name
-	area_label.visible = area_name != ""
+	saved_label.text = saved_when(FileAccess.get_modified_time(SaveManager.save_path))
+	area_label.text = GameState.get_area(save["area"])["name"]
 
 
 ## "Saved today at 6:40 PM", "Saved yesterday at ...", or "Saved on March 3 at ...".

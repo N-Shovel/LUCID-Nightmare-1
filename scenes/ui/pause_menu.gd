@@ -21,10 +21,13 @@ func _ready() -> void:
 	settings_button.pressed.connect(settings_menu.open)
 	settings_menu.closed.connect(settings_button.grab_focus)
 	main_menu_button.pressed.connect(func():
+		SaveManager.leave_game()
 		close()
 		get_tree().paused = false
 		GameState.go_to_main_menu())
-	quit_button.pressed.connect(get_tree().quit)
+	quit_button.pressed.connect(func():
+		SaveManager.leave_game()
+		get_tree().quit())
 	quit_button.visible = not OS.has_feature("web")  # quitting in a browser leaves a dead page
 
 

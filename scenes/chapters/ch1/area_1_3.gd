@@ -57,6 +57,8 @@ func _ready() -> void:
 		_lock_clocks_and_show_exit()
 		return
 	_hide_planks()
+	if GameState.resuming:
+		return
 	await Cutscene.wait(self, 1.0)
 	DialogueManager.start("ch1_tower_enter", false)
 
@@ -101,6 +103,7 @@ func _solve_puzzle() -> void:
 	if GameState.has_flag(CLOCKS_SOLVED):
 		return
 	GameState.set_flag(CLOCKS_SOLVED)
+	SaveManager.save_game()
 	_lock_clocks_and_show_exit()
 	AudioManager.play_sound("clock_unlock")
 	DialogueManager.start("ch1_time_puzzle_solved", false)

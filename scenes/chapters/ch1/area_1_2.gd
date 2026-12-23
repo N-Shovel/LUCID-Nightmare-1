@@ -38,15 +38,24 @@ func _ready() -> void:
 	GameState.set_objective("Follow the lanterns toward the clock tower")
 	# Drowsers are right there, so Mote explains them without stopping the player.
 	$Triggers/DrowserIntro.triggered.connect(func(_p): DialogueManager.start("ch1_drowser_intro", false))
-	$Triggers/Sighting.triggered.connect(_on_sighting_triggered)
 	$ScrambleSign/DreamError.noticed.connect(_release_sign_fireflies)
 	$Triggers/LensHint.triggered.connect(func(_p):
 		if not $WrongShadow/DreamError.is_noticed:
 			DialogueManager.start("ch1_lens_only_hint", false))
 	for post in alley_posts:
 		post.bend.bent.connect(_update_post_hint)
+	if GameState.has_flag("1-2:sighting"):
+		# Continued from after the sighting: the lights are already out, and the posts
+		# Ren has passed still light the way (the alley checkpoint relies on it).
+		for post in alley_posts:
+			if post.global_position.z > GameState.checkpoint_position.z:
+				post.bend.start_bent()
+		_skip_sighting()
+		return
+	$Triggers/Sighting.triggered.connect(_on_sighting_triggered)
 	await Cutscene.wait(self, 1.0)
-	DialogueManager.start("ch1_streets_enter", false)
+	if not GameState.resuming:
+		DialogueManager.start("ch1_streets_enter", false)
 	_light_rooftops()
 
 
@@ -82,9 +91,7 @@ func _on_sighting_triggered(_player: Node3D) -> void:
 		await Cutscene.wait_until_safe(player)
 	_sighted = true
 	if GameState.debug_skip_cutscenes:
-		_go_dark(0.0)
-		lamplighter.visible = false
-		_after_sighting()
+		_skip_sighting()
 		return
 
 	Cutscene.begin(player)
@@ -115,6 +122,13 @@ func _on_sighting_triggered(_player: Node3D) -> void:
 	await Cutscene.say("ch1_lantern_posts")
 	await Cutscene.look_level(player, 0.6)
 	Cutscene.end(player)
+	_after_sighting()
+
+
+## Straight to how things are once the Lamplighter has gone.
+func _skip_sighting() -> void:
+	_go_dark(0.0)
+	lamplighter.visible = false
 	_after_sighting()
 
 
@@ -155,6 +169,7 @@ func _go_dark(seconds: float) -> void:
 
 func _after_sighting() -> void:
 	GameState.set_flag("1-2:sighting")
+	SaveManager.save_game()
 	GameState.set_objective("Cross the dark alley: move the lantern posts (hold E)")
 	_update_post_hint()
 

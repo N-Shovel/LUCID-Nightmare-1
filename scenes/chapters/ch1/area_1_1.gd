@@ -37,7 +37,11 @@ func _ready() -> void:
 	crates_bend.bent.connect(_on_crates_bent)
 	$ScrambleSign/DreamError.noticed.connect(_release_sign_fireflies)
 	$Triggers/Rooftop.triggered.connect(_on_rooftop_reached)
-	if GameState.has_flag("1-1:opening") or GameState.debug_skip_cutscenes:
+	if GameState.checkpoint_position.is_equal_approx($CheckpointAlley.global_position):
+		# Continued from past the roof: the tutorial is over.
+		exit_hint.active = true
+		GameState.set_objective("Head for the clock tower")
+	elif GameState.has_flag("1-1:opening") or GameState.debug_skip_cutscenes:
 		_start_tutorial()
 	else:
 		_play_opening()
@@ -141,6 +145,7 @@ func _tick_slowly() -> void:
 func _start_tutorial() -> void:
 	GameState.set_flag("1-1:opening")
 	GameState.set_ability("lens", true)
+	SaveManager.save_game()
 	player.eye_offset = 0.0
 	if crates_bend.used:
 		return

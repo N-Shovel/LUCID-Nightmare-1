@@ -9,6 +9,13 @@ extends Bendable
 var _moved := false
 
 
+## Bent from the start, without the slide or the sound (Continue uses this).
+func start_bent() -> void:
+	used = true
+	_moved = true
+	(get_parent() as Node3D).position += offset
+
+
 func _do_bend() -> void:
 	var host := get_parent() as Node3D
 	var direction := -1.0 if _moved else 1.0

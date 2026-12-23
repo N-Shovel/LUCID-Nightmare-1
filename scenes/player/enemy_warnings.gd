@@ -26,7 +26,8 @@ func _process(_delta: float) -> void:
 			continue
 		var point: Vector3 = enemy.global_position + Vector3.UP
 		var distance := camera.global_position.distance_to(point)
-		if distance > WARN_DISTANCE:
+		# (A point exactly level with the camera has no place on screen.)
+		if distance > WARN_DISTANCE or is_zero_approx(camera.to_local(point).z):
 			continue
 		var behind := camera.is_position_behind(point)
 		var projected := camera.unproject_position(point)

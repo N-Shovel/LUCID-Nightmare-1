@@ -65,6 +65,11 @@ var checkpoint_area: String = ""
 var checkpoint_position: Vector3 = Vector3.ZERO
 ## Which way the player faces after respawning (rotation around the Y axis, radians).
 var checkpoint_yaw: float = 0.0
+## This area was entered with Continue: Ren starts at the checkpoint, not the entrance.
+var resuming := false
+## The game was left while Ren was in danger: they fall asleep deeper on Continue
+## (see SaveManager.leave_game).
+var sleep_deeper := false
 
 ## How visible Mote's HUD help is (hint arrow, enemy warnings). 1 = normal.
 ## Lowered in Ch. 3 after Mote's confession.
@@ -138,6 +143,7 @@ func reset() -> void:
 	checkpoint_area = ""
 	checkpoint_position = Vector3.ZERO
 	checkpoint_yaw = 0.0
+	sleep_deeper = false
 	mote_hud_strength = 1.0
 	flags.clear()
 	player_lucidity = 0.0
@@ -149,10 +155,6 @@ func reset() -> void:
 func new_game() -> void:
 	if LoadingScreen.is_busy():
 		return
-	# The browser only grants pointer lock from a user action, so request it
-	# from the menu button before the asynchronous loading screen starts.
-	if OS.has_feature("web"):
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	reset()
 	DialogueManager.clear_history()
 	go_to_area("1-1")
@@ -195,13 +197,19 @@ func get_area(area_id: String) -> Dictionary:
 
 
 ## Load an area's scene. Unbuilt areas load the placeholder scene instead.
-func go_to_area(area_id: String) -> void:
+## `resume` = start at the saved checkpoint (see SaveManager.load_game).
+func go_to_area(area_id: String, resume: bool = false) -> void:
 	if LoadingScreen.is_busy():
 		return
 	var area := get_area(area_id)
 	if area.is_empty():
 		push_error("GameState: unknown area '%s'" % area_id)
 		return
+	# The browser only grants pointer lock from a user action, so request it
+	# from the menu button before the asynchronous loading screen starts.
+	if OS.has_feature("web"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	resuming = resume
 	current_area = area_id
 	current_chapter = area["chapter"]
 	# Mote's hints only fade in Chapter 3 (the confession); earlier areas always
