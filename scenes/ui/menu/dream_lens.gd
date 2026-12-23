@@ -161,6 +161,9 @@ func _bar(start: Vector2, dir: Vector2, u: float, profile: Array, shades: Array)
 	var side := dir.orthogonal() * u  # towards the lit, upper edge
 	var lit_edge := PackedVector2Array()
 	var dark_edge := PackedVector2Array()
+	var points := PackedVector2Array()
+	var colors := PackedColorArray()
+	var indices := PackedInt32Array()
 	for i in profile.size():
 		var p: Vector2 = start + dir * float(profile[i][0]) * u
 		var w: float = profile[i][1]
@@ -173,8 +176,9 @@ func _bar(start: Vector2, dir: Vector2, u: float, profile: Array, shades: Array)
 		for j in SHADE_AT.size() - 1:
 			var a: float = SHADE_AT[j]
 			var b: float = SHADE_AT[j + 1]
-			_ring.draw_polygon(PackedVector2Array([q + side * v * a, p + side * w * a, p + side * w * b, q + side * v * b]),
-				PackedColorArray([shades[j], shades[j], shades[j + 1], shades[j + 1]]))
+			DreamTown._add_shape(points, indices, PackedVector2Array([q + side * v * a, p + side * w * a, p + side * w * b, q + side * v * b]))
+			colors.append_array([shades[j], shades[j], shades[j + 1], shades[j + 1]])
+	RenderingServer.canvas_item_add_triangle_array(_ring.get_canvas_item(), indices, points, colors)
 	dark_edge.reverse()
 	lit_edge.append_array(dark_edge)
 	lit_edge.append(lit_edge[0])
@@ -182,8 +186,4 @@ func _bar(start: Vector2, dir: Vector2, u: float, profile: Array, shades: Array)
 
 
 func _band(c: Vector2, r_in: float, r_out: float, inside: Color, outside: Color) -> void:
-	var colors := PackedColorArray([inside, outside, outside, inside])
-	for i in 64:
-		var a := Vector2.from_angle(TAU * i / 64.0)
-		var b := Vector2.from_angle(TAU * (i + 1) / 64.0)
-		_ring.draw_polygon(PackedVector2Array([c + a * r_in, c + a * r_out, c + b * r_out, c + b * r_in]), colors)
+	DreamTown.soft_ring(_ring.get_canvas_item(), c, r_in, r_out, inside, outside, 64)

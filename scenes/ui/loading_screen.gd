@@ -76,6 +76,8 @@ func _ready() -> void:
 		set_process(false)
 		set_process_input(false)
 		return
+	if OS.has_feature("web"):
+		get_tree().node_added.connect(_skip_turbulence)
 	_build_ui()
 	_warm_viewport = SubViewport.new()
 	_warm_viewport.size = Vector2i(16, 16)
@@ -86,6 +88,13 @@ func _ready() -> void:
 	_warm_camera.current = true
 	_warm_viewport.add_child(_warm_camera)
 	_delay_preloading()
+
+
+## Turbulent particle shaders take seconds each to compile in browsers on
+## Windows, freezing the page, so on the web particles drift without the swirl.
+func _skip_turbulence(node: Node) -> void:
+	if node is GPUParticles3D and node.process_material is ParticleProcessMaterial:
+		node.process_material.turbulence_enabled = false
 
 
 func is_busy() -> bool:

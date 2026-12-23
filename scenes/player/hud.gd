@@ -305,7 +305,8 @@ func _refresh_tracker() -> void:
 	for line in lines:
 		var row := HBoxContainer.new()
 		var mark := Label.new()
-		mark.text = "☑" if line[2] else "☐"
+		# Browsers have no system fonts to borrow: only use symbols the shipped fonts have.
+		mark.text = "●" if line[2] else "○"
 		mark.theme_type_variation = &"InkLabel"
 		mark.add_theme_color_override("font_color", INK_GREEN if line[2] else INK_RED)
 		mark.add_theme_font_size_override("font_size", 18)

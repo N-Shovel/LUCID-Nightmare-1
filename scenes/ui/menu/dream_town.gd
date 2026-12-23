@@ -22,12 +22,15 @@ const FOG := [[0.55, 0.5], [0.35, 0.35], [0.15, 0.2]]
 ## The clock tower stands this far across the screen.
 const TOWER_X := 0.66
 const HANDS := Color("2a1a14")
+const STAR_SIDES := 16
 
 var _pal: Dictionary
 var _stars: Array = []     # [position (share of screen), radius (share of width), alpha, phase]
+var _star_points := PackedVector2Array()   # every star's circle, STAR_SIDES corners each
+var _star_indices := PackedInt32Array()
 var _clouds: Array = []    # [height (share), width (share), seconds per crossing, phase]
 var _lanterns: Array = []  # [start position (share), scale, seconds to rise, phase]
-var _rows: Array = []      # per row: {"shapes": [PackedVector2Array], "lit": [Rect2], "off": [Rect2], "flicker": [[Rect2, phase]]}
+var _rows: Array = []      # per row: {"points", "indices": triangles of every house, "lit": [Rect2], "off": [Rect2], "flicker": [[Rect2, phase]]}
 var _tower_x := 0.0        # left edge of the tower, in town units
 var _time := 0.0
 var _parallax := Vector2.ZERO
@@ -70,11 +73,17 @@ func _build() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = SEED
 	_stars.clear()
+	_star_points.clear()
+	_star_indices.clear()
 	_clouds.clear()
 	_lanterns.clear()
 	_rows.clear()
 	for i in 90:
 		_stars.append([Vector2(rng.randf(), rng.randf_range(0.0, 0.55)), rng.randf_range(0.0005, 0.0015), rng.randf_range(0.4, 1.0), rng.randf_range(0.0, 3.0)])
+		var circle := PackedVector2Array()
+		for j in STAR_SIDES:
+			circle.append(_stars[i][0] * size + Vector2.from_angle(TAU * j / STAR_SIDES) * _stars[i][1] * size.x)
+		_add_shape(_star_points, _star_indices, circle)
 	for i in 5:
 		_clouds.append([rng.randf_range(0.08, 0.45), rng.randf_range(0.18, 0.4), rng.randf_range(90.0, 160.0), rng.randf_range(0.0, 160.0)])
 	for i in 9:
@@ -85,22 +94,23 @@ func _build() -> void:
 	_tower_x = TOWER_X * size.x / k - 65.0
 	for d in ROWS.size():
 		var spec: Array = ROWS[d]
-		var row := {"shapes": [], "lit": [], "off": [], "flicker": []}
+		var shapes: Array[PackedVector2Array] = []
+		var row := {"points": PackedVector2Array(), "indices": PackedInt32Array(), "lit": [], "off": [], "flicker": []}
 		var x := -margin
 		while x < size.x / k + margin:
 			var w := rng.randf_range(spec[0], spec[1])
 			var top := TOWN_H - rng.randf_range(spec[2], spec[3])
 			var roof := rng.randf()
-			row["shapes"].append(_rect(x, top, w, TOWN_H - top))
+			shapes.append(_rect(x, top, w, TOWN_H - top))
 			if roof < 0.45:  # pitched roof
 				var peak := top - w * rng.randf_range(0.3, 0.55)
-				row["shapes"].append(PackedVector2Array([Vector2(x - 6.0, top), Vector2(x + w / 2.0, peak), Vector2(x + w + 6.0, top)]))
+				shapes.append(PackedVector2Array([Vector2(x - 6.0, top), Vector2(x + w / 2.0, peak), Vector2(x + w + 6.0, top)]))
 			elif roof < 0.62:  # steep spire
-				row["shapes"].append(PackedVector2Array([Vector2(x + w * 0.2, top), Vector2(x + w / 2.0, top - w * 1.1), Vector2(x + w * 0.8, top)]))
+				shapes.append(PackedVector2Array([Vector2(x + w * 0.2, top), Vector2(x + w / 2.0, top - w * 1.1), Vector2(x + w * 0.8, top)]))
 			if rng.randf() < 0.5:  # chimney
 				var chimney_x := x + rng.randf_range(0.15, 0.7) * w
 				var chimney_h := rng.randf_range(25.0, 45.0)
-				row["shapes"].append(_rect(chimney_x, top - chimney_h, 14.0, chimney_h + 10.0))
+				shapes.append(_rect(chimney_x, top - chimney_h, 14.0, chimney_h + 10.0))
 			if d > 0:  # windows; the far row is too far away to show any
 				var wy := top + 18.0
 				while wy < TOWN_H - 30.0:
@@ -119,8 +129,10 @@ func _build() -> void:
 			x += w + rng.randf_range(-10.0, 14.0)
 		if d == 1:  # the clock tower: shaft, belfry, roof and spire
 			var t := _tower_x
-			row["shapes"].append_array([_rect(t, 200.0, 130.0, 400.0), _rect(t - 10.0, 150.0, 150.0, 50.0), _rect(t, 110.0, 130.0, 40.0),
+			shapes.append_array([_rect(t, 200.0, 130.0, 400.0), _rect(t - 10.0, 150.0, 150.0, 50.0), _rect(t, 110.0, 130.0, 40.0),
 				PackedVector2Array([Vector2(t - 6.0, 110.0), Vector2(t + 65.0, 5.0), Vector2(t + 136.0, 110.0)])])
+		for shape in shapes:
+			_add_shape(row["points"], row["indices"], shape)
 		_rows.append(row)
 
 
@@ -137,8 +149,7 @@ func _draw() -> void:
 		var shift := -slide * w * _parallax
 		draw_set_transform(Vector2(shift.x, h - TOWN_H * k + shift.y), 0.0, Vector2(k, k))
 		var color: Color = _pal["rows"][d]
-		for shape in row["shapes"]:
-			draw_colored_polygon(shape, color)
+		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), row["indices"], row["points"], PackedColorArray([color]))
 		for pane in row["off"]:
 			draw_rect(pane, _pal["off"])
 		for pane in row["lit"]:
@@ -161,8 +172,12 @@ func _draw_sky(w: float, h: float) -> void:
 	if dawn:
 		_draw_sun(w, h)
 	else:
+		var colors := PackedColorArray()
 		for star in _stars:
-			draw_circle(star[0] * Vector2(w, h), star[1] * w, Color(1, 1, 1, star[2] * _twinkle(star[3])))
+			var color := Color(1, 1, 1, star[2] * _twinkle(star[3]))
+			for i in STAR_SIDES:
+				colors.append(color)
+		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), _star_indices, _star_points, colors)
 		_draw_moon(w, h)
 	var tint := Color(sky[2], 0.35)
 	for cloud in _clouds:
@@ -265,19 +280,42 @@ static func _rect(x: float, y: float, w: float, h: float) -> PackedVector2Array:
 	return PackedVector2Array([Vector2(x, y), Vector2(x + w, y), Vector2(x + w, y + h), Vector2(x, y + h)])
 
 
+## Adds a convex shape to one list of triangles. Drawing a whole list at once is a
+## single draw call; hundreds of separate polygons bring the web build to 6 fps.
+static func _add_shape(points: PackedVector2Array, indices: PackedInt32Array, shape: PackedVector2Array) -> void:
+	var first := points.size()
+	points.append_array(shape)
+	for i in range(1, shape.size() - 1):
+		indices.append_array([first, first + i, first + i + 1])
+
+
 ## A soft ellipse (or part of one): solid in the middle, fading out to the edge.
 func _fan(c: Vector2, radii: Vector2, start: float, end: float, inside: Color, outside: Color, steps := 40) -> void:
-	var colors := PackedColorArray([inside, outside, outside])
-	for i in steps:
-		var a := start + (end - start) * i / steps
-		var b := start + (end - start) * (i + 1) / steps
-		draw_polygon(PackedVector2Array([c, c + Vector2.from_angle(a) * radii, c + Vector2.from_angle(b) * radii]), colors)
+	var points := PackedVector2Array([c])
+	var colors := PackedColorArray([inside])
+	var indices := PackedInt32Array()
+	for i in steps + 1:
+		points.append(c + Vector2.from_angle(start + (end - start) * i / steps) * radii)
+		colors.append(outside)
+		if i > 0:
+			indices.append_array([0, i, i + 1])
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), indices, points, colors)
+
+
+func _ring(c: Vector2, r_in: float, r_out: float, inside: Color, outside: Color) -> void:
+	soft_ring(get_canvas_item(), c, r_in, r_out, inside, outside, 48)
 
 
 ## A soft glow band around a circle, from r_in (inside colour) to r_out (outside colour).
-func _ring(c: Vector2, r_in: float, r_out: float, inside: Color, outside: Color, steps := 48) -> void:
-	var colors := PackedColorArray([inside, outside, outside, inside])
-	for i in steps:
+static func soft_ring(item: RID, c: Vector2, r_in: float, r_out: float, inside: Color, outside: Color, steps: int) -> void:
+	var points := PackedVector2Array()
+	var colors := PackedColorArray()
+	var indices := PackedInt32Array()
+	for i in steps + 1:
 		var a := Vector2.from_angle(TAU * i / steps)
-		var b := Vector2.from_angle(TAU * (i + 1) / steps)
-		draw_polygon(PackedVector2Array([c + a * r_in, c + a * r_out, c + b * r_out, c + b * r_in]), colors)
+		points.append_array([c + a * r_in, c + a * r_out])
+		colors.append_array([inside, outside])
+		if i > 0:
+			var k := i * 2
+			indices.append_array([k - 2, k - 1, k + 1, k - 2, k + 1, k])
+	RenderingServer.canvas_item_add_triangle_array(item, indices, points, colors)

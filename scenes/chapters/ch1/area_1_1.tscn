@@ -132,7 +132,6 @@ environment = ExtResource("2_ch1_dusk_e")
 transform = Transform3D(0, 0.04362, -0.99905, 0, 0.99905, 0.04362, 1, 0, 0, 0, 20, 0)
 light_color = Color(0.6, 0.7, 1, 1)
 light_energy = 0.0
-shadow_enabled = true
 directional_shadow_max_distance = 80.0
 
 [node name="Level" type="CSGCombiner3D" parent="." unique_id=1473217098 groups=["footstep_pavement"]]

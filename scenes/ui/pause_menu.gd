@@ -25,6 +25,7 @@ func _ready() -> void:
 		get_tree().paused = false
 		GameState.go_to_main_menu())
 	quit_button.pressed.connect(get_tree().quit)
+	quit_button.visible = not OS.has_feature("web")  # quitting in a browser leaves a dead page
 
 
 func _unhandled_input(event: InputEvent) -> void:

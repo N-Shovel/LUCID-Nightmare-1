@@ -39,6 +39,7 @@ func _ready() -> void:
 
 	new_game_button.pressed.connect(GameState.new_game)
 	quit_button.pressed.connect(get_tree().quit)
+	quit_button.visible = not OS.has_feature("web")  # quitting in a browser leaves a dead page
 	continue_button.disabled = not SaveManager.has_save()
 	continue_button.tooltip_text = "Coming soon."
 	if continue_button.disabled:
