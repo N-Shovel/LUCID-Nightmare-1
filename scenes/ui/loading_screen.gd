@@ -265,7 +265,9 @@ func _request_threaded(path: String) -> bool:
 	if path in _retired_loads:
 		_retired_loads.erase(path)
 		return true
-	return ResourceLoader.load_threaded_request(path, "", true) == OK
+	# One thread for each scene. With sub-threads two of them sometimes read the same file at
+	# once ("Another resource is loaded from path"), and that now and then crashed the game.
+	return ResourceLoader.load_threaded_request(path) == OK
 
 
 func _forget_preloads() -> void:
